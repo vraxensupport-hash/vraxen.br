@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { motion, useInView } from 'motion/react';
 import { CheckCheck, Wrench, Zap, LayoutDashboard } from 'lucide-react';
 import { waLink } from '@/config/site';
+import { StickyCards } from '@/components/ui/sticky-cards';
 
 const plans = [
   {
@@ -59,20 +60,17 @@ const plans = [
   },
 ];
 
-function PlanCard({ plan, index }: { plan: typeof plans[0]; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-6% 0px' });
-
+/* Sem entrada por useInView de propósito: empilhado no desktop, os cards 2 e
+   3 nascem fora da viewport (yPercent 100) e o inView nunca dispararia — eles
+   ficariam em opacity 0 mesmo depois de o GSAP trazê-los para cima. Quem
+   apresenta os cards agora é o StickyCards. */
+function PlanCard({ plan }: { plan: typeof plans[0] }) {
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 36 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.75, delay: index * 0.13, ease: [0.16, 1, 0.3, 1] }}
-      className={`relative flex flex-col ${
+    <div
+      className={`relative flex h-full flex-col overflow-hidden rounded-2xl ${
         plan.popular
-          ? 'bg-ink-2 border border-red/35'
-          : 'bg-ink-2/50 border border-white/[0.07]'
+          ? 'bg-ink-2 border border-red/35 shadow-[0_30px_90px_-40px_rgb(239_6_6_/_0.35)]'
+          : 'bg-ink-2 border border-white/[0.07] shadow-[0_30px_90px_-50px_rgb(0_0_0_/_0.9)]'
       }`}
     >
       {/* Top accent line for popular */}
@@ -87,31 +85,36 @@ function PlanCard({ plan, index }: { plan: typeof plans[0]; index: number }) {
         </span>
       )}
 
-      <div className="p-8 flex flex-col flex-1">
+      {/* overflow-y-auto é rede de segurança: empilhado o card tem altura
+          fixa, e em notebook de tela baixa a lista de itens estouraria. */}
+      <div className="p-7 sm:p-8 flex flex-col flex-1 overflow-y-auto">
 
-        {/* Icon + name */}
-        <div className="flex items-center gap-2.5 mb-6">
+        {/* Hierarquia invertida de propósito: antes o NOME do plano (que é o
+            que diferencia os três) estava em mono de 10px, e os três cards
+            gritavam "Sob medida" em display extrabold no mesmo tamanho.
+            Lendo lado a lado, pareciam o mesmo card três vezes. Agora o nome
+            é a manchete e "sob medida" volta a ser o rótulo que sempre foi. */}
+        <div className="flex items-center gap-2.5 mb-5">
           <plan.Icon
-            size={16}
+            size={15}
             className={plan.popular ? 'text-red' : 'text-paper-soft/50'}
           />
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper-soft/55">
-            {plan.name}
+          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-paper-soft/45">
+            {plan.popular ? 'Mais procurado' : 'Plano'}
           </span>
         </div>
 
-        {/* Orçamento sob medida (sem valor) */}
-        <div className="mb-1">
-          <span
-            className="font-display font-extrabold text-paper leading-none block"
-            style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}
-          >
-            Sob medida
-          </span>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-paper-soft/40 mt-2">
-            Orçamento personalizado
-          </p>
-        </div>
+        <h3
+          className="font-display font-light text-paper leading-[1.05] tracking-tight"
+          style={{ fontSize: 'clamp(1.9rem, 2.6vw, 2.6rem)' }}
+        >
+          {plan.name}
+        </h3>
+
+        <p className="mt-3 inline-flex items-center gap-2 self-start border border-white/[0.10] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-paper-soft/60">
+          <span className="h-1 w-1 rounded-full bg-red/70" />
+          Orçamento sob medida
+        </p>
 
         <p className="font-sans text-sm text-paper-dim leading-relaxed mt-4 mb-8">
           {plan.tagline}
@@ -159,7 +162,7 @@ function PlanCard({ plan, index }: { plan: typeof plans[0]; index: number }) {
           </ul>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -211,12 +214,13 @@ export function PricingSection() {
           </div>
         </div>
 
-        {/* Cards, separados por linha fina */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.05]">
-          {plans.map((plan, i) => (
-            <PlanCard key={plan.id} plan={plan} index={i} />
+        {/* Cards que empilham no scroll (desktop). No celular a StickyCards
+            devolve a lista vertical normal, sem prender a tela. */}
+        <StickyCards cardClassName="md:flex">
+          {plans.map((plan) => (
+            <PlanCard key={plan.id} plan={plan} />
           ))}
-        </div>
+        </StickyCards>
 
         {/* Garantia */}
         <motion.div

@@ -201,7 +201,10 @@ export default function HomePage() {
       <div className="cv-section"><BenefitsSection /></div>
       <div className="cv-section"><StackSection /></div>
       <div className="cv-section"><ComparisonSection /></div>
-      <div className="cv-section"><PricingSection /></div>
+      {/* Sem cv-section: a PricingSection agora usa pin do ScrollTrigger, e
+          content-visibility com containment de paint atrapalha o pin (mesma
+          razão do FAQ e do ProjectConfigurator). */}
+      <PricingSection />
       <div className="cv-section"><Process /></div>
       <div className="cv-section"><Cases /></div>
       <div className="cv-section"><Testimonials /></div>
