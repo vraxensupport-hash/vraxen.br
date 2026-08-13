@@ -15,7 +15,6 @@ import { LogoStrip } from '@/components/sections/LogoStrip';
 const BenefitsSection   = dynamic(() => import('@/components/sections/BenefitsSection').then(m => ({ default: m.BenefitsSection })));
 const StackSection      = dynamic(() => import('@/components/sections/StackSection').then(m => ({ default: m.StackSection })));
 const ComparisonSection = dynamic(() => import('@/components/sections/ComparisonSection').then(m => ({ default: m.ComparisonSection })));
-const PricingSection    = dynamic(() => import('@/components/sections/PricingSection').then(m => ({ default: m.PricingSection })));
 const Process           = dynamic(() => import('@/components/sections/Process').then(m => ({ default: m.Process })));
 const Cases             = dynamic(() => import('@/components/sections/Cases').then(m => ({ default: m.Cases })));
 const ProjectConfigurator = dynamic(() => import('@/components/sections/ProjectConfigurator').then(m => ({ default: m.ProjectConfigurator })));
@@ -65,7 +64,7 @@ export default function HomePage() {
       />
       {/* .cv-section = content-visibility: auto. Ver globals.css.
           Fica de fora quem esta na dobra (HeroVideo), quem tem sticky ou pin
-          dentro (ProjectConfigurator, FAQ, PricingSection) e quem e
+          dentro (ProjectConfigurator, FAQ) e quem e
           scroll-linked e precisa medir a propria altura (SistemasShowcase,
           Manifesto). O ServicesFlow saiu dessa lista: deixou de ser
           story-scroll e virou carrossel. */}
@@ -113,17 +112,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ServicesFlow />
       <ProjectConfigurator />
 
       <div className="cv-section"><ProjectsGrid /></div>
       <div className="cv-section"><BenefitsSection /></div>
       <div className="cv-section"><StackSection /></div>
       <div className="cv-section"><ComparisonSection /></div>
-      {/* Sem cv-section: a PricingSection agora usa pin do ScrollTrigger, e
-          content-visibility com containment de paint atrapalha o pin (mesma
-          razão do FAQ e do ProjectConfigurator). */}
-      <PricingSection />
+      {/* Aqui ficava a PricingSection, com os planos. Saiu a pedido do dono:
+          cada site e cada sistema tem preço próprio, então enquadrar em plano
+          dava a entender um valor fixo que não existe. Quem fala de valor
+          agora é a FAQ ("o investimento varia conforme escopo") e o
+          ProjectConfigurator, que monta escopo sem citar número.
+
+          O "Três serviços. Uma equipe." veio ocupar o lugar. */}
+      <ServicesFlow />
       <div className="cv-section"><Process /></div>
       <div className="cv-section"><Cases /></div>
       <div className="cv-section"><Testimonials /></div>
