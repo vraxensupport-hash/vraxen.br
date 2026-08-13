@@ -5,13 +5,11 @@ import dynamic from 'next/dynamic';
 import { HeroVideo } from '@/components/sections/HeroVideo';
 import { SistemasShowcase } from '@/components/sections/SistemasShowcase';
 import { faq } from '@/content/faq';
-import { waLink } from '@/config/site';
 import { ServicesRibbon } from '@/components/sections/ServicesRibbon';
 import { Manifesto } from '@/components/sections/Manifesto';
 import { ServicesFlow } from '@/components/sections/ServicesFlow';
 import { ProjectsGrid } from '@/components/sections/ProjectsGrid';
 import { LogoStrip } from '@/components/sections/LogoStrip';
-import { BentoServicos, type BentoItem } from '@/components/ui/bento-servicos';
 
 // Lazy, carregam só quando chegam na viewport
 const BenefitsSection   = dynamic(() => import('@/components/sections/BenefitsSection').then(m => ({ default: m.BenefitsSection })));
@@ -39,56 +37,6 @@ export const metadata: Metadata = {
   description:
     'Creative studio de tecnologia em Boa Vista–RR. Sites em 1–5 dias, sistemas web e automação WhatsApp sob medida.',
 };
-
-/* Conteúdo do bento. Cada card aponta para uma página real e usa a capa de um
-   projeto entregue: o argumento do serviço vem acompanhado da prova dele. */
-const BENTO_ITENS: BentoItem[] = [
-  {
-    eyebrow: 'Sites',
-    title: 'Do briefing ao ar em dias, não meses',
-    description:
-      'Institucional, portfólio ou landing page. Design exclusivo, sem template, com SEO técnico e painel para você editar sozinho.',
-    image: '/projects/nova-store.png',
-    href: '/servicos/sites',
-    className: 'lg:col-span-3',
-  },
-  {
-    eyebrow: 'Sistemas Web',
-    title: 'O ERP que a sua operação realmente precisa',
-    description:
-      'Estoque, vendas, clientes, financeiro e relatórios num painel só. Construído a partir do seu processo, não de um modelo pronto.',
-    image: '/projects/rafael-mota-toyota.png',
-    href: '/servicos/sistemas',
-    className: 'lg:col-span-3',
-  },
-  {
-    eyebrow: 'Automação',
-    title: 'Seu WhatsApp trabalhando sozinho',
-    description:
-      'Fluxos em n8n que prospectam, respondem e confirmam agendamento sem ninguém apertar botão.',
-    image: '/projects/automacao-prospeccao.png',
-    href: '/servicos/automacao',
-    className: 'lg:col-span-2',
-  },
-  {
-    eyebrow: 'Três idiomas',
-    title: 'Vende em português, espanhol e inglês',
-    description:
-      'A Somos Green Life saiu em espanhol e passou de mil clientes ativos. Atendemos Brasil e América Latina.',
-    image: '/projects/somos-green-life.png',
-    href: '/projetos',
-    className: 'lg:col-span-2',
-  },
-  {
-    eyebrow: 'Loja + painel',
-    title: 'E-commerce com admin de verdade',
-    description:
-      'Catálogo, carrinho e pedidos no WhatsApp, mais dashboard de vendas e controle de estoque.',
-    image: '/projects/crevally-black.png',
-    href: '/projetos',
-    className: 'lg:col-span-2',
-  },
-];
 
 const CRH_ITEMS = [
   { text: 'SITES PREMIUM', image: '/projects/toka-restaurante.png' },
@@ -122,38 +70,6 @@ export default function HomePage() {
       <SistemasShowcase />
       <div className="cv-section"><LogoStrip /></div>
       <div className="cv-section"><ServicesRibbon /></div>
-
-      {/* Bento de serviços, com as capas reais dos projetos como prova */}
-      <section className="cv-section section border-b border-white/[0.06] overflow-hidden">
-        <div className="container">
-          <div className="mb-12 max-w-[52ch] lg:mb-16">
-            <p className="section-label mb-4">O QUE ENTREGAMOS</p>
-            <h2
-              className="font-display font-light text-paper leading-tight mb-5"
-              style={{ fontSize: 'var(--fs-h2)' }}
-            >
-              Três serviços.{' '}
-              <span style={{ color: 'rgb(var(--red))' }}>Um studio.</span>
-            </h2>
-            <p className="font-sans text-paper-dim leading-relaxed" style={{ fontSize: 'var(--fs-lead)' }}>
-              Sites do zero, automação de WhatsApp e sistemas web. Tudo sob medida,
-              entregue com velocidade e sem enrolação.
-            </p>
-          </div>
-
-          <BentoServicos items={BENTO_ITENS} />
-
-          <a
-            href={waLink('Olá! Quero falar com um especialista da Vraxen sobre o meu projeto.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Falar com um especialista pelo WhatsApp"
-            className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest bg-red text-paper px-8 py-4 mt-12 hover:bg-red-deep transition-colors duration-300 active:scale-[0.98]"
-          >
-            Falar com um especialista →
-          </a>
-        </div>
-      </section>
 
       <Manifesto />
 
