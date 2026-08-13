@@ -90,7 +90,7 @@ export function IntroCinematic() {
                   animate={{ y: '0%', opacity: 1 }}
                   transition={{ duration: 0.5, ease: EASE, delay: 0.1 + i * 0.05 }}
                   className="font-display font-light lowercase text-[rgb(239_238_232)] leading-none"
-                  style={{ fontSize: 'clamp(3.5rem, 14vw, 9rem)', fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
+                  style={{ fontSize: 'clamp(3.5rem, 14vw, 9rem)' }}
                 >
                   {ch}
                 </motion.span>

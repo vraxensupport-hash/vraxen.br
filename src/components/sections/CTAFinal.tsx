@@ -35,7 +35,7 @@ export function CTAFinal() {
             algo{' '}
             <em
               className="not-italic italic text-red"
-              style={{ fontVariationSettings: '"SOFT" 100' }}
+             
             >
               memorável.
             </em>

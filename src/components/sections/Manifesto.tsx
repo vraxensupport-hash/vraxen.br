@@ -39,7 +39,10 @@ function Word({
   return (
     <>
       <motion.span
-        style={{ opacity, color, fontVariationSettings: w.tone ? '"SOFT" 100, "opsz" 144' : undefined }}
+        /* A palavra com `tone` usava o eixo SOFT da Fraunces para amolecer o
+           traço. A Syne não tem esse eixo, então quem marca a diferença agora
+           é só a cor, que já vem animada acima. */
+        style={{ opacity, color }}
         className="inline-block mr-[0.25em]"
       >
         {w.text}

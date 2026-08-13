@@ -97,6 +97,23 @@
     letter-spacing: -0.02em;
   }
 
+  /* A Syne não tem itálico. Deixar o `italic` do Tailwind passar faz o browser
+     inclinar a fonte na marra, e oblíquo sintético numa sans larga fica
+     ordinário — era um recurso da Fraunces, que tinha itálico de verdade.
+     A segunda linha do título continua se distinguindo da primeira pela cor
+     (text-paper-dim) e agora também por um leve avanço de letra, que na Syne
+     é o gesto que ela pede. */
+  .font-display.italic {
+    font-style: normal;
+    letter-spacing: 0.005em;
+  }
+
+  /* A Syne é bem mais larga que a Fraunces. Em título gigante isso vira
+     espaço morto entre as letras, então o negativo aqui é mais agressivo. */
+  .font-display {
+    letter-spacing: -0.03em;
+  }
+
   /* Marquee container */
   .marquee-track {
     display: flex;

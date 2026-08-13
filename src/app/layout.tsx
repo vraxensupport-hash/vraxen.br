@@ -1,22 +1,29 @@
 import type { Metadata } from 'next';
-import { Fraunces, Manrope, JetBrains_Mono } from 'next/font/google';
+import { Syne, Manrope, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { MotionProvider } from '@/components/layout/MotionProvider';
 import { SITE } from '@/config/site';
 import { alternates } from '@/config/i18n';
 import '@/styles/globals.css';
 
-/* Fraunces e a fonte de display (titulos, wordmark).
-   - eixo WONK removido: nao ha uma unica ocorrencia dele no codigo, so
-     engordava o arquivo variavel. opsz e SOFT continuam, esses sao usados.
-   - preload LIGADO de volta: com o hero reescrito o h1 passou a ser
-     font-display, entao Fraunces virou a fonte do elemento de LCP. A regra e
-     preloadar a fonte que define o LCP, e so ela. Enquanto o h1 era Manrope,
-     preloadar Fraunces era o contrario disso e ela ficava aqui com false. */
-const fraunces = Fraunces({
+/* Syne e a fonte de display (titulos, wordmark). Substituiu a Fraunces, que
+   era serifada e dava um ar de revista; a Syne e uma sans larga de estudio de
+   design, que combina com "labs / engenharia de software" e nao se confunde
+   com template.
+
+   Sem lista de pesos de proposito: assim vem o arquivo variavel inteiro
+   (400-800) num download so. O site usa `font-display font-light` em 69
+   lugares, e 300 nao existe na Syne; com o variavel o browser prende em 400,
+   que e o peso leve dela, e o titulo continua leve como o design pedia. Com
+   uma lista de pesos estaticos o 300 cairia no mais proximo carregado e os
+   titulos sairiam gordos.
+
+   preload LIGADO: com o hero reescrito o h1 passou a ser font-display, entao
+   esta e a fonte do elemento de LCP. A regra e preloadar a fonte que define o
+   LCP, e so ela. */
+const syne = Syne({
   subsets: ['latin'],
   variable: '--font-display',
-  axes: ['opsz', 'SOFT'],
   display: 'swap',
   preload: true,
 });
@@ -160,7 +167,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="pt-BR"
-      className={`dark ${fraunces.variable} ${manrope.variable} ${jetbrains.variable}`}
+      className={`dark ${syne.variable} ${manrope.variable} ${jetbrains.variable}`}
     >
       <head>
         {/* Aplica o tema salvo antes da pintura, evita flash */}

@@ -144,7 +144,6 @@ function Wordmark({ tamanho = 'md' }: { tamanho?: 'sm' | 'md' }) {
       className="wordmark font-display font-light lowercase text-paper whitespace-nowrap"
       style={{
         fontSize: tamanho === 'sm' ? '1.15rem' : '1.45rem',
-        fontVariationSettings: '"SOFT" 60, "opsz" 144',
       }}
     >
       vraxen<span className="dot text-red">.</span>

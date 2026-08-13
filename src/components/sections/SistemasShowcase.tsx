@@ -316,7 +316,7 @@ export function SistemasShowcase() {
           style={{ fontSize: 'clamp(2.2rem, 6vw, 4.6rem)', lineHeight: 0.98, letterSpacing: '-0.02em' }}
         >
           O sistema que a sua empresa{' '}
-          <em className="italic text-red" style={{ fontVariationSettings: '"SOFT" 100' }}>
+          <em className="italic text-red">
             realmente
           </em>{' '}
           precisa.

@@ -40,7 +40,7 @@ export default function NotFound() {
         <Link href="/" aria-label="Vraxen, início">
           <span
             className="wordmark font-display font-light lowercase text-paper"
-            style={{ fontSize: '1.15rem', fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
+            style={{ fontSize: '1.15rem' }}
           >
             vraxen<span className="text-red">.</span>
           </span>
@@ -68,7 +68,7 @@ export default function NotFound() {
               style={{ fontSize: 'clamp(1.6rem, 4vw, 2.6rem)', animationDelay: '0.14s' }}
             >
               Esta página saiu do{' '}
-              <em className="italic text-paper-dim" style={{ fontVariationSettings: '"SOFT" 100' }}>
+              <em className="italic text-paper-dim">
                 escopo
               </em>
               .

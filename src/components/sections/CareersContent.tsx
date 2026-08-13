@@ -82,7 +82,7 @@ export function CareersContent() {
             style={{ fontSize: 'clamp(2.4rem, 7vw, 5.5rem)', lineHeight: 0.98, letterSpacing: '-0.02em' }}
           >
             Venda sistemas.{' '}
-            <em className="italic text-red" style={{ fontVariationSettings: '"SOFT" 100' }}>
+            <em className="italic text-red">
               Ganhe de verdade.
             </em>
           </motion.h1>

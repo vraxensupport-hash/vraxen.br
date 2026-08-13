@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -52,6 +53,7 @@ import type { Service } from '@/content/services';
 
 export type ServicoSlide = {
   service: Service;
+  capa: string;
 };
 
 /* Cada serviço ganha o brilho num canto diferente. */
@@ -141,9 +143,34 @@ export function ServicesCarousel({
         modules={[EffectCreative, Autoplay, Pagination, Navigation]}
         className="vx-servicos"
       >
-        {slides.map(({ service }, i) => (
+        {slides.map(({ service, capa }, i) => (
           <SwiperSlide key={service.slug}>
             <article className="relative min-h-[30rem] w-full overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-2 sm:min-h-[32rem]">
+              {/* A capa volta, mas como TEXTURA: blur pesado, saturação zerada
+                  e duotone preto->vermelho por cima. Assim ela dá cor e
+                  profundidade sem que dê para ler o site que está atrás, que
+                  era o problema — um layout inteiro competindo com o texto.
+
+                  A escala 1.15 existe porque o blur de 44px come a borda: sem
+                  ela sobra um halo claro nos quatro cantos. */}
+              <span aria-hidden="true" className="absolute inset-0 overflow-hidden">
+                <Image
+                  src={capa}
+                  alt=""
+                  fill
+                  /* Sai borrada de qualquer jeito, então não precisa da fonte
+                     grande: 640px já é mais resolução do que o blur preserva. */
+                  sizes="640px"
+                  quality={45}
+                  className="scale-[1.15] object-cover object-top opacity-60 blur-[44px] saturate-0"
+                />
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 mix-blend-color"
+                style={{ background: 'rgb(var(--red) / 0.55)' }}
+              />
+
               <span aria-hidden="true" className="vx-grade absolute inset-0" />
               <span
                 aria-hidden="true"
