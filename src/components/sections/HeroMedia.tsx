@@ -1,71 +1,116 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
 
 /* ────────────────────────────────────────────────────────────
-   Vídeo de fundo do hero, cobrindo a viewport inteira.
+   Vídeo de fundo do hero.
 
-   COR: o original é roxo, magenta e laranja — fora da paleta. Foi
-   dessaturado e puxado para o vinho da marca no próprio encode
-   (hue + colorbalance), além de escurecido, porque o texto fica por cima.
-   Feito no encode e não em filtro CSS: zero custo em runtime.
+   COR: o original é roxo, magenta e laranja, fora da paleta. Foi dessaturado
+   e puxado para o vinho da marca no encode, além de escurecido, porque o
+   texto fica por cima. Feito no encode e não em filtro CSS: zero custo em
+   runtime. 13.856kB -> 339kB.
 
-   PESO: 13.856kB no original (1920x1080, 11Mbps) para 339kB — é fundo atrás
-   de um scrim escuro, então aguenta CRF alto sem ninguém notar.
+   MOVIMENTO — por que existe um botão aqui:
+   um vídeo em loop no fundo é movimento autônomo, e a norma (WCAG 2.2.2)
+   pede um MECANISMO DE PAUSA para conteúdo que se move sozinho por mais de
+   5s. Antes eu simplesmente não tocava o vídeo quando o sistema pedia
+   movimento reduzido, o que resolvia a norma mas tirava do usuário qualquer
+   escolha: quem tem a preferência ligada por hábito ficava com um quadro
+   parado e sem saída.
 
-   MOVIMENTO: aqui é autoplay em loop, ou seja, movimento autônomo, que é
-   exatamente o que prefers-reduced-motion existe para conter. Quem liga essa
-   preferência fica com o poster parado, e isso é o comportamento correto.
-   (O scrubbing por mouse da versão anterior era comandado pelo usuário e por
-   isso continuava valendo; um fundo em loop não é a mesma coisa.)
+   Agora:
+   - sem a preferência ligada, toca sozinho (comportamento esperado);
+   - com a preferência ligada, começa PAUSADO, que é o respeito devido;
+   - nos dois casos existe um botão para inverter isso quando o usuário
+     quiser. Escolha em vez de imposição, nos dois sentidos.
    ──────────────────────────────────────────────────────────── */
 
 export function HeroMedia() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [tocando, setTocando] = useState(false);
   const [pronto, setPronto] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     video.loop = true;
-    video.play().catch(() => {});
+
+    if (reduzido) {
+      setTocando(false);
+      return;
+    }
+
+    video
+      .play()
+      .then(() => setTocando(true))
+      .catch(() => setTocando(false));
+  }, []);
+
+  const alternar = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      video.loop = true;
+      video.play().then(() => setTocando(true)).catch(() => {});
+    } else {
+      video.pause();
+      setTocando(false);
+    }
   }, []);
 
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden bg-ink" aria-hidden="true">
-      <Image
-        src="/hero/vraxen-bg.jpg"
-        alt=""
-        fill
-        sizes="100vw"
-        className="object-cover object-center"
-      />
+    <>
+      <div className="absolute inset-0 z-0 overflow-hidden bg-ink" aria-hidden="true">
+        <Image
+          src="/hero/vraxen-bg.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
 
-      <video
-        ref={videoRef}
-        src="/hero/vraxen-bg.mp4"
-        poster="/hero/vraxen-bg.jpg"
-        muted
-        playsInline
-        preload="auto"
-        onLoadedData={() => setPronto(true)}
-        className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-          pronto ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
+        <video
+          ref={videoRef}
+          src="/hero/vraxen-bg.mp4"
+          poster="/hero/vraxen-bg.jpg"
+          muted
+          playsInline
+          preload="auto"
+          onLoadedData={() => setPronto(true)}
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
+            pronto ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
 
-      {/* Scrim: sem isto o texto branco morre em cima da chuva de binário,
-          que é a parte mais clara do vídeo. */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(to bottom, rgb(var(--ink) / 0.86) 0%, rgb(var(--ink) / 0.52) 38%, rgb(var(--ink) / 0.72) 72%, rgb(var(--ink) / 0.94) 100%)',
-        }}
-      />
-    </div>
+        {/* Scrim: sem isto o texto branco morre na chuva de binário, que é a
+            parte mais clara do vídeo. */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgb(var(--ink) / 0.86) 0%, rgb(var(--ink) / 0.52) 38%, rgb(var(--ink) / 0.72) 72%, rgb(var(--ink) / 0.94) 100%)',
+          }}
+        />
+      </div>
+
+      <button
+        type="button"
+        onClick={alternar}
+        aria-label={tocando ? 'Pausar o vídeo de fundo' : 'Reproduzir o vídeo de fundo'}
+        className="absolute bottom-5 right-5 z-20 inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-ink/70 px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-paper-soft/60 backdrop-blur-sm transition-colors duration-300 hover:border-white/30 hover:text-paper md:bottom-6 md:right-6"
+      >
+        {tocando ? (
+          <Pause size={11} aria-hidden="true" />
+        ) : (
+          <Play size={11} aria-hidden="true" />
+        )}
+        {tocando ? 'Pausar' : 'Reproduzir'}
+      </button>
+    </>
   );
 }
