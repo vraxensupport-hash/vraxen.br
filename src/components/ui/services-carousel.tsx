@@ -72,13 +72,20 @@ const CSS = `
   border-radius: 1.5rem;
   overflow: hidden;
 }
+/* Quadrados para casar com as setas. Bolinha ao lado de botão quadrado fica
+   sem intenção. O ativo é mais largo, então dá para achar a posição no
+   carrossel sem depender só da cor. */
 .vx-servicos .swiper-pagination-bullet {
   background-color: rgb(var(--paper));
+  border-radius: 0;
+  width: 10px;
+  height: 3px;
   opacity: 0.25;
-  transition: opacity .3s, background-color .3s;
+  transition: opacity .3s, background-color .3s, width .3s;
 }
 .vx-servicos .swiper-pagination-bullet-active {
   background-color: rgb(var(--red));
+  width: 26px;
   opacity: 1;
 }
 
@@ -243,22 +250,28 @@ export function ServicesCarousel({
         ))}
       </Swiper>
 
-      {/* Setas fora do card: dentro elas caíam em cima do texto. */}
-      <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 hidden -translate-y-1/2 justify-between px-3 md:flex">
+      {/* Setas quadradas, na faixa de baixo. No meio da altura elas caíam em
+          cima da descrição do serviço — dava para ver a seta esquerda cobrindo
+          a primeira letra da frase. Aqui não cobrem nada.
+
+          Os dois botões dividem a mesma borda (o segundo perde a da esquerda),
+          então leem como um controle só em vez de dois botões soltos. */}
+      <div className="absolute bottom-0 right-0 z-20 hidden sm:flex">
         {[
-          { cls: 'vx-serv-prev', Icon: ChevronLeft, label: 'Serviço anterior' },
-          { cls: 'vx-serv-next', Icon: ChevronRight, label: 'Próximo serviço' },
-        ].map(({ cls, Icon, label }) => (
+          { cls: 'vx-serv-prev', Icon: ChevronLeft, label: 'Serviço anterior', primeiro: true },
+          { cls: 'vx-serv-next', Icon: ChevronRight, label: 'Próximo serviço', primeiro: false },
+        ].map(({ cls, Icon, label, primeiro }) => (
           <button
             key={cls}
             type="button"
             aria-label={label}
             className={cn(
               cls,
-              'pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/[0.14] bg-ink/80 text-paper-soft backdrop-blur-sm transition hover:border-red/40 hover:text-paper'
+              'flex h-11 w-11 items-center justify-center border border-white/[0.14] bg-ink/80 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper',
+              !primeiro && 'border-l-0'
             )}
           >
-            <Icon size={19} />
+            <Icon size={18} />
           </button>
         ))}
       </div>
