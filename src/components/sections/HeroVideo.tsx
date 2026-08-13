@@ -2,36 +2,46 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { waLink } from '@/config/site';
 import { HeroMedia } from '@/components/sections/HeroMedia';
+import { HeroStats } from '@/components/sections/HeroStats';
 
 /* ────────────────────────────────────────────────────────────
    Hero.
 
-   A figura não mora mais dentro de uma janela com borda: ela é invertida no
-   encode (branca sobre preto) e sangra direto no fundo do site, com máscara
-   de gradiente dissolvendo as bordas. Era a moldura branca que estava feia.
+   Composição vinda da referência enviada: vídeo cobrindo a viewport inteira,
+   bloco central (prova social → título → subtítulo → CTA) e uma faixa de
+   métricas presa no rodapé, tudo dentro de uma tela só.
 
-   Ela reage ao mouse (ver HeroMedia): o vídeo avança e volta conforme você
-   move o cursor. Movimento comandado pelo usuário, não autoplay.
+   O QUE NÃO VEIO DE LÁ, E POR QUÊ
 
-   Vermelho com parcimônia, como manda a referência da marca: só o ponto do
-   título, o dot pulsante e o CTA principal.
+   - "Trusted by 2000+ Enterprises" com os logos de Microsoft, Amazon e
+     Google. A Vraxen não tem esses clientes; publicar isso é inventar
+     relação comercial que não existe. No lugar entraram as iniciais de três
+     projetos reais e a contagem verdadeira do portfólio.
+   - O título "Intelligence Designed To Evolve" e o subtítulo sobre
+     plataforma de IA são de outra empresa.
+   - A fonte BubbledotICG-FinePos vinda do onlinewebfonts.com. Seria uma
+     quarta família, carregada de um CDN de terceiro com licenciamento
+     duvidoso e bloqueando render — justamente o tipo de coisa que a Fase 1
+     tirou daqui. O título usa Fraunces, que é a display da marca, e os
+     glifos das métricas usam JetBrains Mono, que é o que mais perto chega do
+     ar dot-matrix dentro das fontes que o site já carrega.
+   - Reescrever em HTML/CSS/JS puro. O site é Next.js; isso derrubaria rota,
+     SEO e todas as outras seções.
 
-   PERFORMANCE: entrada em CSS (.hero-rise / .hero-fade-up), então começa no
-   primeiro paint em vez de esperar hidratação. O h1, que é o elemento de
-   LCP, sobe dentro de máscaras — transform puro, sem animar opacidade,
-   então nasce pintado.
+   PERFORMANCE: entrada em CSS, começa no primeiro paint sem esperar
+   hidratação. O h1 sobe dentro de máscaras com transform puro, sem animar
+   opacidade, então nasce pintado e não atrasa o LCP.
    ──────────────────────────────────────────────────────────── */
 
 const HERO_WA_TEXT =
   'Olá! Vim pelo site da Vraxen e quero um orçamento para o meu projeto.';
 
-const TAGS = ['Sites', 'Sistemas Web', 'Automação'];
-
-/* Máscara que dissolve a figura no preto em vez de cortá-la num retângulo. */
-const MASCARA_MOBILE =
-  'linear-gradient(to bottom, black 0%, black 52%, transparent 88%)';
-const MASCARA_DESKTOP =
-  'linear-gradient(to right, transparent 0%, black 26%, black 100%)';
+/* Iniciais de projetos que existem em content/projects.ts. */
+const PROVAS = [
+  { sigla: 'TK', nome: 'Toka Restaurante' },
+  { sigla: 'HV', nome: 'Hospital Vet' },
+  { sigla: 'CB', nome: 'Crevally Black' },
+];
 
 function Linha({ children, delay }: { children: React.ReactNode; delay: number }) {
   return (
@@ -46,126 +56,101 @@ function Linha({ children, delay }: { children: React.ReactNode; delay: number }
 export function HeroVideo() {
   return (
     <section
-      className="relative flex flex-col justify-end overflow-hidden bg-ink"
+      className="relative flex flex-col overflow-hidden bg-ink"
       style={{ minHeight: '100svh' }}
       aria-label="Apresentação"
     >
-      {/* Brilho vinho */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 65% 50% at 12% 18%, rgb(var(--wine) / 0.26) 0%, transparent 62%)',
-        }}
-      />
+      <HeroMedia />
 
-      {/* ── A figura, sangrando no fundo ── */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[58%] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[52%]"
-        style={{
-          WebkitMaskImage: MASCARA_MOBILE,
-          maskImage: MASCARA_MOBILE,
-        }}
-      >
+      {/* ── Bloco central ── */}
+      <div className="container relative z-10 flex flex-1 flex-col items-center justify-center pb-10 pt-28 text-center md:pt-32">
+        {/* Prova social */}
         <div
-          className="h-full w-full"
+          className="hero-fade-up mb-7 inline-flex items-center"
+          style={{ animationDelay: '0.05s' }}
+        >
+          {PROVAS.map((p, i) => (
+            <span
+              key={p.sigla}
+              title={p.nome}
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/40 bg-ink-2 p-[5px] sm:h-11 sm:w-11"
+              style={{ marginLeft: i === 0 ? 0 : '-0.42em', zIndex: i + 1 }}
+            >
+              <span className="grid h-full w-full place-items-center rounded-full bg-paper font-mono text-[9px] font-bold text-ink sm:text-[10px]">
+                {p.sigla}
+              </span>
+            </span>
+          ))}
+
+          <span
+            className="-ml-3 flex h-10 items-center rounded-full border border-white/40 bg-ink-2 pl-6 pr-4 font-sans text-[12px] text-paper-soft sm:h-11 sm:pl-7 sm:pr-5 sm:text-[13px]"
+            style={{ zIndex: 0 }}
+          >
+            8 projetos entregues
+          </span>
+        </div>
+
+        {/* Título */}
+        <h1
+          className="max-w-[16ch] font-display font-light text-paper"
           style={{
-            WebkitMaskImage: MASCARA_DESKTOP,
-            maskImage: MASCARA_DESKTOP,
+            fontSize: 'clamp(2.4rem, 7.5vw, 5rem)',
+            lineHeight: 1.02,
+            letterSpacing: '-0.04em',
           }}
         >
-          <HeroMedia className="h-full w-full" />
+          <Linha delay={0.12}>Um estúdio,</Linha>
+          <Linha delay={0.3}>
+            <em className="italic text-paper-dim" style={{ fontVariationSettings: '"SOFT" 100' }}>
+              zero limites
+            </em>
+            <span className="text-red">.</span>
+          </Linha>
+        </h1>
+
+        <p
+          className="hero-fade-up mt-6 max-w-[min(520px,92%)] font-sans leading-[1.55] text-paper-dim/85"
+          style={{ fontSize: 'clamp(0.95rem, 1.5vw, 1.1rem)', animationDelay: '0.28s' }}
+        >
+          Sites, sistemas web e automação de WhatsApp, construídos do zero para o
+          seu negócio. Sem template, sem enrolação.
+        </p>
+
+        <div
+          className="hero-fade-up mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+          style={{ animationDelay: '0.4s' }}
+        >
+          <a
+            href={waLink(HERO_WA_TEXT)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Quero meu orçamento pelo WhatsApp"
+            className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-red px-8 py-4 font-sans text-[14px] font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
+            style={{
+              boxShadow:
+                '0 0 0 1px rgb(239 6 6 / 0.35), 0 0 22px rgb(239 6 6 / 0.32), 0 0 48px rgb(239 6 6 / 0.14)',
+            }}
+          >
+            Quero meu orçamento
+            <ArrowRight
+              size={15}
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </a>
+          <Link
+            href="/projetos"
+            aria-label="Ver projetos da Vraxen"
+            className="inline-flex items-center justify-center rounded-full border border-white/[0.16] px-8 py-4 font-sans text-[14px] text-paper-soft transition-colors duration-300 hover:border-white/35 hover:text-paper"
+          >
+            Ver projetos
+          </Link>
         </div>
       </div>
 
-      {/* ── Texto ── */}
-      <div className="container relative z-10 pb-14 pt-28 md:pb-16 md:pt-32">
-        <div className="max-w-[54ch] lg:max-w-[46ch]">
-          <div className="mb-7 flex items-center gap-2.5">
-            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-              <span
-                className="absolute inline-flex h-full w-full rounded-full bg-red opacity-60"
-                style={{ animation: 'scroll-pulse 1.6s ease-in-out infinite' }}
-              />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-red" />
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper-soft/70">
-              Empresa brasileira, atendemos o mundo todo
-            </span>
-          </div>
-
-          <h1
-            className="font-display font-light text-paper"
-            style={{
-              fontSize: 'clamp(2.6rem, 8.5vw, 5.6rem)',
-              lineHeight: 0.94,
-              letterSpacing: '-0.035em',
-            }}
-          >
-            <Linha delay={0.05}>Um estúdio,</Linha>
-            <Linha delay={0.12}>
-              <em className="italic text-paper-dim" style={{ fontVariationSettings: '"SOFT" 100' }}>
-                zero limites
-              </em>
-              <span className="text-red">.</span>
-            </Linha>
-            <Linha delay={0.19}>Sob medida.</Linha>
-          </h1>
-
-          <p
-            className="hero-fade-up mt-7 max-w-[44ch] font-sans leading-relaxed text-paper-dim"
-            style={{ fontSize: 'clamp(0.95rem, 1.4vw, 1.1rem)', animationDelay: '0.28s' }}
-          >
-            Sites, sistemas web e automação de WhatsApp, construídos do zero para o
-            seu negócio. Sem template, sem enrolação.
-          </p>
-
-          <div
-            className="hero-fade-up mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-            style={{ animationDelay: '0.34s' }}
-          >
-            <a
-              href={waLink(HERO_WA_TEXT)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Quero meu orçamento pelo WhatsApp"
-              className="group inline-flex items-center justify-center gap-2.5 bg-red px-7 py-4 font-mono text-[12px] uppercase tracking-widest text-paper transition-colors duration-300 hover:bg-red-deep active:scale-[0.98]"
-            >
-              Quero meu orçamento
-              <ArrowRight
-                size={15}
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </a>
-            <Link
-              href="/projetos"
-              aria-label="Ver projetos da Vraxen"
-              className="inline-flex items-center justify-center border border-white/[0.14] px-7 py-4 font-mono text-[12px] uppercase tracking-widest text-paper-soft transition-colors duration-300 hover:border-white/30 hover:text-paper"
-            >
-              Ver projetos
-            </Link>
-          </div>
-
-          <div
-            className="hero-fade-up mt-10 flex flex-wrap items-center gap-x-5 gap-y-2"
-            style={{ animationDelay: '0.42s' }}
-          >
-            {TAGS.map((tag, i) => (
-              <span key={tag} className="flex items-center gap-5">
-                {i > 0 && <span aria-hidden className="h-3 w-px bg-white/[0.14]" />}
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper-soft/60">
-                  {tag}
-                </span>
-              </span>
-            ))}
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper-soft/35">
-              PT · ES · EN
-            </span>
-          </div>
-        </div>
+      {/* ── Métricas, presas no rodapé ── */}
+      <div className="container relative z-10 flex justify-center pb-12 md:pb-14">
+        <HeroStats />
       </div>
     </section>
   );
