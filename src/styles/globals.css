@@ -261,12 +261,6 @@
   animation: hero-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Video/imagem de fundo do hero. */
-@keyframes hero-media-in {
-  from { opacity: 0; transform: scale(1.05); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-.hero-media-in {
-  animation: hero-media-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
+/* O fundo do hero nao usa mais keyframe de entrada: o poster precisa pintar
+   no primeiro frame (e o provavel LCP no celular) e o video faz o proprio
+   fade por cima dele quando consegue tocar. Ver HeroMedia.tsx. */

@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { waLink } from '@/config/site';
+import { HeroMedia } from '@/components/sections/HeroMedia';
 
 /* ────────────────────────────────────────────────────────────
    HeroVideo, hero minimal claro com vídeo full-screen.
@@ -20,9 +21,6 @@ import { waLink } from '@/config/site';
    O badge nasce estático; o h1 sobe dentro de uma máscara, o que é transform
    puro e já conta como pintado.
    ──────────────────────────────────────────────────────────── */
-
-const VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_215831_c6a8989c-d716-4d8d-8745-e972a2eec711.mp4';
 
 const HERO_WA_TEXT =
   'Olá! Vim pelo site da Vraxen e quero um orçamento para o meu projeto.';
@@ -54,21 +52,8 @@ export function HeroVideo() {
       style={{ minHeight: '100svh' }}
       aria-label="Apresentação"
     >
-      {/* ── Vídeo de fundo (escondido no celular: fundo branco limpo) ── */}
-      <div className="absolute inset-0 z-0 hidden md:flex items-center justify-center">
-        <div className="hero-media-in w-full h-full">
-          <video
-            src={VIDEO_URL}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="w-full h-full object-cover"
-            aria-hidden="true"
-          />
-        </div>
-      </div>
+      {/* ── Fundo: poster sempre, vídeo só no desktop (ver HeroMedia) ── */}
+      <HeroMedia />
 
       {/* Espaçador (empurra o conteúdo para o rodapé do hero) */}
       <div aria-hidden="true" />
