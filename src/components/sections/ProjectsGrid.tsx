@@ -1,11 +1,18 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { ArrowUpRight } from 'lucide-react';
 import { SplitReveal, Reveal } from '@/components/primitives/RevealText';
-import { ProjectsHoverExpand } from '@/components/ui/projects-hover-expand';
 import { projects } from '@/content/projects';
 import { waLink } from '@/config/site';
+
+/* Swiper e ~40kB gzip. Carregado sob demanda para nao entrar no bundle
+   inicial da home, que ja e o gargalo de renderizacao do site. */
+const ProjectsCoverflow = dynamic(
+  () => import('@/components/ui/projects-coverflow').then((m) => ({ default: m.ProjectsCoverflow })),
+  { ssr: false, loading: () => <div className="h-[34rem] w-full" /> }
+);
 
 export function ProjectsGrid() {
   return (
@@ -36,8 +43,8 @@ export function ProjectsGrid() {
           </Reveal>
         </div>
 
-        {/* Faixas que expandem, com o texto do projeto ao abrir */}
-        <ProjectsHoverExpand projects={projects} />
+        {/* Carrossel coverflow, com o texto do projeto ativo embaixo */}
+        <ProjectsCoverflow projects={projects} />
 
         {/* Mobile CTA */}
         <Reveal className="mt-10 md:hidden">
