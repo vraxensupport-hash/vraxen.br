@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Code2, LayoutDashboard, MessageSquare, Globe } from 'lucide-react';
@@ -46,10 +45,12 @@ const CARDS = [
   },
 ];
 
+/* Iniciais em vez das capas: em disco de 48px a captura de tela vira borrão
+   colorido e não se lê nada. Letra funciona no tamanho que temos. */
 const PROVAS = [
-  { src: '/projects/crevally-black.png', nome: 'Crevally Black' },
-  { src: '/projects/somos-green-life.png', nome: 'Somos Green Life' },
-  { src: '/projects/rafael-mota-toyota.png', nome: 'Rafael Mota, Toyota' },
+  { sigla: 'CB', nome: 'Crevally Black' },
+  { sigla: 'GL', nome: 'Somos Green Life' },
+  { sigla: 'RM', nome: 'Rafael Mota, Toyota' },
 ];
 
 export function HeroPaineis() {
@@ -89,20 +90,6 @@ export function HeroPaineis() {
         >
           Falar no WhatsApp
         </a>
-
-        {/* Decorativa, sangrando na direita como na referência */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-[0.18] mix-blend-multiply"
-        >
-          <Image
-            src="/projects/automacao-prospeccao.png"
-            alt=""
-            fill
-            sizes="220px"
-            className="object-cover object-left"
-          />
-        </div>
       </div>
 
       {/* ── Painel 2: carrossel ── */}
@@ -170,12 +157,12 @@ export function HeroPaineis() {
         <span className="flex shrink-0 items-center">
           {PROVAS.map((p, i) => (
             <span
-              key={p.src}
+              key={p.sigla}
               title={p.nome}
-              className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-ink sm:h-14 sm:w-14"
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-ink bg-ink-2 font-mono text-[11px] font-bold text-paper-soft sm:h-14 sm:w-14 sm:text-xs"
               style={{ marginLeft: i === 0 ? 0 : '-0.9rem', zIndex: PROVAS.length - i }}
             >
-              <Image src={p.src} alt="" fill sizes="56px" className="object-cover" />
+              {p.sigla}
             </span>
           ))}
         </span>

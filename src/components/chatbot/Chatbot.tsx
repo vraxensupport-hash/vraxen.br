@@ -51,24 +51,39 @@ const FALLBACK: Knowledge = {
 const PRICE_RX = /(pre[çc]o|valor|quanto custa|custa|or[çc]amento|r\$|barato|caro|investimento)/i;
 
 /* ────────────────────────────────────────────────────────────
-   sendToAI(), isolada e comentada.
-   Ponto único de plugagem de uma API de IA no futuro.
-   Enquanto retornar null, o chatbot usa o fluxo de botões (fallback).
-   Para ativar: implemente a chamada e retorne a resposta em texto.
-   ──────────────────────────────────────────────────────────── */
-async function sendToAI(_message: string, _history: Msg[]): Promise<string | null> {
-  // Exemplo de integração futura (deixar comentado até ter a API):
-  //
-  // const res = await fetch('/api/chat', {
-  //   method: 'POST',
-  //   headers: { 'Content-Type': 'application/json' },
-  //   body: JSON.stringify({ message: _message, history: _history }),
-  // });
-  // if (!res.ok) return null;
-  // const data = await res.json();
-  // return data.reply as string;
+   sendToAI(), o único ponto que fala com a IA.
 
-  return null; // API não configurada → usa fluxo de botões
+   Chama /api/chat, que usa a base de conhecimento montada a partir dos
+   próprios arquivos de conteúdo do site (src/lib/chat-knowledge.ts).
+
+   Retorna null sempre que a IA não puder responder: chave não configurada,
+   limite de mensagens, API fora do ar, rede caída. Nesses casos o chatbot
+   segue com o fluxo de botões que já existia, então o visitante nunca fica
+   olhando para um chat morto.
+   ──────────────────────────────────────────────────────────── */
+async function sendToAI(message: string, history: Msg[]): Promise<string | null> {
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message,
+        /* Últimas 10 mensagens: contexto suficiente para a conversa fazer
+           sentido, sem mandar a sessão inteira a cada pergunta. */
+        history: history.slice(-10).map((m) => ({
+          role: m.from === 'bot' ? 'assistant' : 'user',
+          content: m.text,
+        })),
+      }),
+    });
+
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as { reply?: string };
+    return typeof data.reply === 'string' && data.reply.trim() ? data.reply : null;
+  } catch {
+    return null;
+  }
 }
 
 type Phase = 'menu' | 'lead-name' | 'lead-contact' | 'lead-need' | 'done';

@@ -102,7 +102,10 @@ export function HeroMedia() {
         type="button"
         onClick={alternar}
         aria-label={tocando ? 'Pausar o vídeo de fundo' : 'Reproduzir o vídeo de fundo'}
-        className="absolute bottom-5 right-5 z-20 inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-ink/70 px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-paper-soft/60 backdrop-blur-sm transition-colors duration-300 hover:border-white/30 hover:text-paper md:bottom-6 md:right-6"
+        /* Canto superior direito: embaixo o botão caía em cima da faixa de
+           painéis e ficava cortado na borda da tela. Aqui ele fica sobre o
+           vídeo, longe da nav (que é centralizada) e sempre visível. */
+        className="absolute right-4 top-20 z-20 inline-flex items-center gap-2 rounded-full border border-white/[0.16] bg-ink/70 px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-paper-soft/70 backdrop-blur-sm transition-colors duration-300 hover:border-white/35 hover:text-paper md:right-6 md:top-24"
       >
         {tocando ? (
           <Pause size={11} aria-hidden="true" />
