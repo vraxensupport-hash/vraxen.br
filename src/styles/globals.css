@@ -175,20 +175,45 @@
   }
 }
 
-/* Reduced motion */
+/* ────────────────────────────────────────────────────────────
+   Reduced motion.
+
+   Reduzir movimento nao e zerar a interface. Quem liga essa preferencia se
+   incomoda com DESLOCAMENTO: deslize, parallax, escala, loop infinito. Nao
+   com um fade de cor no hover. A versao anterior deste bloco matava toda e
+   qualquer transicao com !important, o que deixava o site sem nenhum
+   feedback visual -- pior do que a norma pede.
+
+   Agora: animacao (keyframes) e deslocamento somem; cor e opacidade seguem
+   funcionando, com duracao curta.
+
+   Nota para quem for testar: no Windows isto liga sozinho quando
+   Configuracoes > Acessibilidade > Efeitos visuais > Efeitos de animacao
+   esta desligado. O site inteiro fica estatico, e e o comportamento correto.
+   ──────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    /* Keyframes vao direto para o estado final (as entradas usam fill both,
+       entao o conteudo aparece pronto em vez de sumir). */
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+
+    /* Troca a lista de propriedades em transicao: transform e tamanho
+       passam a mudar na hora, cor e opacidade continuam suaves. */
+    transition-property: opacity, color, background-color, border-color,
+      fill, stroke, box-shadow !important;
+    transition-duration: 180ms !important;
+
     scroll-behavior: auto !important;
   }
 
+  /* Loops decorativos param de vez. */
   .marquee-track,
   .marquee-track-reverse {
-    animation: none;
+    animation: none !important;
   }
 }
 
