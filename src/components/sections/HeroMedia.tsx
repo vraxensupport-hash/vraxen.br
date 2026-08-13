@@ -1,83 +1,111 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 /* ────────────────────────────────────────────────────────────
-   Janela de mídia do hero.
+   A figura do hero.
 
-   Deixou de ser fundo de tela cheia: agora é um bloco contido. A figura é
-   preta e brilhante sobre fundo off-white, então dentro de um hero preto ela
-   vira uma janela clara recortada — o elemento-assinatura da página.
+   COR — o vídeo original tem uma luz irisada azul e magenta no rosto, fora
+   da paleta. Foi dessaturado E invertido no encode (hue=s=0,negate): a
+   figura vira branca sobre preto, então ela se dissolve no fundo do site em
+   vez de morar dentro de uma caixa branca. Sem moldura, sem borda.
+   Tudo no encode, não em filtro CSS: zero custo em runtime.
 
-   TRATAMENTO DE COR: o vídeo original tinha uma luz irisada azul e magenta
-   no rosto, fora da paleta. Foi dessaturado para preto e branco puro no
-   próprio encode (ffmpeg hue=s=0), não por filtro CSS: assim não custa nada
-   em runtime e o arquivo já sai na cor certa.
-   Testei antes rotacionar o matiz para o vermelho da marca e tingir só as
-   altas luzes; as duas versões contaminaram o fundo (uma deixou verde no
-   rosto, a outra deixou o fundo laranja). Em preto e branco a figura fica
-   exatamente na marca, e o vermelho continua sendo acento só da interface.
-
-   Enquadramento: o original é 16:9 com a figura à direita e muito vazio à
-   esquerda. Foi recortado no encode para 4:5 centrado nela (crop 1728x2160),
-   senão o object-cover da janela retrato cortaria a figura fora.
-
-   O <video> só é MONTADO no desktop. "Existir" tem que ser literal: antes
-   ele ficava num `hidden md:flex` e o Lighthouse mobile baixava os 339kB do
-   mesmo jeito, porque display:none não impede o download.
-
-   O poster entra sempre e sem animação de opacidade, para pintar no
-   primeiro frame.
+   MOVIMENTO — scrubbing pelo mouse, como no componente de referência.
+   O vídeo não toca sozinho no desktop: ele avança e volta conforme você move
+   o mouse na horizontal. Isso importa por dois motivos:
+   - é o comportamento que o código original tem;
+   - é movimento COMANDADO pelo usuário, não autônomo, então continua
+     disponível para quem liga prefers-reduced-motion. Antes eu escondia o
+     vídeo inteiro nesse caso e o hero ficava numa foto parada.
+   No celular não há mouse: lá ele toca em loop, e aí sim o autoplay respeita
+   a preferência de movimento reduzido.
    ──────────────────────────────────────────────────────────── */
 
 export function HeroMedia({ className }: { className?: string }) {
-  const [showVideo, setShowVideo] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [pronto, setPronto] = useState(false);
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 768px)');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setShowVideo(desktop.matches && !reduced.matches);
-    update();
-    desktop.addEventListener('change', update);
-    reduced.addEventListener('change', update);
+    const video = videoRef.current;
+    if (!video) return;
+
+    const semMouse = window.matchMedia('(max-width: 1023px), (pointer: coarse)');
+    const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    /* Sem mouse: toca em loop, desde que o usuário não tenha pedido menos
+       movimento. Aqui o autoplay é movimento autônomo e a preferência vale. */
+    if (semMouse.matches) {
+      if (reduzido.matches) return;
+      video.loop = true;
+      video.play().catch(() => {});
+      return;
+    }
+
+    /* Com mouse: o usuário conduz o vídeo. */
+    let alvo = 0;
+    let anteriorX: number | null = null;
+    let quadro = 0;
+
+    const aplicar = () => {
+      quadro = 0;
+      if (!video.duration || Number.isNaN(video.duration)) return;
+      video.currentTime = alvo;
+    };
+
+    const aoMover = (e: MouseEvent) => {
+      const duracao = video.duration;
+      if (!duracao || Number.isNaN(duracao)) return;
+
+      if (anteriorX === null) {
+        anteriorX = e.clientX;
+        return;
+      }
+
+      const delta = e.clientX - anteriorX;
+      anteriorX = e.clientX;
+
+      alvo += (delta / window.innerWidth) * 0.8 * duracao;
+      /* Dá a volta em vez de bater na parede: o loop fica contínuo nos dois
+         sentidos, independente de para que lado o mouse anda. */
+      alvo = ((alvo % duracao) + duracao) % duracao;
+
+      if (!quadro) quadro = window.requestAnimationFrame(aplicar);
+    };
+
+    window.addEventListener('mousemove', aoMover, { passive: true });
     return () => {
-      desktop.removeEventListener('change', update);
-      reduced.removeEventListener('change', update);
+      window.removeEventListener('mousemove', aoMover);
+      if (quadro) window.cancelAnimationFrame(quadro);
     };
   }, []);
 
   return (
-    <div
-      className={cn('relative overflow-hidden bg-white', className)}
-      aria-hidden="true"
-    >
+    <div className={cn('pointer-events-none relative', className)} aria-hidden="true">
+      {/* Poster: pinta no primeiro frame, sem animar opacidade. */}
       <Image
         src="/hero/vraxen-figura.jpg"
         alt=""
         fill
-        sizes="(max-width: 1024px) 92vw, 40vw"
-        className="object-cover object-center"
+        sizes="(max-width: 1024px) 90vw, 50vw"
+        className="object-cover object-bottom"
       />
 
-      {showVideo && (
-        <video
-          src="/hero/vraxen-figura.mp4"
-          poster="/hero/vraxen-figura.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          onCanPlay={() => setVideoReady(true)}
-          className={cn(
-            'absolute inset-0 h-full w-full object-cover transition-opacity duration-700',
-            videoReady ? 'opacity-100' : 'opacity-0'
-          )}
-        />
-      )}
+      <video
+        ref={videoRef}
+        src="/hero/vraxen-figura.mp4"
+        poster="/hero/vraxen-figura.jpg"
+        muted
+        playsInline
+        preload="auto"
+        onLoadedData={() => setPronto(true)}
+        className={cn(
+          'absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-700',
+          pronto ? 'opacity-100' : 'opacity-0'
+        )}
+      />
     </div>
   );
 }

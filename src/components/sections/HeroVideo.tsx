@@ -6,23 +6,20 @@ import { HeroMedia } from '@/components/sections/HeroMedia';
 /* ────────────────────────────────────────────────────────────
    Hero.
 
-   POV: preto editorial. A hero anterior era branca, com um vídeo de tela
-   cheia atrás e o texto espremido num gradiente na base. O site inteiro é
-   preto — a pessoa entrava e parecia outra marca até rolar a página.
+   A figura não mora mais dentro de uma janela com borda: ela é invertida no
+   encode (branca sobre preto) e sangra direto no fundo do site, com máscara
+   de gradiente dissolvendo as bordas. Era a moldura branca que estava feia.
 
-   Agora a tipografia é a protagonista, sobre o preto da casa, e o vídeo
-   (mão preta sobre fundo branco) vira uma JANELA CLARA recortada dentro do
-   escuro. É o elemento-assinatura: contraste máximo, e usa um ativo que já
-   era da marca em vez de mais um fundo genérico.
+   Ela reage ao mouse (ver HeroMedia): o vídeo avança e volta conforme você
+   move o cursor. Movimento comandado pelo usuário, não autoplay.
 
-   Vermelho com parcimônia, como manda a referência: só no ponto do título,
-   no dot pulsante e no CTA principal. Nada mais.
+   Vermelho com parcimônia, como manda a referência da marca: só o ponto do
+   título, o dot pulsante e o CTA principal.
 
-   PERFORMANCE — por que não tem motion/react aqui:
-   a entrada é CSS (.hero-rise / .hero-fade-up em globals.css), então começa
-   no primeiro paint em vez de esperar a hidratação. O título, que é o
-   elemento de LCP, sobe dentro de uma máscara: transform puro, sem animar
-   opacidade, então nasce pintado. O componente é server component, zero JS.
+   PERFORMANCE: entrada em CSS (.hero-rise / .hero-fade-up), então começa no
+   primeiro paint em vez de esperar hidratação. O h1, que é o elemento de
+   LCP, sobe dentro de máscaras — transform puro, sem animar opacidade,
+   então nasce pintado.
    ──────────────────────────────────────────────────────────── */
 
 const HERO_WA_TEXT =
@@ -30,7 +27,12 @@ const HERO_WA_TEXT =
 
 const TAGS = ['Sites', 'Sistemas Web', 'Automação'];
 
-/* Linha do título que sobe de dentro de uma máscara. */
+/* Máscara que dissolve a figura no preto em vez de cortá-la num retângulo. */
+const MASCARA_MOBILE =
+  'linear-gradient(to bottom, black 0%, black 52%, transparent 88%)';
+const MASCARA_DESKTOP =
+  'linear-gradient(to right, transparent 0%, black 26%, black 100%)';
+
 function Linha({ children, delay }: { children: React.ReactNode; delay: number }) {
   return (
     <span className="block overflow-hidden">
@@ -48,20 +50,39 @@ export function HeroVideo() {
       style={{ minHeight: '100svh' }}
       aria-label="Apresentação"
     >
-      {/* Brilho vinho, ancorado no canto onde o olho entra */}
+      {/* Brilho vinho */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 70% 55% at 15% 20%, rgb(var(--wine) / 0.28) 0%, transparent 62%), radial-gradient(ellipse 45% 40% at 85% 90%, rgb(var(--red) / 0.07) 0%, transparent 70%)',
+            'radial-gradient(ellipse 65% 50% at 12% 18%, rgb(var(--wine) / 0.26) 0%, transparent 62%)',
         }}
       />
 
-      <div className="container relative z-10 grid items-end gap-10 pb-14 pt-28 md:pb-16 md:pt-32 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
-        {/* ── Coluna do texto ── */}
-        <div className="min-w-0">
-          {/* Estático de propósito: é o primeiro texto a pintar. */}
+      {/* ── A figura, sangrando no fundo ── */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[58%] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[52%]"
+        style={{
+          WebkitMaskImage: MASCARA_MOBILE,
+          maskImage: MASCARA_MOBILE,
+        }}
+      >
+        <div
+          className="h-full w-full"
+          style={{
+            WebkitMaskImage: MASCARA_DESKTOP,
+            maskImage: MASCARA_DESKTOP,
+          }}
+        >
+          <HeroMedia className="h-full w-full" />
+        </div>
+      </div>
+
+      {/* ── Texto ── */}
+      <div className="container relative z-10 pb-14 pt-28 md:pb-16 md:pt-32">
+        <div className="max-w-[54ch] lg:max-w-[46ch]">
           <div className="mb-7 flex items-center gap-2.5">
             <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
               <span
@@ -78,7 +99,7 @@ export function HeroVideo() {
           <h1
             className="font-display font-light text-paper"
             style={{
-              fontSize: 'clamp(2.6rem, 9vw, 6rem)',
+              fontSize: 'clamp(2.6rem, 8.5vw, 5.6rem)',
               lineHeight: 0.94,
               letterSpacing: '-0.035em',
             }}
@@ -94,7 +115,7 @@ export function HeroVideo() {
           </h1>
 
           <p
-            className="hero-fade-up mt-7 max-w-[46ch] font-sans leading-relaxed text-paper-dim"
+            className="hero-fade-up mt-7 max-w-[44ch] font-sans leading-relaxed text-paper-dim"
             style={{ fontSize: 'clamp(0.95rem, 1.4vw, 1.1rem)', animationDelay: '0.28s' }}
           >
             Sites, sistemas web e automação de WhatsApp, construídos do zero para o
@@ -127,19 +148,11 @@ export function HeroVideo() {
               Ver projetos
             </Link>
           </div>
-        </div>
 
-        {/* ── A janela clara: assinatura da página ── */}
-        <div
-          className="hero-fade-up relative lg:pb-2"
-          style={{ animationDelay: '0.42s' }}
-        >
-          {/* 4:5 nos dois tamanhos: é o recorte em que a figura foi encodada,
-              então o object-cover não corta nada dela. */}
-          <HeroMedia className="aspect-[4/5] w-full" />
-
-          {/* Rodapé da janela: o que fazemos, sem virar mais um card */}
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div
+            className="hero-fade-up mt-10 flex flex-wrap items-center gap-x-5 gap-y-2"
+            style={{ animationDelay: '0.42s' }}
+          >
             {TAGS.map((tag, i) => (
               <span key={tag} className="flex items-center gap-5">
                 {i > 0 && <span aria-hidden className="h-3 w-px bg-white/[0.14]" />}
@@ -148,7 +161,7 @@ export function HeroVideo() {
                 </span>
               </span>
             ))}
-            <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.16em] text-paper-soft/40">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper-soft/35">
               PT · ES · EN
             </span>
           </div>
