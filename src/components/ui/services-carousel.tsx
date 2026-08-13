@@ -72,6 +72,12 @@ const CSS = `
   border-radius: 1.5rem;
   overflow: hidden;
 }
+/* Os botões têm 44px e ficam colados no fundo, então o centro deles está a
+   22px da base. Os bullets vêm a 10px por padrão e ficariam desalinhados. */
+.vx-servicos .swiper-pagination {
+  bottom: 20px !important;
+}
+
 /* Quadrados para casar com as setas. Bolinha ao lado de botão quadrado fica
    sem intenção. O ativo é mais largo, então dá para achar a posição no
    carrossel sem depender só da cor. */
@@ -256,24 +262,31 @@ export function ServicesCarousel({
 
           Os dois botões dividem a mesma borda (o segundo perde a da esquerda),
           então leem como um controle só em vez de dois botões soltos. */}
-      <div className="absolute bottom-0 right-0 z-20 hidden sm:flex">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-5 sm:gap-7">
         {[
-          { cls: 'vx-serv-prev', Icon: ChevronLeft, label: 'Serviço anterior', primeiro: true },
-          { cls: 'vx-serv-next', Icon: ChevronRight, label: 'Próximo serviço', primeiro: false },
-        ].map(({ cls, Icon, label, primeiro }) => (
-          <button
-            key={cls}
-            type="button"
-            aria-label={label}
-            className={cn(
-              cls,
-              'flex h-11 w-11 items-center justify-center border border-white/[0.14] bg-ink/80 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper',
-              !primeiro && 'border-l-0'
-            )}
-          >
-            <Icon size={18} />
-          </button>
-        ))}
+          { cls: 'vx-serv-prev', Icon: ChevronLeft, label: 'Serviço anterior' },
+          /* Vão nos dois lados dos bullets, então este vão no meio é o lugar
+             deles: o Swiper centraliza a paginação na largura toda, e sem o
+             espaço reservado as setas cairiam em cima. */
+          null,
+          { cls: 'vx-serv-next', Icon: ChevronRight, label: 'Próximo serviço' },
+        ].map((botao, i) =>
+          botao === null ? (
+            <span key="vao" aria-hidden="true" className="w-28 shrink-0" />
+          ) : (
+            <button
+              key={botao.cls}
+              type="button"
+              aria-label={botao.label}
+              className={cn(
+                botao.cls,
+                'pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center border border-white/[0.14] bg-ink/80 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper'
+              )}
+            >
+              <botao.Icon size={18} />
+            </button>
+          )
+        )}
       </div>
     </div>
   );
