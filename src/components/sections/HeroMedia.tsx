@@ -33,7 +33,26 @@ export function HeroMedia() {
     const video = videoRef.current;
     if (!video) return;
     video.loop = true;
-    video.play().catch(() => {});
+
+    /* O vídeo tem 339kB e o poster já está em cache: em rede local ele fica
+       pronto ANTES do React hidratar e pendurar o onLoadedData. O evento
+       acontece sem ninguém escutando, `pronto` nunca vira true, e o vídeo
+       fica preso em opacity-0 para sempre — só se vê o poster parado atrás.
+       Era esse o "fundo que não se mexe". readyState >= 2 (HAVE_CURRENT_DATA)
+       significa que já existe frame, então perguntar vale mais que esperar. */
+    if (video.readyState >= 2) setPronto(true);
+
+    video.play().catch(() => {
+      /* Se a política de autoplay do browser recusar, tenta de novo no
+         primeiro toque ou clique da pessoa, que é quando ela passa a valer. */
+      const destravar = () => {
+        video.play().catch(() => {});
+        window.removeEventListener('pointerdown', destravar);
+        window.removeEventListener('keydown', destravar);
+      };
+      window.addEventListener('pointerdown', destravar, { once: true });
+      window.addEventListener('keydown', destravar, { once: true });
+    });
   }, []);
 
   return (
@@ -56,6 +75,8 @@ export function HeroMedia() {
         playsInline
         preload="auto"
         onLoadedData={() => setPronto(true)}
+        onCanPlay={() => setPronto(true)}
+        onPlaying={() => setPronto(true)}
         className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
           pronto ? 'opacity-100' : 'opacity-0'
         }`}

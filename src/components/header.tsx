@@ -143,7 +143,7 @@ function Wordmark({ tamanho = 'md' }: { tamanho?: 'sm' | 'md' }) {
     <span
       className="wordmark font-display font-light lowercase text-paper whitespace-nowrap"
       style={{
-        fontSize: tamanho === 'sm' ? '1.05rem' : '1.2rem',
+        fontSize: tamanho === 'sm' ? '1.15rem' : '1.45rem',
         fontVariationSettings: '"SOFT" 60, "opsz" 144',
       }}
     >
@@ -434,7 +434,7 @@ export function Header() {
           /* Uma classe por propriedade, sempre via ternário. Emitir duas
              md:max-w (ou duas cores de borda) faz o Tailwind decidir pela
              ordem no CSS, não pela ordem escrita aqui. */
-          rolou ? 'md:max-w-3xl' : 'md:max-w-4xl',
+          rolou ? 'md:max-w-5xl' : 'md:max-w-6xl',
           /* Em repouso ela fica COLADA no topo, transparente e sem borda:
              nada de pílula, só os links sobre o vídeo. Ao rolar é que
              descola, desce 0.5rem, estreita e ganha fundo, borda e sombra. */
@@ -447,9 +447,12 @@ export function Header() {
       >
         <nav
           aria-label="Navegação principal"
+          /* Em repouso a barra é alta (h-20) para os links não ficarem colados
+             na borda da tela, que era o que apertava. Ao rolar ela encolhe
+             para h-14 e vira a pílula compacta. */
           className={cn(
-            'flex h-14 w-full items-center justify-between px-4 md:h-12 md:transition-all md:duration-300 md:ease-out',
-            rolou && 'md:px-2'
+            'flex w-full items-center justify-between px-4 md:transition-all md:duration-300 md:ease-out',
+            rolou ? 'h-16 md:h-14 md:px-3' : 'h-20 md:px-6'
           )}
         >
           <Link
@@ -457,7 +460,7 @@ export function Header() {
             aria-label="Vraxen, início"
             className="flex items-center rounded-md p-2 transition-colors hover:bg-white/[0.06]"
           >
-            <Wordmark tamanho="sm" />
+            <Wordmark tamanho={rolou ? 'sm' : 'md'} />
           </Link>
 
           <div className="hidden items-center gap-1 md:flex">
@@ -471,7 +474,7 @@ export function Header() {
                     onMouseEnter={() => (secao.painel ? abrirMega(secao) : setMegaAberto(null))}
                     onFocus={() => (secao.painel ? abrirMega(secao) : setMegaAberto(null))}
                     className={cn(
-                      'flex h-8 items-center rounded-md px-3 font-sans text-[13px] font-medium leading-none transition-colors duration-200 hover:bg-white/[0.06]',
+                      'flex h-9 items-center rounded-md px-4 font-sans text-[15px] font-medium leading-none transition-colors duration-200 hover:bg-white/[0.06]',
                       ativo || megaAberto?.slug === secao.slug
                         ? 'text-paper'
                         : 'text-paper-soft hover:text-paper'
@@ -492,9 +495,9 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Falar no WhatsApp"
-              className="flex h-8 w-8 items-center justify-center rounded-md transition-colors duration-150 hover:bg-[#25D366]/[0.12]"
+              className="flex h-9 w-9 items-center justify-center rounded-md transition-colors duration-150 hover:bg-[#25D366]/[0.12]"
             >
-              <svg width="15" height="15" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                 <path
                   d="M16 2C8.268 2 2 8.268 2 16c0 2.47.67 4.784 1.836 6.773L2 30l7.418-1.808A13.93 13.93 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.54 11.54 0 01-5.898-1.612l-.424-.25-4.4 1.072 1.1-4.28-.278-.44A11.558 11.558 0 014.4 16c0-6.396 5.204-11.6 11.6-11.6S27.6 9.604 27.6 16 22.396 27.6 16 27.6zm6.354-8.668c-.348-.174-2.058-1.016-2.378-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.102 1.364-.202.232-.406.26-.754.086-.348-.174-1.47-.542-2.8-1.726-1.034-.922-1.732-2.062-1.934-2.41-.202-.348-.022-.536.152-.708.156-.156.348-.406.522-.61.174-.202.232-.348.348-.58.116-.232.058-.436-.028-.61-.086-.174-.784-1.888-1.074-2.588-.282-.68-.57-.588-.784-.598l-.668-.012c-.232 0-.61.086-.928.434-.32.348-1.218 1.19-1.218 2.9s1.246 3.364 1.42 3.596c.174.232 2.452 3.744 5.942 5.252.83.358 1.478.572 1.982.732.832.264 1.59.226 2.188.138.668-.1 2.058-.842 2.348-1.654.29-.812.29-1.508.204-1.654-.086-.146-.32-.232-.668-.406z"
                   fill="#25D366"
@@ -504,7 +507,7 @@ export function Header() {
 
             <Link
               href="/contato"
-              className="ml-1 inline-flex h-8 items-center rounded-md bg-paper px-3.5 font-sans text-[13px] font-medium text-ink transition-colors duration-200 hover:bg-paper-dim"
+              className="ml-2 inline-flex h-10 items-center rounded-md bg-paper px-5 font-sans text-[15px] font-medium text-ink transition-colors duration-200 hover:bg-paper-dim"
             >
               Agendar
             </Link>
