@@ -429,14 +429,18 @@ export function Header() {
       <header
         onMouseLeave={agendarFechamento}
         className={cn(
-          'fixed inset-x-0 top-0 z-50 mx-auto w-full border-b border-transparent',
+          'fixed inset-x-0 top-0 z-50 mx-auto w-full border-b',
           'md:rounded-md md:border md:transition-all md:duration-300 md:ease-out',
-          /* Uma classe de largura por vez: emitir duas md:max-w faz o Tailwind
-             decidir pela ordem no CSS, não pela ordem escrita aqui. */
+          /* Uma classe por propriedade, sempre via ternário. Emitir duas
+             md:max-w (ou duas cores de borda) faz o Tailwind decidir pela
+             ordem no CSS, não pela ordem escrita aqui. */
           rolou ? 'md:max-w-3xl' : 'md:max-w-4xl',
+          /* Em repouso ela fica COLADA no topo, transparente e sem borda:
+             nada de pílula, só os links sobre o vídeo. Ao rolar é que
+             descola, desce 0.5rem, estreita e ganha fundo, borda e sombra. */
           rolou || menuAberto || megaAberto
             ? 'border-white/[0.10] bg-ink/95 backdrop-blur-sm'
-            : 'bg-ink/80 backdrop-blur-sm md:border-white/[0.07]',
+            : 'border-transparent bg-transparent',
           rolou && 'md:top-2 md:shadow-[0_8px_30px_rgb(0_0_0_/_0.5)]',
           megaAberto && 'md:rounded-b-none md:border-b-transparent'
         )}
