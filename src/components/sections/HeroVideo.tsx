@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { waLink } from '@/config/site';
 import { HeroMedia } from '@/components/sections/HeroMedia';
+import { HeroPaineis } from '@/components/sections/HeroPaineis';
 
 /* ────────────────────────────────────────────────────────────
    Hero.
@@ -24,27 +25,6 @@ import { HeroMedia } from '@/components/sections/HeroMedia';
 
 const HERO_WA_TEXT =
   'Olá! Vim pelo site da Vraxen e quero um orçamento para o meu projeto.';
-
-const FUNIL = [
-  {
-    n: '01',
-    titulo: 'Site',
-    desc: 'Presença que converte visita em conversa',
-    href: '/servicos/sites',
-  },
-  {
-    n: '02',
-    titulo: 'Sistema',
-    desc: 'ERP e painel que organizam a operação',
-    href: '/servicos/sistemas',
-  },
-  {
-    n: '03',
-    titulo: 'Automação',
-    desc: 'WhatsApp e processos rodando sozinhos',
-    href: '/servicos/automacao',
-  },
-];
 
 function Linha({ children, delay }: { children: React.ReactNode; delay: number }) {
   return (
@@ -139,33 +119,12 @@ export function HeroVideo() {
         </div>
       </div>
 
-      {/* ── O funil, no rodapé do hero ── */}
-      <div className="container relative z-10 pb-10 md:pb-12">
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.06] sm:grid-cols-3">
-          {FUNIL.map((etapa, i) => (
-            <Link
-              key={etapa.n}
-              href={etapa.href}
-              className="hero-fade-up group flex items-start gap-4 bg-ink/70 p-5 backdrop-blur-sm transition-colors duration-300 hover:bg-ink-2/80"
-              style={{ animationDelay: `${0.58 + i * 0.08}s` }}
-            >
-              <span className="font-mono text-[10px] leading-none text-red">{etapa.n}</span>
-              <span className="min-w-0">
-                <span className="flex items-center gap-2 font-display text-lg font-light leading-none text-paper">
-                  {etapa.titulo}
-                  <ArrowRight
-                    size={13}
-                    aria-hidden="true"
-                    className="text-paper-soft/40 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-red"
-                  />
-                </span>
-                <span className="mt-2 block font-sans text-[13px] leading-relaxed text-paper-soft/70">
-                  {etapa.desc}
-                </span>
-              </span>
-            </Link>
-          ))}
-        </div>
+      {/* ── Faixa de painéis no rodapé do hero ── */}
+      <div
+        className="hero-fade-up container relative z-10 pb-10 md:pb-12"
+        style={{ animationDelay: '0.58s' }}
+      >
+        <HeroPaineis />
       </div>
     </section>
   );
