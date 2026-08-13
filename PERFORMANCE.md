@@ -74,6 +74,23 @@ nenhuma economia de rede mexeu no número.
 paint clipa o elemento grudado) e `SistemasShowcase`, `Manifesto` e `ServicesFlow`
 (são scroll-linked e medem a própria altura).
 
+## Lição do carrossel de projetos (Swiper)
+
+`dynamic({ ssr: false })` **não basta**. O Swiper (~98 kB) ficou fora do bundle
+inicial, mas o chunk ainda era baixado logo depois da hidratação, disputando
+banda no 4G simulado:
+
+| | FCP | LCP |
+|---|---|---|
+| Só `dynamic({ssr:false})` | 2,9 s | 5,0 s |
+| + só monta perto da viewport | **2,4 s** | **4,7 s** |
+
+O componente agora só é montado quando a seção entra em `useInView` com margem
+de 400px. Quem não rola até os projetos não paga nada por ele. Verificado no
+relatório: **0 chunks de Swiper baixados no load**.
+
+Vale como regra para as próximas bibliotecas pesadas do site.
+
 ## Próximo passo para chegar em LCP < 2,5 s
 
 O caminho passa por **reduzir o custo de renderização da home**, não por cortar

@@ -2,19 +2,29 @@
 
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { useRef } from 'react';
+import { useInView } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { SplitReveal, Reveal } from '@/components/primitives/RevealText';
 import { projects } from '@/content/projects';
 import { waLink } from '@/config/site';
 
-/* Swiper e ~40kB gzip. Carregado sob demanda para nao entrar no bundle
-   inicial da home, que ja e o gargalo de renderizacao do site. */
+/* Swiper sao ~98kB de JS. Com dynamic({ssr:false}) sozinho ele ficava fora do
+   bundle inicial, mas o chunk ainda era baixado logo depois da hidratacao, e
+   isso custou 0.5s de FCP e 0.4s de LCP no Lighthouse mobile (4G simulado).
+   Por isso ele so e montado quando a secao chega perto da viewport: quem nunca
+   rola ate os projetos nao paga nada por ele. */
 const ProjectsCoverflow = dynamic(
   () => import('@/components/ui/projects-coverflow').then((m) => ({ default: m.ProjectsCoverflow })),
   { ssr: false, loading: () => <div className="h-[34rem] w-full" /> }
 );
 
 export function ProjectsGrid() {
+  const carouselRef = useRef<HTMLDivElement>(null);
+  // margin generosa: comeca a baixar antes de a pessoa chegar, para o
+  // carrossel ja estar de pe quando ela enxergar a secao.
+  const nearViewport = useInView(carouselRef, { once: true, margin: '400px 0px' });
+
   return (
     <section className="section border-b border-white/[0.06]" aria-labelledby="projects-title">
       <div className="container">
@@ -43,8 +53,12 @@ export function ProjectsGrid() {
           </Reveal>
         </div>
 
-        {/* Carrossel coverflow, com o texto do projeto ativo embaixo */}
-        <ProjectsCoverflow projects={projects} />
+        {/* Carrossel coverflow, com o texto do projeto ativo embaixo.
+            O ref segura o lugar para o IntersectionObserver medir mesmo antes
+            de o Swiper existir, e evita salto de layout quando ele monta. */}
+        <div ref={carouselRef} className="min-h-[34rem]">
+          {nearViewport && <ProjectsCoverflow projects={projects} />}
+        </div>
 
         {/* Mobile CTA */}
         <Reveal className="mt-10 md:hidden">
