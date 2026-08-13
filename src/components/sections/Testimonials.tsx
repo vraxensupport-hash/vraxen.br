@@ -1,17 +1,29 @@
 import { Reveal } from '@/components/primitives/RevealText';
 import { testimonials } from '@/content/testimonials';
-import { TestimonialsColumn } from '@/components/ui/testimonials-columns-1';
+import {
+  TestimonialsColumn,
+  DEPOIMENTOS_CSS,
+} from '@/components/ui/testimonials-columns-1';
 
-/* 8 depoimentos em 3 colunas. A terceira reaproveita 5-8 porque 8 não divide
-   por 3; o overlap fica invisível, já que as colunas correm em velocidades
-   diferentes e nunca alinham o mesmo card lado a lado. */
+/* São 8 depoimentos em 3 colunas, sem repetir nenhum: 3 / 3 / 2.
+
+   Antes a terceira era slice(5, 8) e reaproveitava o #6 da segunda. Em
+   movimento ninguém via, porque as colunas correm em velocidades diferentes e
+   nunca alinham o mesmo card lado a lado. Só que quando o marquee para (é o
+   que acontece com prefers-reduced-motion), a repetição fica escancarada,
+   parada, uma do lado da outra. */
 const col1 = testimonials.slice(0, 3);
 const col2 = testimonials.slice(3, 6);
-const col3 = testimonials.slice(5, 8);
+const col3 = testimonials.slice(6, 8);
 
 export function Testimonials() {
   return (
-    <section className="section border-b border-ghost/[0.06] overflow-hidden" aria-labelledby="testimonials-title">
+    <section
+      className="section border-b border-ghost/[0.06] overflow-hidden"
+      aria-labelledby="testimonials-title"
+    >
+      <style>{DEPOIMENTOS_CSS}</style>
+
       <div className="container mb-12">
         <Reveal>
           <p className="section-label mb-4">06 / O QUE DIZEM</p>
@@ -28,16 +40,23 @@ export function Testimonials() {
           </h2>
         </Reveal>
         <Reveal delay={0.18}>
-          <p className="font-sans text-paper-dim mt-4 max-w-[48ch]" style={{ fontSize: 'var(--fs-lead)' }}>
+          <p
+            className="font-sans text-paper-dim mt-4 max-w-[48ch]"
+            style={{ fontSize: 'var(--fs-lead)' }}
+          >
             Resultados reais de clientes de Boa Vista e do Brasil.
           </p>
         </Reveal>
       </div>
 
-      <div className="flex justify-center gap-4 [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)] max-h-[740px] overflow-hidden">
-        <TestimonialsColumn testimonials={col1} duration={20} />
-        <TestimonialsColumn testimonials={col2} className="hidden md:block" duration={26} />
-        <TestimonialsColumn testimonials={col3} className="hidden lg:block" duration={23} />
+      {/* Dentro do container: antes era um bloco centrado na largura da tela,
+          e as colunas não batiam com a margem esquerda do título. */}
+      <div className="container">
+        <div className="vx-depo grid grid-cols-1 items-start gap-5 overflow-hidden md:grid-cols-2 lg:grid-cols-3">
+          <TestimonialsColumn testimonials={col1} duration={20} />
+          <TestimonialsColumn testimonials={col2} duration={26} />
+          <TestimonialsColumn testimonials={col3} className="hidden lg:block" duration={23} />
+        </div>
       </div>
     </section>
   );
