@@ -4,22 +4,25 @@ import { waLink } from '@/config/site';
 import { HeroMedia } from '@/components/sections/HeroMedia';
 
 /* ────────────────────────────────────────────────────────────
-   HeroVideo, hero minimal claro com vídeo full-screen.
-   Versão nova (experimental). Para voltar ao hero anterior,
-   troque <HeroVideo /> por <Hero /> em src/app/(marketing)/page.tsx.
+   Hero.
 
-   PERFORMANCE — por que aqui não tem motion/react:
-   a entrada era feita com `initial={{opacity:0}}` + delay de 0.5s a 1.17s.
-   Como motion só roda depois da hidratação, o texto do hero ficava proibido
-   de pintar por ~1.4s ALÉM do tempo de carregar e executar o JS, e o
-   Lighthouse mobile marcava LCP em 4.9s apontando justamente para o badge
-   daqui. Agora a entrada é CSS (classes .hero-rise / .hero-fade-up em
-   globals.css): começa no primeiro paint, sem esperar JS, e o componente
-   voltou a ser server component (zero JS no bundle).
+   POV: preto editorial. A hero anterior era branca, com um vídeo de tela
+   cheia atrás e o texto espremido num gradiente na base. O site inteiro é
+   preto — a pessoa entrava e parecia outra marca até rolar a página.
 
-   Regra: o texto que costuma ser o LCP (badge + h1) nunca anima opacidade.
-   O badge nasce estático; o h1 sobe dentro de uma máscara, o que é transform
-   puro e já conta como pintado.
+   Agora a tipografia é a protagonista, sobre o preto da casa, e o vídeo
+   (mão preta sobre fundo branco) vira uma JANELA CLARA recortada dentro do
+   escuro. É o elemento-assinatura: contraste máximo, e usa um ativo que já
+   era da marca em vez de mais um fundo genérico.
+
+   Vermelho com parcimônia, como manda a referência: só no ponto do título,
+   no dot pulsante e no CTA principal. Nada mais.
+
+   PERFORMANCE — por que não tem motion/react aqui:
+   a entrada é CSS (.hero-rise / .hero-fade-up em globals.css), então começa
+   no primeiro paint em vez de esperar a hidratação. O título, que é o
+   elemento de LCP, sobe dentro de uma máscara: transform puro, sem animar
+   opacidade, então nasce pintado. O componente é server component, zero JS.
    ──────────────────────────────────────────────────────────── */
 
 const HERO_WA_TEXT =
@@ -27,18 +30,11 @@ const HERO_WA_TEXT =
 
 const TAGS = ['Sites', 'Sistemas Web', 'Automação'];
 
-const LANGS = [
-  { flag: '🇧🇷', label: 'Português' },
-  { flag: '🇪🇸', label: 'Español' },
-  { flag: '🇺🇸', label: 'English' },
-];
-
-/* Palavra que sobe de dentro de uma máscara. Transform puro, sem opacidade:
-   a palavra já está pintada quando a animação começa. */
-function Word({ children, delay }: { children: React.ReactNode; delay: number }) {
+/* Linha do título que sobe de dentro de uma máscara. */
+function Linha({ children, delay }: { children: React.ReactNode; delay: number }) {
   return (
-    <span className="inline-block overflow-hidden align-bottom mr-[0.22em]">
-      <span className="hero-rise inline-block" style={{ animationDelay: `${delay}s` }}>
+    <span className="block overflow-hidden">
+      <span className="hero-rise block" style={{ animationDelay: `${delay}s` }}>
         {children}
       </span>
     </span>
@@ -48,127 +44,111 @@ function Word({ children, delay }: { children: React.ReactNode; delay: number })
 export function HeroVideo() {
   return (
     <section
-      className="relative flex flex-col justify-between overflow-hidden bg-white"
+      className="relative flex flex-col justify-end overflow-hidden bg-ink"
       style={{ minHeight: '100svh' }}
       aria-label="Apresentação"
     >
-      {/* ── Fundo: poster sempre, vídeo só no desktop (ver HeroMedia) ── */}
-      <HeroMedia />
-
-      {/* Espaçador (empurra o conteúdo para o rodapé do hero) */}
-      <div aria-hidden="true" />
-
-      {/* ── Conteúdo inferior sobre gradiente branco ── */}
+      {/* Brilho vinho, ancorado no canto onde o olho entra */}
       <div
-        className="relative z-30 w-full"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(to top, #ffffff 0%, rgba(255,255,255,0.8) 50%, transparent 100%)',
+            'radial-gradient(ellipse 70% 55% at 15% 20%, rgb(var(--wine) / 0.28) 0%, transparent 62%), radial-gradient(ellipse 45% 40% at 85% 90%, rgb(var(--red) / 0.07) 0%, transparent 70%)',
         }}
-      >
-        <div className="container flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-8 pb-24 md:pb-14 pt-20 md:pt-24">
-          {/* Bloco esquerdo */}
-          <div>
-            {/* Subtítulo. É o elemento de LCP no mobile: entra estático, sem
-                animação nenhuma, para pintar no primeiro frame. */}
-            <div className="flex items-center gap-2.5 mb-5">
-              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-[#EF0606] opacity-60" style={{ animation: 'scroll-pulse 1.6s ease-in-out infinite' }} />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#EF0606]" />
-              </span>
-              <span className="font-sans text-[13px] text-black/55">
-                Empresa brasileira, atendemos o mundo todo
-              </span>
-            </div>
+      />
 
-            {/* Título com palavras animadas */}
-            <h1
-              className="font-sans font-light text-black"
-              style={{
-                fontSize: 'clamp(2.1rem, 8.5vw, 4.5rem)',
-                letterSpacing: '-0.03em',
-                lineHeight: 1.02,
-              }}
-            >
-              <span className="block">
-                <Word delay={0.06}>Um</Word>
-                <Word delay={0.11}>estúdio,</Word>
-                <Word delay={0.16}>zero</Word>
-              </span>
-              <span className="block">
-                <Word delay={0.21}>
-                  limites<span style={{ color: '#EF0606' }}>.</span>
-                </Word>
-                <Word delay={0.26}>Sob</Word>
-                <Word delay={0.31}>medida.</Word>
-              </span>
-            </h1>
-
-            {/* Botões */}
-            <div
-              className="hero-fade-up flex flex-col sm:flex-row sm:items-center gap-3 mt-7 md:mt-8"
-              style={{ animationDelay: '0.34s' }}
-            >
-              <a
-                href={waLink(HERO_WA_TEXT)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Quero meu orçamento pelo WhatsApp"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#EF0606] text-white font-sans text-sm font-medium px-6 py-3.5 sm:py-3 hover:bg-[#c50505] transition-colors duration-300 active:scale-[0.98]"
-              >
-                Quero meu orçamento
-                <ArrowRight size={15} aria-hidden="true" />
-              </a>
-              <Link
-                href="/projetos"
-                aria-label="Ver projetos da Vraxen"
-                className="inline-flex items-center justify-center rounded-full border border-black/35 text-black font-sans text-sm px-6 py-3.5 sm:py-3 hover:border-black/60 hover:bg-black/[0.03] transition-colors duration-300"
-              >
-                Ver projetos
-              </Link>
-            </div>
-
-            {/* Idiomas, chips no desktop */}
-            <div
-              className="hero-fade-up hidden md:flex flex-wrap items-center gap-2.5 mt-7"
-              style={{ animationDelay: '0.42s' }}
-            >
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-black/40 mr-1">
-                Falamos
-              </span>
-              {LANGS.map((lang) => (
-                <span
-                  key={lang.label}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/70 backdrop-blur border border-black/[0.10] text-black/70 font-sans text-[12px] px-3 py-1.5 shadow-[0_2px_10px_rgb(0_0_0_/_0.06)]"
-                >
-                  <span className="text-[13px] leading-none">{lang.flag}</span>
-                  {lang.label}
-                </span>
-              ))}
-            </div>
-
-            {/* Idiomas, texto simples no celular */}
-            <p
-              className="hero-fade-up md:hidden mt-6 font-sans text-[13px] text-black/55"
-              style={{ animationDelay: '0.42s' }}
-            >
-              Atendemos em português, espanhol e inglês.
-            </p>
+      <div className="container relative z-10 grid items-end gap-10 pb-14 pt-28 md:pb-16 md:pt-32 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+        {/* ── Coluna do texto ── */}
+        <div className="min-w-0">
+          {/* Estático de propósito: é o primeiro texto a pintar. */}
+          <div className="mb-7 flex items-center gap-2.5">
+            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span
+                className="absolute inline-flex h-full w-full rounded-full bg-red opacity-60"
+                style={{ animation: 'scroll-pulse 1.6s ease-in-out infinite' }}
+              />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-red" />
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper-soft/70">
+              Empresa brasileira, atendemos o mundo todo
+            </span>
           </div>
 
-          {/* Bloco direito, tags (escondido no celular para não poluir) */}
-          <div
-            className="hero-fade-up hidden md:flex flex-wrap items-center gap-2 shrink-0"
-            style={{ animationDelay: '0.46s' }}
+          <h1
+            className="font-display font-light text-paper"
+            style={{
+              fontSize: 'clamp(2.6rem, 9vw, 6rem)',
+              lineHeight: 0.94,
+              letterSpacing: '-0.035em',
+            }}
           >
-            {TAGS.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full bg-white border border-black/[0.12] text-black/70 font-sans text-[11px] px-4 py-2"
-              >
-                {tag}
+            <Linha delay={0.05}>Um estúdio,</Linha>
+            <Linha delay={0.12}>
+              <em className="italic text-paper-dim" style={{ fontVariationSettings: '"SOFT" 100' }}>
+                zero limites
+              </em>
+              <span className="text-red">.</span>
+            </Linha>
+            <Linha delay={0.19}>Sob medida.</Linha>
+          </h1>
+
+          <p
+            className="hero-fade-up mt-7 max-w-[46ch] font-sans leading-relaxed text-paper-dim"
+            style={{ fontSize: 'clamp(0.95rem, 1.4vw, 1.1rem)', animationDelay: '0.28s' }}
+          >
+            Sites, sistemas web e automação de WhatsApp, construídos do zero para o
+            seu negócio. Sem template, sem enrolação.
+          </p>
+
+          <div
+            className="hero-fade-up mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+            style={{ animationDelay: '0.34s' }}
+          >
+            <a
+              href={waLink(HERO_WA_TEXT)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Quero meu orçamento pelo WhatsApp"
+              className="group inline-flex items-center justify-center gap-2.5 bg-red px-7 py-4 font-mono text-[12px] uppercase tracking-widest text-paper transition-colors duration-300 hover:bg-red-deep active:scale-[0.98]"
+            >
+              Quero meu orçamento
+              <ArrowRight
+                size={15}
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </a>
+            <Link
+              href="/projetos"
+              aria-label="Ver projetos da Vraxen"
+              className="inline-flex items-center justify-center border border-white/[0.14] px-7 py-4 font-mono text-[12px] uppercase tracking-widest text-paper-soft transition-colors duration-300 hover:border-white/30 hover:text-paper"
+            >
+              Ver projetos
+            </Link>
+          </div>
+        </div>
+
+        {/* ── A janela clara: assinatura da página ── */}
+        <div
+          className="hero-fade-up relative lg:pb-2"
+          style={{ animationDelay: '0.42s' }}
+        >
+          <HeroMedia className="aspect-[4/3] w-full lg:aspect-[5/6]" />
+
+          {/* Rodapé da janela: o que fazemos, sem virar mais um card */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            {TAGS.map((tag, i) => (
+              <span key={tag} className="flex items-center gap-5">
+                {i > 0 && <span aria-hidden className="h-3 w-px bg-white/[0.14]" />}
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper-soft/60">
+                  {tag}
+                </span>
               </span>
             ))}
+            <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.16em] text-paper-soft/40">
+              PT · ES · EN
+            </span>
           </div>
         </div>
       </div>

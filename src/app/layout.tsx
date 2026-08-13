@@ -9,16 +9,16 @@ import '@/styles/globals.css';
 /* Fraunces e a fonte de display (titulos, wordmark).
    - eixo WONK removido: nao ha uma unica ocorrencia dele no codigo, so
      engordava o arquivo variavel. opsz e SOFT continuam, esses sao usados.
-   - preload: false de proposito. O texto do topo da home (h1 e badge, que
-     e onde o Lighthouse aponta o LCP) usa font-sans/Manrope, nao esta aqui.
-     Preloadar 118kB de display fazia a fonte que NAO define o LCP competir
-     com a que define. Fraunces carrega normalmente, com swap. */
+   - preload LIGADO de volta: com o hero reescrito o h1 passou a ser
+     font-display, entao Fraunces virou a fonte do elemento de LCP. A regra e
+     preloadar a fonte que define o LCP, e so ela. Enquanto o h1 era Manrope,
+     preloadar Fraunces era o contrario disso e ela ficava aqui com false. */
 const fraunces = Fraunces({
   subsets: ['latin'],
   variable: '--font-display',
   axes: ['opsz', 'SOFT'],
   display: 'swap',
-  preload: false,
+  preload: true,
 });
 
 const manrope = Manrope({

@@ -2,6 +2,9 @@ import { Reveal } from '@/components/primitives/RevealText';
 import { testimonials } from '@/content/testimonials';
 import { TestimonialsColumn } from '@/components/ui/testimonials-columns-1';
 
+/* 8 depoimentos em 3 colunas. A terceira reaproveita 5-8 porque 8 não divide
+   por 3; o overlap fica invisível, já que as colunas correm em velocidades
+   diferentes e nunca alinham o mesmo card lado a lado. */
 const col1 = testimonials.slice(0, 3);
 const col2 = testimonials.slice(3, 6);
 const col3 = testimonials.slice(5, 8);
