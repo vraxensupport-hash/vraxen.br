@@ -59,9 +59,9 @@ export default function SobrePage() {
           </Reveal>
           <Reveal delay={0.1}>
             <h1 className="font-display font-light leading-tight" style={{ fontSize: 'var(--fs-h1)' }}>
-              Um studio.
+              Engenharia.
               <br />
-              <em className="italic text-paper-dim">Seis disciplinas.</em>
+              <em className="italic text-paper-dim">Não improviso.</em>
             </h1>
           </Reveal>
         </div>
@@ -87,7 +87,7 @@ export default function SobrePage() {
               </Reveal>
               <Reveal delay={0.15}>
                 <p className="font-sans text-paper-dim leading-relaxed mb-6" style={{ fontSize: 'var(--fs-lead)' }}>
-                  Não somos uma agência de 50 pessoas com contas gigantes e processo engessado. Somos um studio, pequeno por escolha, meticuloso por princípio. Cada projeto passa por um time reduzido que conhece profundamente o seu negócio.
+                  Não somos uma agência de 50 pessoas com contas gigantes e processo engessado. Somos um time de engenharia, enxuto por escolha e meticuloso por princípio. Cada projeto passa por gente que conhece profundamente o seu negócio.
                 </p>
               </Reveal>
               <Reveal delay={0.2}>

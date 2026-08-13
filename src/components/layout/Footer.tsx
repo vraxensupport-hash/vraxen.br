@@ -31,7 +31,7 @@ export function Footer() {
               vraxen<span className="dot text-red">.</span>
             </Link>
             <p className="font-sans text-sm text-paper-soft leading-relaxed max-w-[28ch]">
-              Creative studio de tecnologia. Sites, sistemas e automação que geram resultado.
+              Engenharia de software. Sites, sistemas e automação que geram resultado.
             </p>
           </div>
 

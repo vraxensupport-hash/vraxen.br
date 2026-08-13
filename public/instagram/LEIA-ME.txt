@@ -1,0 +1,3 @@
+Salve aqui as imagens dos posts do Instagram.
+Depois adicione o bloco correspondente em src/content/instagram.ts
+(as instrucoes estao no topo daquele arquivo).

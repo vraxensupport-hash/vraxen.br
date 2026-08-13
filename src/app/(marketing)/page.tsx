@@ -24,6 +24,7 @@ const CareersTeaser     = dynamic(() => import('@/components/sections/CareersTea
 const SocialConnect     = dynamic(() => import('@/components/sections/SocialConnect').then(m => ({ default: m.SocialConnect })));
 const FAQ               = dynamic(() => import('@/components/sections/FAQ').then(m => ({ default: m.FAQ })));
 const CTAFinal          = dynamic(() => import('@/components/sections/CTAFinal').then(m => ({ default: m.CTAFinal })));
+const InstagramFeed     = dynamic(() => import('@/components/sections/InstagramFeed').then(m => ({ default: m.InstagramFeed })));
 
 const CircularRevealHeading = dynamic(
   () => import('@/components/ui/circular-reveal-heading').then(m => ({ default: m.CircularRevealHeading })),
@@ -35,7 +36,7 @@ const CircularRevealHeading = dynamic(
 export const metadata: Metadata = {
   title: 'Vraxen | Sites, Sistemas e Automação',
   description:
-    'Creative studio de tecnologia em Boa Vista–RR. Sites em 1–5 dias, sistemas web e automação WhatsApp sob medida.',
+    'Engenharia de software em Boa Vista–RR. Sites, sistemas web sob medida e automação de WhatsApp para empresas que precisam crescer.',
 };
 
 const CRH_ITEMS = [
@@ -100,7 +101,7 @@ export default function HomePage() {
                   centerText={
                     <div className="text-center">
                       <p className="wordmark font-display font-extrabold text-4xl text-paper tracking-tight lowercase">vraxen<span className="text-red">.</span></p>
-                      <p className="font-mono text-[9px] text-paper-soft/50 uppercase tracking-[0.2em] mt-1">creative studio</p>
+                      <p className="font-mono text-[9px] text-paper-soft/50 uppercase tracking-[0.2em] mt-1">engenharia de software</p>
                     </div>
                   }
                 />
@@ -124,6 +125,8 @@ export default function HomePage() {
       <div className="cv-section"><Process /></div>
       <div className="cv-section"><Cases /></div>
       <div className="cv-section"><Testimonials /></div>
+      {/* Some sozinha enquanto content/instagram.ts estiver vazio */}
+      <div className="cv-section"><InstagramFeed /></div>
       <div className="cv-section"><CareersTeaser /></div>
       <div className="cv-section"><SocialConnect /></div>
       <FAQ />

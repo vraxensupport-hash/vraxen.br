@@ -199,7 +199,6 @@
        entao o conteudo aparece pronto em vez de sumir). */
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    animation-delay: 0ms !important;
 
     /* Troca a lista de propriedades em transicao: transform e tamanho
        passam a mudar na hora, cor e opacidade continuam suaves. */
@@ -215,6 +214,24 @@
   .marquee-track-reverse {
     animation: none !important;
   }
+
+  /* Excecao: a entrada do hero nao some, so perde o deslocamento.
+     Movimento reduzido pede menos DESLOCAMENTO, nao tela morta -- opacidade
+     e segura e mantem a pagina viva para quem tem a preferencia ligada.
+     O animation-delay inline segue valendo, entao o escalonamento continua. */
+  .hero-rise,
+  .hero-fade-up {
+    animation-name: hero-soft-in !important;
+    animation-duration: 520ms !important;
+    animation-timing-function: ease-out !important;
+    animation-fill-mode: both !important;
+  }
+}
+
+/* Entrada so de opacidade, usada sob prefers-reduced-motion. */
+@keyframes hero-soft-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 @keyframes infinite-ribbon {

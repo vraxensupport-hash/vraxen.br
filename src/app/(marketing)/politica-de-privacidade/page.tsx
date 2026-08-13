@@ -41,7 +41,7 @@ export default function PoliticaPrivacidadePage() {
 
             <Block title="1. Quem somos">
               <p>
-                <strong className="text-paper">{COMPANY}</strong>, studio de tecnologia e criação digital, com sede em {CITY}.
+                <strong className="text-paper">{COMPANY}</strong>, empresa de engenharia de software e criação digital, com sede em {CITY}.
                 Responsável pelo tratamento de dados: equipe da Vraxen.
                 Contato para assuntos de privacidade: <a href={`mailto:${CONTACT_EMAIL}`} className="text-paper hover:text-red transition-colors underline underline-offset-2">{CONTACT_EMAIL}</a>
               </p>

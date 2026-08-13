@@ -114,7 +114,7 @@ export function IntroCinematic() {
               transition={{ duration: 0.4, ease: EASE, delay: 0.55 }}
               className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.35em] text-[rgb(162_160_152)] mt-6"
             >
-              creative studio
+              engenharia de software
             </motion.p>
           </div>
 
