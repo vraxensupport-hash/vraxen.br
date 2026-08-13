@@ -99,7 +99,11 @@ export function ServicesCarousel({
                 src={capa}
                 alt=""
                 fill
-                sizes="(max-width: 1024px) 92vw, 900px"
+                /* O card ocupa a largura do .container: 1440px de teto menos
+                   2x clamp(1.25rem, 4vw, 4rem) de padding = ~1312px no
+                   desktop largo. Declarar 900px aqui fazia o next/image
+                   escolher uma fonte menor que a caixa e subir a escala. */
+                sizes="(max-width: 1024px) 92vw, 1350px"
                 className="object-cover object-top"
               />
               <span
