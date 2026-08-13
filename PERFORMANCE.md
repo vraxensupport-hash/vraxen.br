@@ -1,31 +1,94 @@
 # Performance — Vraxen (PT-BR)
 
-Stack: **Next.js 14 (App Router)** em Vercel/Hostinger. Boa parte da otimização já é feita pelo framework.
+Stack: **Next.js 14 (App Router)**. Última medição: **2026-08-12**, branch `renovacao`.
 
-## Já otimizado pelo Next (nativo)
-- **Imagens**: `next/image` com `formats: ['image/avif','image/webp']` + `srcset`/`sizes` automáticos e lazy por padrão.
-- **Fontes**: `next/font` (Fraunces, Manrope, JetBrains Mono) — self-hosted, `display: swap`, subset latin, preload.
-- **Code splitting**: automático por rota; seções pesadas em `dynamic()`.
-- **Headers de segurança/cache**: definidos em `next.config.mjs`.
+## Medição atual (Lighthouse mobile, 4G simulado, build de produção)
 
-## Melhorias aplicadas (Tarefa 7)
-| Ação | Antes | Depois |
+| Métrica | Base (antes da renovação) | Agora | Meta |
+|---|---|---|---|
+| Performance | 77 | **77** | 90+ |
+| LCP | 4,9 s | **4,6 s** | < 2,5 s ❌ |
+| FCP | 2,4 s | 2,4 s | |
+| Speed Index | 4,1 s | **3,5 s** | |
+| CLS | 0 | 0 | ✅ |
+| Bundle home | 254 kB First Load | 253 kB | |
+| Bytes da home | — | **−2,4 MB** | |
+
+> ⚠️ **A meta de LCP não foi atingida.** O score do Lighthouse não mudou. O que
+> melhorou de forma consistente foi o Speed Index (−0,6 s) e o peso real em bytes.
+
+## Metodologia (leia antes de comparar números)
+
+As medições foram feitas em **máquina de desenvolvimento Windows sob carga**
+(build e encode rodando no mesmo host). Cinco rodadas do **mesmo commit** deram:
+
+```
+LCP           4.0 / 4.7 / 4.6 / 4.7 / 4.7  s
+Style&Layout  2998 / 1804 / 1636 / 1405 / 3064  ms
+TBT           80 / 250 / 300 / 410  ms
+```
+
+Ou seja: **só dá para confiar em diferença acima de ~0,7 s de LCP**, e TBT aqui
+não serve para nada. Todo número acima é **mediana de 3 a 5 rodadas**.
+A validação de verdade tem que sair no **deploy real** — pendência que a versão
+anterior deste documento já registrava e que continua aberta.
+
+## O gargalo real (medido, não suposto)
+
+Três hipóteses foram testadas e **duas falharam**:
+
+| Hipótese | Previsão | Resultado |
 |---|---|---|
-| Dependência morta `@number-flow/react` | instalada e não usada | **removida** (package.json + lockfile) |
-| Chatbot | no bundle compartilhado de todas as páginas | **code-split** (`dynamic`, `ssr:false`) — fora do caminho crítico |
-| WebGL (LineWaves) e galeria 3D | — | confirmado: carregam **on-demand** (dynamic + `IntersectionObserver` + guard `innerWidth < 768` em mobile) |
-| `prefers-reduced-motion` | — | respeitado em `globals.css`, `card-stack`, `story-scroll` |
+| Intro cinematográfica de 2,6 s segura o LCP | −2 a −3 s | **−0,2 s.** O overlay cobria o hero, mas o texto pintava atrás dele; o LCP nunca esteve preso ali. O ganho real foi no Speed Index. |
+| Vídeo de 2,65 MB domina o LCP | grande | **0 s.** Remover 2,65 MB não moveu o ponteiro. |
+| Entrada do hero em JS atrasa o LCP | grande | pequeno, mas a correção é certa de qualquer forma |
 
-## Métricas de build (produção)
-Home `/`: **290 kB** page JS · **475 kB** First Load JS.
-Demais rotas: 96–180 kB First Load. Shared por todas: **87.8 kB**.
+O que a auditoria encontrou de fato:
 
-> O peso do home vem do **design animado rico** (shaders WebGL + galeria 3D + múltiplas seções com motion). Os elementos mais pesados são carregados sob demanda (`ssr:false`), então **não entram no First Load real**; as seções de conteúdo (SEO) permanecem em SSR.
+```
+Style & Layout .......... ~1800-3000 ms   ← dominante
+Script Evaluation ....... ~1450 ms
+```
 
-## Recomendações para ir além (90+ mobile), se desejado
-1. Auditar `motion/react` — consolidar animações e usar `LazyMotion` para reduzir o bundle do motion.
-2. Servir versão estática/leve da galeria 3D e do shader em mobile (imagem em vez de WebGL).
-3. Rodar **Lighthouse mobile** no deploy real e medir LCP/CLS/INP (não foi possível rodar headless neste ambiente — pendência de validação no ambiente de deploy).
+**O LCP está preso em trabalho de renderização, não em bytes de rede.** A home
+renderiza 21 seções em SSR no mesmo documento (54 kB de HTML), e o navegador paga
+estilo + layout do documento inteiro antes de pintar o topo. É por isso que
+nenhuma economia de rede mexeu no número.
+
+## Aplicado nesta rodada
+
+| Ação | Efeito |
+|---|---|
+| Vídeo do hero self-hosted, 4K → 1920, sem áudio | 2716 kB → **339 kB** |
+| Vídeo não é montado no mobile (`display:none` **não** impede download) | −339 kB no celular |
+| Poster do hero via `next/image` | ~3 kB servido |
+| `content-visibility: auto` em 15 das 21 seções | pula estilo/layout do que está fora da tela |
+| Fraunces: eixo `WONK` removido + fora do preload | 118 kB saem do caminho crítico |
+| Favicon 512×512 (41 kB) → 32×32 (1,5 kB) | −40 kB |
+| `transition-all` → `transition` em 31 lugares | menos propriedades por recálculo |
+| Entrada do hero em CSS, não em JS | pinta no primeiro paint, sem esperar hidratação |
+| `MotionConfig reducedMotion="user"` + guards de GSAP | `prefers-reduced-motion` passa a valer |
+
+`content-visibility` **não** foi aplicado em: `HeroVideo` (está na dobra),
+`ProjectConfigurator` e `FAQ` (têm `position:sticky` dentro, e o containment de
+paint clipa o elemento grudado) e `SistemasShowcase`, `Manifesto` e `ServicesFlow`
+(são scroll-linked e medem a própria altura).
+
+## Próximo passo para chegar em LCP < 2,5 s
+
+O caminho passa por **reduzir o custo de renderização da home**, não por cortar
+mais bytes. Em ordem de leverage:
+
+1. **Não renderizar as 21 seções de uma vez.** Hoje todas vão em SSR no HTML
+   inicial. Mover as seções abaixo da dobra para `dynamic()` com `ssr: false`
+   tiraria a maior parte do DOM do caminho crítico — com o custo de SEO nas
+   seções que viram client-only, o que precisa de decisão.
+2. **Auditar `blur()`, `backdrop-blur` e `box-shadow` grandes**, que são os
+   maiores geradores de custo de paint em celular.
+3. Medir no deploy real antes de qualquer outra coisa: pode ser que boa parte
+   deste LCP seja artefato do servidor local (o otimizador de imagem do Next
+   chegou a levar 1810 ms para servir 3 kB em cache frio; na Vercel isso vem do CDN).
 
 ## Validação
-`next build` → **exit 0**, 24 páginas geradas. Typecheck `tsc --noEmit` → **exit 0**.
+
+`next build` → exit 0, 24 páginas · `tsc --noEmit` → exit 0 · `next lint` → 0 warnings.
