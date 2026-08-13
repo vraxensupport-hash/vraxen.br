@@ -64,9 +64,11 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       {/* .cv-section = content-visibility: auto. Ver globals.css.
-          Fica de fora quem esta na dobra (HeroVideo), quem tem sticky dentro
-          (ProjectConfigurator, FAQ) e quem e scroll-linked e precisa medir a
-          propria altura (SistemasShowcase, Manifesto, ServicesFlow). */}
+          Fica de fora quem esta na dobra (HeroVideo), quem tem sticky ou pin
+          dentro (ProjectConfigurator, FAQ, PricingSection) e quem e
+          scroll-linked e precisa medir a propria altura (SistemasShowcase,
+          Manifesto). O ServicesFlow saiu dessa lista: deixou de ser
+          story-scroll e virou carrossel. */}
       <HeroVideo />
       <SistemasShowcase />
       <div className="cv-section"><LogoStrip /></div>

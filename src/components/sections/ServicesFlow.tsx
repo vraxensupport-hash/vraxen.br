@@ -1,269 +1,84 @@
 'use client';
 
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import FlowArt, { FlowSection } from '@/components/ui/story-scroll';
+import dynamic from 'next/dynamic';
+import { useRef } from 'react';
+import { useInView } from 'motion/react';
+import { SplitReveal, Reveal } from '@/components/primitives/RevealText';
 import { services } from '@/content/services';
+import type { ServicoSlide } from '@/components/ui/services-carousel';
 
-/* ── Paleta ───────────────────────────────── */
-const MATTE_BLACK   = '#0a0a0b';
-const MATTE_BLACK_2 = '#0e0e10';
-const DARK_RED      = '#7a1a1a';
-const DARK_RED_2    = '#5c1212';
-const WHITE         = '#EFEEE8';
-const WHITE_DIM     = '#d7d5ce';
-const WHITE_SOFT    = '#a8a59e';
+/* ────────────────────────────────────────────────────────────
+   "Três serviços. Uma equipe."
+
+   Era um story-scroll de quatro painéis de tela cheia (FlowArt/FlowSection),
+   que ocupava quatro alturas de viewport para dizer o que cabe num carrossel.
+   Agora o cabeçalho fica fixo e os três serviços viraram slides com efeito
+   creative: o da frente desliza para o lado enquanto o de trás sobe da
+   profundidade.
+
+   Swiper entra sob demanda, quando a seção chega perto da viewport. Só
+   dynamic({ssr:false}) não bastaria: o chunk seria baixado logo após a
+   hidratação e disputaria banda no 4G (medido no carrossel de projetos:
+   custava 0.5s de FCP).
+   ──────────────────────────────────────────────────────────── */
+
+const ServicesCarousel = dynamic(
+  () => import('@/components/ui/services-carousel').then((m) => ({ default: m.ServicesCarousel })),
+  { ssr: false, loading: () => <div className="min-h-[32rem] w-full" /> }
+);
+
+/* Cada serviço acompanhado da capa de um projeto que o comprova. */
+const SLIDES: ServicoSlide[] = [
+  { service: services[0], capa: '/projects/nova-store.png' },
+  { service: services[1], capa: '/projects/rafael-mota-toyota.png' },
+  { service: services[2], capa: '/projects/automacao-prospeccao.png' },
+];
 
 export function ServicesFlow() {
-  const sitesService      = services[0]; // 01, Sites
-  const sistemasService   = services[1]; // 02, Sistemas Web
-  const automacaoService  = services[2]; // 03, Automação
+  const ref = useRef<HTMLDivElement>(null);
+  const perto = useInView(ref, { once: true, margin: '400px 0px' });
 
   return (
-    <FlowArt aria-label="Serviços Vraxen">
-      {/* ═══════════════════════════════════════════════════════
-          SEÇÃO 0, HEADER: "O QUE FAZEMOS"
-          Fundo: preto fosco
-      ═══════════════════════════════════════════════════════ */}
-      <FlowSection
-        aria-label="O que fazemos"
-        style={{ backgroundColor: MATTE_BLACK, color: WHITE }}
-      >
-        <p
-          className="font-mono text-xs font-bold uppercase tracking-[0.2em]"
-          style={{ color: WHITE_SOFT }}
-        >
-          O QUE FAZEMOS
-        </p>
+    <section className="section border-b border-white/[0.06]" aria-label="Serviços Vraxen">
+      <div className="container">
+        <div className="mb-12 flex flex-col gap-8 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <Reveal>
+              <p className="section-label mb-5">O QUE FAZEMOS</p>
+            </Reveal>
+            <SplitReveal
+              text="Três serviços."
+              as="h2"
+              delay={0.1}
+              stagger={0.05}
+              className="font-display font-light uppercase leading-[0.9] tracking-tight text-paper"
+              style={{ fontSize: 'clamp(2.6rem, 7vw, 5.5rem)' } as React.CSSProperties}
+            />
+            <SplitReveal
+              text="Uma equipe."
+              as="h2"
+              delay={0.22}
+              stagger={0.05}
+              className="font-display font-light italic uppercase leading-[0.9] tracking-tight text-paper-dim"
+              style={{ fontSize: 'clamp(2.6rem, 7vw, 5.5rem)' } as React.CSSProperties}
+            />
+          </div>
 
-        <hr className="my-[2vw] border-t border-white/[0.08]" style={{ borderStyle: 'solid' }} />
-
-        <div>
-          <h2
-            className="font-display font-light leading-[0.88] uppercase tracking-tight"
-            style={{ fontSize: 'clamp(3.5rem, 12vw, 14rem)', color: WHITE }}
-          >
-            Três
-            <br />
-            <span style={{ color: WHITE_DIM }} className="italic">serviços.</span>
-            <br />
-            Uma
-            <br />
-            <span style={{ color: WHITE_DIM }} className="italic">equipe.</span>
-          </h2>
+          <Reveal delay={0.3} className="lg:max-w-[38ch] lg:pb-3">
+            <p
+              className="font-sans leading-relaxed text-paper-dim"
+              style={{ fontSize: 'var(--fs-lead)' }}
+            >
+              Sites premium, sistemas sob medida e automação inteligente, tudo com a
+              mesma equipe, o mesmo padrão.
+            </p>
+          </Reveal>
         </div>
 
-        <hr className="my-[2vw] border-t border-white/[0.08]" style={{ borderStyle: 'solid' }} />
-
-        <p
-          className="mt-auto max-w-[50ch] font-sans leading-relaxed"
-          style={{ fontSize: 'clamp(1rem, 2.5vw, 2rem)', color: WHITE_DIM }}
-        >
-          Sites premium, sistemas sob medida e automação inteligente, tudo com a mesma equipe, o mesmo padrão.
-        </p>
-      </FlowSection>
-
-      {/* ═══════════════════════════════════════════════════════
-          SEÇÃO 1, SITES
-          Fundo: vermelho escuro
-      ═══════════════════════════════════════════════════════ */}
-      <FlowSection
-        aria-label="Sites"
-        style={{ backgroundColor: DARK_RED, color: WHITE }}
-      >
-        <p
-          className="font-mono text-xs font-bold uppercase tracking-[0.2em]"
-          style={{ color: 'rgba(255,255,255,0.5)' }}
-        >
-          {sitesService.number}, {sitesService.title}
-        </p>
-
-        <hr className="my-[2vw] border-t border-white/20" style={{ borderStyle: 'solid' }} />
-
-        <div>
-          <h2
-            className="font-display font-light leading-[0.85] uppercase tracking-tight"
-            style={{ fontSize: 'clamp(3.5rem, 12vw, 14rem)', color: WHITE }}
-          >
-            Sites
-          </h2>
+        <div ref={ref} className="min-h-[32rem]">
+          {perto && <ServicesCarousel slides={SLIDES} />}
         </div>
-
-        <hr className="my-[2vw] border-t border-white/20" style={{ borderStyle: 'solid' }} />
-
-        <p
-          className="max-w-[50ch] font-sans leading-relaxed"
-          style={{ fontSize: 'clamp(1rem, 2.5vw, 1.75rem)', color: WHITE_DIM }}
-        >
-          {sitesService.description}
-        </p>
-
-        <hr className="my-[2vw] border-t border-white/20" style={{ borderStyle: 'solid' }} />
-
-        {/* Deliverables */}
-        <div className="flex flex-wrap gap-[3vw]">
-          {sitesService.deliverables.slice(0, 4).map((d) => (
-            <div key={d} className="min-w-[180px] flex-1">
-              <p
-                className="flex items-start gap-3 font-sans leading-relaxed"
-                style={{ fontSize: 'clamp(0.85rem, 1.3vw, 1.05rem)', color: 'rgba(255,255,255,0.75)' }}
-              >
-                <span className="shrink-0 mt-1" style={{ color: WHITE_SOFT }}>-</span>
-                {d}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <hr className="my-[2vw] border-t border-white/20" style={{ borderStyle: 'solid' }} />
-
-        <div className="mt-auto">
-          <Link
-            href={`/servicos/${sitesService.slug}`}
-            className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest group px-8 py-4 border border-white/30 rounded-full hover:bg-white/10 transition duration-300"
-            style={{ color: WHITE }}
-          >
-            Ver detalhes
-            <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform duration-300" />
-          </Link>
-        </div>
-      </FlowSection>
-
-      {/* ═══════════════════════════════════════════════════════
-          SEÇÃO 2, SISTEMAS WEB
-          Fundo: preto fosco (variação)
-      ═══════════════════════════════════════════════════════ */}
-      <FlowSection
-        aria-label="Sistemas Web"
-        style={{ backgroundColor: MATTE_BLACK_2, color: WHITE }}
-      >
-        <p
-          className="font-mono text-xs font-bold uppercase tracking-[0.2em]"
-          style={{ color: WHITE_SOFT }}
-        >
-          {sistemasService.number}, {sistemasService.title}
-        </p>
-
-        <hr className="my-[2vw] border-t border-white/[0.08]" style={{ borderStyle: 'solid' }} />
-
-        <div>
-          <h2
-            className="font-display font-light leading-[0.85] uppercase tracking-tight"
-            style={{ fontSize: 'clamp(3.5rem, 12vw, 14rem)', color: WHITE }}
-          >
-            Sistemas
-            <br />
-            <span style={{ color: WHITE_DIM }}>Web</span>
-          </h2>
-        </div>
-
-        <hr className="my-[2vw] border-t border-white/[0.08]" style={{ borderStyle: 'solid' }} />
-
-        <p
-          className="max-w-[50ch] font-sans leading-relaxed"
-          style={{ fontSize: 'clamp(1rem, 2.5vw, 1.75rem)', color: WHITE_DIM }}
-        >
-          {sistemasService.description}
-        </p>
-
-        <hr className="my-[2vw] border-t border-white/[0.08]" style={{ borderStyle: 'solid' }} />
-
-        {/* Deliverables, 2 rows */}
-        <div className="flex flex-wrap gap-[3vw]">
-          {sistemasService.deliverables.slice(0, 4).map((d) => (
-            <div key={d} className="min-w-[180px] flex-1">
-              <p
-                className="flex items-start gap-3 font-sans leading-relaxed"
-                style={{ fontSize: 'clamp(0.85rem, 1.3vw, 1.05rem)', color: 'rgba(239,238,232,0.75)' }}
-              >
-                <span className="shrink-0 mt-1" style={{ color: WHITE_SOFT }}>-</span>
-                {d}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <hr className="my-[2vw] border-t border-white/[0.08]" style={{ borderStyle: 'solid' }} />
-
-        <div className="mt-auto">
-          <Link
-            href={`/servicos/${sistemasService.slug}`}
-            className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest group px-8 py-4 border border-white/30 rounded-full hover:bg-white/10 transition duration-300"
-            style={{ color: `rgb(239, 6, 6)` }}
-          >
-            Ver detalhes
-            <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform duration-300" />
-          </Link>
-        </div>
-      </FlowSection>
-
-      {/* ═══════════════════════════════════════════════════════
-          SEÇÃO 3, AUTOMAÇÃO
-          Fundo: vermelho escuro (variação mais profunda)
-      ═══════════════════════════════════════════════════════ */}
-      <FlowSection
-        aria-label="Automação"
-        style={{ backgroundColor: DARK_RED_2, color: WHITE }}
-      >
-        <p
-          className="font-mono text-xs font-bold uppercase tracking-[0.2em]"
-          style={{ color: 'rgba(255,255,255,0.5)' }}
-        >
-          {automacaoService.number}, {automacaoService.title}
-        </p>
-
-        <hr className="my-[2vw] border-t border-white/20" style={{ borderStyle: 'solid' }} />
-
-        <div>
-          <h2
-            className="font-display font-light leading-[0.85] uppercase tracking-tight"
-            style={{ fontSize: 'clamp(3.5rem, 12vw, 14rem)', color: WHITE }}
-          >
-            Auto
-            <br />
-            <span style={{ color: WHITE_DIM }}>mação</span>
-          </h2>
-        </div>
-
-        <hr className="my-[2vw] border-t border-white/20" style={{ borderStyle: 'solid' }} />
-
-        <p
-          className="max-w-[50ch] font-sans leading-relaxed"
-          style={{ fontSize: 'clamp(1rem, 2.5vw, 1.75rem)', color: WHITE_DIM }}
-        >
-          {automacaoService.description}
-        </p>
-
-        <hr className="my-[2vw] border-t border-white/20" style={{ borderStyle: 'solid' }} />
-
-        {/* Deliverables */}
-        <div className="flex flex-wrap gap-[3vw]">
-          {automacaoService.deliverables.slice(0, 4).map((d) => (
-            <div key={d} className="min-w-[180px] flex-1">
-              <p
-                className="flex items-start gap-3 font-sans leading-relaxed"
-                style={{ fontSize: 'clamp(0.85rem, 1.3vw, 1.05rem)', color: 'rgba(255,255,255,0.75)' }}
-              >
-                <span className="shrink-0 mt-1" style={{ color: WHITE_SOFT }}>-</span>
-                {d}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <hr className="my-[2vw] border-t border-white/20" style={{ borderStyle: 'solid' }} />
-
-        <div className="mt-auto">
-          <Link
-            href={`/servicos/${automacaoService.slug}`}
-            className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest group px-8 py-4 border border-white/30 rounded-full hover:bg-white/10 transition duration-300"
-            style={{ color: WHITE }}
-          >
-            Ver detalhes
-            <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform duration-300" />
-          </Link>
-        </div>
-      </FlowSection>
-    </FlowArt>
+      </div>
+    </section>
   );
 }
