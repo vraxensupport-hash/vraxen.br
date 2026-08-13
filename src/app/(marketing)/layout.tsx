@@ -1,4 +1,4 @@
-import { Nav } from '@/components/layout/Nav';
+import { Header } from '@/components/header';
 import { Footer } from '@/components/layout/Footer';
 import { NoiseOverlay } from '@/components/layout/NoiseOverlay';
 import { Cursor } from '@/components/layout/Cursor';
@@ -14,7 +14,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <NoiseOverlay />
       <ScrollProgress />
       <Cursor />
-      <Nav />
+      <Header />
       <WhatsAppButton />
       <ChatbotMount />
       <main id="main-content">
