@@ -27,12 +27,9 @@ const ServicesCarousel = dynamic(
   { ssr: false, loading: () => <div className="min-h-[32rem] w-full" /> }
 );
 
-/* Cada serviço acompanhado da capa de um projeto que o comprova. */
-const SLIDES: ServicoSlide[] = [
-  { service: services[0], capa: '/projects/nova-store.png' },
-  { service: services[1], capa: '/projects/rafael-mota-toyota.png' },
-  { service: services[2], capa: '/projects/automacao-prospeccao.png' },
-];
+/* Sem capa de projeto: a capa é um site inteiro e brigava com o texto do
+   slide. Agora o fundo é a placa técnica em CSS (ver services-carousel). */
+const SLIDES: ServicoSlide[] = services.slice(0, 3).map((service) => ({ service }));
 
 export function ServicesFlow() {
   const ref = useRef<HTMLDivElement>(null);
