@@ -26,7 +26,7 @@ function BentoCard({
       whileHover={{ y: -5 }}
       transition={{ duration: 0.7, delay: index * 0.09, ease: EASE }}
       className={cn(
-        'relative overflow-hidden border border-white/[0.08] bg-ink transition-[border-color,box-shadow] duration-500',
+        'relative overflow-hidden border border-ghost/[0.08] bg-ink transition-[border-color,box-shadow] duration-500',
         'hover:border-red/25 hover:shadow-[0_24px_70px_-18px_rgb(92_12_26_/_0.55)]',
         className
       )}
@@ -155,7 +155,7 @@ function VisualChat() {
               <div className={`px-3 py-1.5 rounded-2xl max-w-[80%] font-sans text-[11px] leading-snug ${
                 msg.from === 'bot'
                   ? 'bg-[#25d366]/15 text-[#25d366] border border-[#25d366]/20 rounded-tr-sm'
-                  : 'bg-white/[0.06] text-white/70 border border-white/[0.06] rounded-tl-sm'
+                  : 'bg-ghost/[0.06] text-ghost/70 border border-ghost/[0.06] rounded-tl-sm'
               }`}>
                 {msg.text}
               </div>
@@ -176,11 +176,11 @@ function VisualChat() {
             <div className={`px-3 py-2 rounded-2xl flex gap-1 ${
               upcoming.from === 'bot'
                 ? 'bg-[#25d366]/10 border border-[#25d366]/15 rounded-tr-sm'
-                : 'bg-white/[0.04] border border-white/[0.05] rounded-tl-sm'
+                : 'bg-ghost/[0.04] border border-ghost/[0.05] rounded-tl-sm'
             }`}>
               {[0, 1, 2].map((d) => (
                 <span key={d}
-                  className={`w-1 h-1 rounded-full ${upcoming.from === 'bot' ? 'bg-[#25d366]/60' : 'bg-white/40'}`}
+                  className={`w-1 h-1 rounded-full ${upcoming.from === 'bot' ? 'bg-[#25d366]/60' : 'bg-ghost/40'}`}
                   style={{ animation: `chat-dot 1s ${d * 0.15}s ease-in-out infinite` }}
                 />
               ))}
@@ -200,7 +200,7 @@ function VisualBrowser() {
   return (
     <div ref={ref} className="px-4 pb-2">
       <motion.div
-        className="w-full rounded-lg overflow-hidden border border-white/[0.08] relative"
+        className="w-full rounded-lg overflow-hidden border border-ghost/[0.08] relative"
         initial={{ opacity: 0, y: 8, scale: 0.97 }}
         animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
         transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
@@ -214,17 +214,21 @@ function VisualBrowser() {
             animation: 'bento-shimmer 3.2s ease-in-out 1.2s infinite',
           }}
         />
-        <div className="bg-white/[0.04] border-b border-white/[0.06] px-3 py-2 flex items-center gap-2">
+        <div className="bg-ghost/[0.04] border-b border-ghost/[0.06] px-3 py-2 flex items-center gap-2">
           <div className="flex gap-1">
-            <span className="w-2 h-2 rounded-full bg-white/10" />
-            <span className="w-2 h-2 rounded-full bg-white/10" />
-            <span className="w-2 h-2 rounded-full bg-white/10" />
+            <span className="w-2 h-2 rounded-full bg-ghost/10" />
+            <span className="w-2 h-2 rounded-full bg-ghost/10" />
+            <span className="w-2 h-2 rounded-full bg-ghost/10" />
           </div>
-          <div className="flex-1 bg-white/[0.04] rounded-full px-2 py-0.5 flex items-center gap-1">
+          <div className="flex-1 bg-ghost/[0.04] rounded-full px-2 py-0.5 flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-[#EF0606]/60" />
-            <span className="font-mono text-[8px] text-white/30">vraxen.online</span>
+            <span className="font-mono text-[8px] text-ghost/30">vraxen.online</span>
           </div>
         </div>
+        {/* Daqui até o fim deste bloco o fundo é #080809 cravado: é a "tela"
+            dentro do mock de navegador, e ela é preta nos dois temas. Por isso
+            aqui continua white/ e não ghost/ — ghost viraria preto no claro e
+            sumiria contra o próprio preto. */}
         <div className="bg-[#080809] px-4 py-3 flex flex-col gap-2.5">
           {[
             { w: 'w-3/4', c: 'bg-white/20', d: 0.5 },
@@ -271,7 +275,7 @@ function PageSpeedBadge() {
   }, [isInView]);
 
   return (
-    <div ref={ref} className="absolute bottom-3 right-3 bg-white/[0.04] border border-white/[0.08] rounded px-2.5 py-1.5 flex items-center gap-2">
+    <div ref={ref} className="absolute bottom-3 right-3 bg-ghost/[0.04] border border-ghost/[0.08] rounded px-2.5 py-1.5 flex items-center gap-2">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
         <circle cx="13" cy="13" r="10" fill="none" stroke="rgb(255 255 255 / 0.08)" strokeWidth="2.5" />
         <motion.circle cx="13" cy="13" r="10" fill="none" stroke="#10b981" strokeWidth="2.5"
@@ -282,7 +286,7 @@ function PageSpeedBadge() {
         />
       </svg>
       <div>
-        <p className="font-mono text-[8px] text-white/30 uppercase tracking-widest">PageSpeed</p>
+        <p className="font-mono text-[8px] text-ghost/30 uppercase tracking-widest">PageSpeed</p>
         <p className="font-display text-xl text-[#10b981] font-light leading-none mt-0.5 tabular-nums">{score}</p>
       </div>
     </div>
@@ -322,7 +326,7 @@ function VisualTimeline() {
                     ? 'border-red text-red'
                     : isDone
                       ? 'border-red/40 text-red/60'
-                      : 'border-white/20 text-paper-soft/60'
+                      : 'border-ghost/20 text-paper-soft/60'
                 }`}
                 animate={{
                   scale: isActive ? 1.15 : 1,
@@ -333,7 +337,7 @@ function VisualTimeline() {
                 {isDone ? '✓' : item.step}
               </motion.div>
               {i < arr.length - 1 && (
-                <div className="w-px h-6 bg-white/[0.06] relative overflow-hidden">
+                <div className="w-px h-6 bg-ghost/[0.06] relative overflow-hidden">
                   <motion.div
                     className="absolute inset-x-0 top-0 bg-red/60"
                     animate={{ height: isDone ? '100%' : '0%' }}
@@ -360,7 +364,7 @@ function VisualDesign() {
   const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
 
   return (
-    <div ref={ref} className="relative border-l border-white/[0.06] p-5 overflow-hidden">
+    <div ref={ref} className="relative border-l border-ghost/[0.06] p-5 overflow-hidden">
       {/* Shimmer */}
       <div
         aria-hidden="true"
@@ -371,9 +375,9 @@ function VisualDesign() {
         }}
       />
       <div className="absolute left-3 top-2 flex gap-1">
-        <span className="block size-2 rounded-full border border-white/[0.10] bg-white/[0.08]" />
-        <span className="block size-2 rounded-full border border-white/[0.10] bg-white/[0.08]" />
-        <span className="block size-2 rounded-full border border-white/[0.10] bg-white/[0.08]" />
+        <span className="block size-2 rounded-full border border-ghost/[0.10] bg-ghost/[0.08]" />
+        <span className="block size-2 rounded-full border border-ghost/[0.10] bg-ghost/[0.08]" />
+        <span className="block size-2 rounded-full border border-ghost/[0.10] bg-ghost/[0.08]" />
       </div>
       <div className="mt-6 flex flex-col gap-3">
         {[
@@ -381,11 +385,11 @@ function VisualDesign() {
             <span className="font-mono text-[9px] text-red uppercase tracking-widest">Design exclusivo</span>
           </div>,
           <div key="b" className="grid grid-cols-2 gap-2">
-            <div className="h-14 bg-white/[0.03] border border-white/[0.06] rounded" />
-            <div className="h-14 bg-white/[0.03] border border-white/[0.06] rounded" />
+            <div className="h-14 bg-ghost/[0.03] border border-ghost/[0.06] rounded" />
+            <div className="h-14 bg-ghost/[0.03] border border-ghost/[0.06] rounded" />
           </div>,
-          <div key="c" className="h-2 bg-white/[0.06] rounded-full w-3/4" />,
-          <div key="d" className="h-2 bg-white/[0.04] rounded-full w-1/2" />,
+          <div key="c" className="h-2 bg-ghost/[0.06] rounded-full w-3/4" />,
+          <div key="d" className="h-2 bg-ghost/[0.04] rounded-full w-1/2" />,
         ].map((el, i) => (
           <motion.div key={i}
             initial={{ opacity: 0, y: 10 }}
@@ -417,7 +421,7 @@ function VisualDesign() {
 /* ── Section ── */
 export function BenefitsSection() {
   return (
-    <section className="section border-b border-white/[0.06] relative overflow-hidden" aria-labelledby="benefits-title">
+    <section className="section border-b border-ghost/[0.06] relative overflow-hidden" aria-labelledby="benefits-title">
       {/* Brilho vinotinto de fundo */}
       <div
         aria-hidden="true"
@@ -466,7 +470,7 @@ export function BenefitsSection() {
           <BentoCard index={0} className="col-span-full lg:col-span-2">
             <div className="p-6 flex flex-col gap-4">
               <div className="flex items-start justify-between">
-                <div className="relative flex aspect-square size-12 rounded-full border border-white/[0.08] items-center justify-center before:absolute before:-inset-2 before:rounded-full before:border before:border-white/[0.04]">
+                <div className="relative flex aspect-square size-12 rounded-full border border-ghost/[0.08] items-center justify-center before:absolute before:-inset-2 before:rounded-full before:border before:border-ghost/[0.04]">
                   <TrendingUp className="size-5 text-red/80" strokeWidth={1} />
                 </div>
                 <div className="flex items-center gap-1.5 bg-red/10 border border-red/20 px-2 py-1 rounded-full">
@@ -489,7 +493,7 @@ export function BenefitsSection() {
           <BentoCard index={1} className="col-span-full sm:col-span-3 lg:col-span-2">
             <div className="pt-6">
               <div className="flex justify-center mb-4">
-                <div className="relative flex aspect-square size-16 rounded-full border border-white/[0.08] items-center justify-center before:absolute before:-inset-2 before:rounded-full before:border before:border-white/[0.04]">
+                <div className="relative flex aspect-square size-16 rounded-full border border-ghost/[0.08] items-center justify-center before:absolute before:-inset-2 before:rounded-full before:border before:border-ghost/[0.04]">
                   {/* Anel girando ao redor do globo */}
                   <motion.span
                     aria-hidden="true"
@@ -514,12 +518,16 @@ export function BenefitsSection() {
           {/* Card 3: WhatsApp Bot */}
           <BentoCard index={2} className="col-span-full sm:col-span-3 lg:col-span-2">
             <div className="pt-6">
-              <div className="flex items-center gap-2 px-4 pb-3 border-b border-white/[0.06]">
+              <div className="flex items-center gap-2 px-4 pb-3 border-b border-ghost/[0.06]">
                 <div className="w-7 h-7 rounded-full bg-[#25d366]/20 border border-[#25d366]/30 flex items-center justify-center">
                   <span className="text-[10px]">🤖</span>
                 </div>
                 <div>
-                  <p className="font-sans text-[11px] text-white font-medium leading-none">Vraxen Bot</p>
+                  {/* Este fica no card do chat, que inverte com o tema — era o
+                      "Vraxen Bot" branco sobre branco. Os outros dois
+                      text-white do arquivo ficam, porque estão sobre o
+                      vermelho da marca, que não inverte. */}
+                  <p className="font-sans text-[11px] text-paper font-medium leading-none">Vraxen Bot</p>
                   <p className="font-mono text-[9px] text-[#25d366] mt-0.5">
                     <span style={{ animation: 'scroll-pulse 1.4s ease-in-out infinite' }} className="inline-block">●</span> online
                   </p>
@@ -539,7 +547,7 @@ export function BenefitsSection() {
           <BentoCard index={3} className="col-span-full lg:col-span-3">
             <div className="grid sm:grid-cols-2 h-full">
               <div className="relative z-10 flex flex-col justify-between gap-10 p-6">
-                <div className="relative flex aspect-square size-12 rounded-full border border-white/[0.08] items-center justify-center before:absolute before:-inset-2 before:rounded-full before:border before:border-white/[0.04]">
+                <div className="relative flex aspect-square size-12 rounded-full border border-ghost/[0.08] items-center justify-center before:absolute before:-inset-2 before:rounded-full before:border before:border-ghost/[0.04]">
                   <Zap className="size-5 text-paper-soft/60" strokeWidth={1} />
                 </div>
                 <div className="space-y-2">
@@ -559,7 +567,7 @@ export function BenefitsSection() {
           <BentoCard index={4} className="col-span-full lg:col-span-3">
             <div className="grid sm:grid-cols-2 h-full">
               <div className="relative z-10 flex flex-col justify-between gap-10 p-6">
-                <div className="relative flex aspect-square size-12 rounded-full border border-white/[0.08] items-center justify-center before:absolute before:-inset-2 before:rounded-full before:border before:border-white/[0.04]">
+                <div className="relative flex aspect-square size-12 rounded-full border border-ghost/[0.08] items-center justify-center before:absolute before:-inset-2 before:rounded-full before:border before:border-ghost/[0.04]">
                   <Clock className="size-5 text-paper-soft/60" strokeWidth={1} />
                 </div>
                 <div className="space-y-2">
@@ -571,7 +579,7 @@ export function BenefitsSection() {
                   </p>
                 </div>
               </div>
-              <div className="relative border-l border-white/[0.06] p-5">
+              <div className="relative border-l border-ghost/[0.06] p-5">
                 <VisualTimeline />
               </div>
             </div>

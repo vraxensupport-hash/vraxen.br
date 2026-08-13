@@ -63,9 +63,14 @@ export function ProjectsCoverflow({
   const isExternal = current.url.startsWith('http');
 
   return (
-    <div className={cn('relative w-full', className)}>
+    <div className={cn('w-full', className)}>
       <style>{CSS}</style>
 
+      {/* Este wrapper existe só para as setas terem uma âncora. O container de
+          fora envolve o carrossel E o texto do projeto, então ancorar nele
+          jogava as setas lá embaixo, em cima de "+6 atendimentos / 2025 /
+          ver projeto". Aqui `bottom-0` é o rodapé do carrossel, e nada mais. */}
+      <div className="relative">
       <Swiper
         effect="coverflow"
         grabCursor
@@ -104,19 +109,17 @@ export function ProjectsCoverflow({
         ))}
       </Swiper>
 
-      {/* Setas quadradas ladeando os bullets, na faixa de baixo. Antes ficavam
-          a 38% da altura, uma de cada lado, e cobriam a capa dos projetos das
-          pontas. O vão de 7rem no meio é o lugar dos bullets: o Swiper
-          centraliza a paginação na largura toda, e sem ele as setas cairiam
-          em cima. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-5 sm:gap-7">
+      {/* Setas quadradas ladeando os bullets, no rodapé do carrossel. O vão do
+          meio é o lugar dos bullets: o Swiper centraliza a paginação na
+          largura toda, e sem espaço reservado as setas cairiam em cima. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-8 sm:gap-12">
         {[
           { cls: 'vx-prev', Icon: ChevronLeft, label: 'Projeto anterior' },
           null,
           { cls: 'vx-next', Icon: ChevronRight, label: 'Próximo projeto' },
         ].map((botao) =>
           botao === null ? (
-            <span key="vao" aria-hidden="true" className="w-28 shrink-0" />
+            <span key="vao" aria-hidden="true" className="w-36 shrink-0 sm:w-44" />
           ) : (
             <button
               key={botao.cls}
@@ -124,13 +127,14 @@ export function ProjectsCoverflow({
               aria-label={botao.label}
               className={cn(
                 botao.cls,
-                'pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center border border-ghost/[0.12] bg-ink/70 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper'
+                'pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center border border-ghost/[0.14] bg-ink/70 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper'
               )}
             >
               <botao.Icon size={18} />
             </button>
           )
         )}
+      </div>
       </div>
 
       {/* Texto do projeto ativo */}

@@ -412,16 +412,16 @@ ${pdfNote}`;
                                 {...codeField}
                                 className="bg-transparent text-paper font-sans text-base py-3 pr-2 focus:outline-none cursor-pointer"
                               >
-                                <option value="+55" className="bg-[#0a0a0b] text-paper">🇧🇷 +55</option>
-                                <option value="+351" className="bg-[#0a0a0b] text-paper">🇵🇹 +351</option>
-                                <option value="+1" className="bg-[#0a0a0b] text-paper">🇺🇸 +1</option>
-                                <option value="+34" className="bg-[#0a0a0b] text-paper">🇪🇸 +34</option>
-                                <option value="+44" className="bg-[#0a0a0b] text-paper">🇬🇧 +44</option>
-                                <option value="+49" className="bg-[#0a0a0b] text-paper">🇩🇪 +49</option>
-                                <option value="+54" className="bg-[#0a0a0b] text-paper">🇦🇷 +54</option>
-                                <option value="+56" className="bg-[#0a0a0b] text-paper">🇨🇱 +56</option>
-                                <option value="+57" className="bg-[#0a0a0b] text-paper">🇨🇴 +57</option>
-                                <option value="+52" className="bg-[#0a0a0b] text-paper">🇲🇽 +52</option>
+                                <option value="+55" className="bg-ink text-paper">🇧🇷 +55</option>
+                                <option value="+351" className="bg-ink text-paper">🇵🇹 +351</option>
+                                <option value="+1" className="bg-ink text-paper">🇺🇸 +1</option>
+                                <option value="+34" className="bg-ink text-paper">🇪🇸 +34</option>
+                                <option value="+44" className="bg-ink text-paper">🇬🇧 +44</option>
+                                <option value="+49" className="bg-ink text-paper">🇩🇪 +49</option>
+                                <option value="+54" className="bg-ink text-paper">🇦🇷 +54</option>
+                                <option value="+56" className="bg-ink text-paper">🇨🇱 +56</option>
+                                <option value="+57" className="bg-ink text-paper">🇨🇴 +57</option>
+                                <option value="+52" className="bg-ink text-paper">🇲🇽 +52</option>
                               </select>
                               <span className="text-paper-soft/30 mx-2">|</span>
                               <input
