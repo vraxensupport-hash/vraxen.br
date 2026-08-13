@@ -3,6 +3,52 @@ import Link from 'next/link';
 import { waLink } from '@/config/site';
 import { HeroMedia } from '@/components/sections/HeroMedia';
 import { HeroPaineis } from '@/components/sections/HeroPaineis';
+import { FileTree, type FileTreeElement } from '@/components/ui/file-tree';
+
+/* A árvore mostra a estrutura de um sistema que a Vraxen entrega, não o repo
+   deste site. Assim ela trabalha: em vez de enfeite de dev, o visitante lê os
+   três serviços (site, painel admin, automação) na forma de arquivos. Os itens
+   em vermelho são os que mais interessam a quem está avaliando. */
+const ARVORE: FileTreeElement[] = [
+  {
+    id: 'raiz',
+    name: 'sistema-do-cliente/',
+    type: 'folder',
+    defaultOpen: true,
+    children: [
+      {
+        id: 'site',
+        name: 'site/',
+        type: 'folder',
+        defaultOpen: true,
+        children: [
+          { id: 'catalogo', name: 'catalogo.tsx' },
+          { id: 'checkout', name: 'checkout.tsx' },
+        ],
+      },
+      {
+        id: 'admin',
+        name: 'painel-admin/',
+        type: 'folder',
+        defaultOpen: true,
+        children: [
+          { id: 'dash', name: 'dashboard.tsx', highlight: true },
+          { id: 'estoque', name: 'estoque.tsx' },
+          { id: 'vendas', name: 'vendas.tsx' },
+        ],
+      },
+      {
+        id: 'auto',
+        name: 'automacao/',
+        type: 'folder',
+        children: [
+          { id: 'wpp', name: 'whatsapp.ts', highlight: true },
+          { id: 'fluxo', name: 'fluxo-n8n.json' },
+        ],
+      },
+    ],
+  },
+];
 
 /* ────────────────────────────────────────────────────────────
    Hero.
@@ -45,7 +91,11 @@ export function HeroVideo() {
     >
       <HeroMedia />
 
-      <div className="container relative z-10 flex flex-1 flex-col justify-center pb-8 pt-28 md:pt-32">
+      {/* Duas colunas no desktop: texto à esquerda, árvore à direita.
+          A árvore é lg:block — no celular a hero já tem título, CTA e a faixa
+          de painéis, e mais um bloco empurraria tudo para fora da dobra. */}
+      <div className="container relative z-10 flex flex-1 items-center gap-12 pb-8 pt-28 md:pt-32 lg:gap-16">
+        <div className="min-w-0 flex-1">
         {/* Eyebrow: quem somos, em uma linha */}
         <div
           className="hero-fade-up mb-8 flex flex-wrap items-center gap-x-4 gap-y-2"
@@ -116,6 +166,25 @@ export function HeroVideo() {
           >
             Ver o que já entregamos
           </Link>
+        </div>
+        </div>
+
+        {/* ── Árvore de arquivos: o que a gente entrega, em forma de projeto ── */}
+        <div
+          className="hero-fade-up hidden w-[22rem] shrink-0 lg:block xl:w-[24rem]"
+          style={{ animationDelay: '0.52s' }}
+        >
+          <div className="mb-3 flex items-center gap-2.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-red" aria-hidden="true" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper-soft/50">
+              Um projeto por dentro
+            </span>
+          </div>
+          <FileTree
+            elements={ARVORE}
+            className="bg-ink/60 backdrop-blur-sm"
+            defaultOpenIds={['raiz']}
+          />
         </div>
       </div>
 
