@@ -34,7 +34,7 @@ function AutomationShowcase({ project }: { project: Project }) {
   return (
     <>
       {/* Hero */}
-      <section className="min-h-[40vh] flex items-end border-b border-white/[0.06]">
+      <section className="min-h-[40vh] flex items-end border-b border-ghost/[0.06]">
         <div className="container pb-16 pt-[120px]">
           <p className="section-label mb-6">AUTOMAÇÃO / WORKFLOW</p>
           <h1 className="font-display font-light leading-tight" style={{ fontSize: 'var(--fs-h1)' }}>
@@ -42,7 +42,7 @@ function AutomationShowcase({ project }: { project: Project }) {
           </h1>
           <div className="flex flex-wrap gap-2 mt-6">
             {project.tags.map((tag) => (
-              <span key={tag} className="font-mono text-xs text-paper-soft border border-white/20 px-3 py-1">
+              <span key={tag} className="font-mono text-xs text-paper-soft border border-ghost/20 px-3 py-1">
                 {tag}
               </span>
             ))}
@@ -51,7 +51,7 @@ function AutomationShowcase({ project }: { project: Project }) {
       </section>
 
       {/* Screenshot do fluxo */}
-      <section className="section border-b border-white/[0.06]">
+      <section className="section border-b border-ghost/[0.06]">
         <div className="container">
           <div className="relative w-full aspect-[16/9] overflow-hidden">
             <Image
@@ -70,7 +70,7 @@ function AutomationShowcase({ project }: { project: Project }) {
       </section>
 
       {/* Como funciona */}
-      <section className="section border-b border-white/[0.06]">
+      <section className="section border-b border-ghost/[0.06]">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
             <div className="lg:col-span-4">
@@ -78,7 +78,7 @@ function AutomationShowcase({ project }: { project: Project }) {
               <p className="font-sans text-paper-dim leading-relaxed" style={{ fontSize: 'var(--fs-lead)' }}>
                 {project.summary}
               </p>
-              <div className="mt-8 pt-8 border-t border-white/[0.06]">
+              <div className="mt-8 pt-8 border-t border-ghost/[0.06]">
                 <span className="font-mono text-xs text-paper-soft/50 uppercase tracking-widest block mb-2">Resultado</span>
                 <span className="font-display text-2xl font-light text-red">{project.result}</span>
               </div>
@@ -86,7 +86,7 @@ function AutomationShowcase({ project }: { project: Project }) {
             <div className="lg:col-span-8">
               <div className="flex flex-col gap-0">
                 {automationSteps.map((step) => (
-                  <div key={step.num} className="grid grid-cols-12 gap-6 border-t border-white/[0.06] py-6">
+                  <div key={step.num} className="grid grid-cols-12 gap-6 border-t border-ghost/[0.06] py-6">
                     <span className="col-span-2 font-mono text-xs text-red pt-0.5">{step.num}</span>
                     <div className="col-span-10">
                       <p className="font-sans text-paper text-sm font-medium mb-1">{step.label}</p>
@@ -113,14 +113,14 @@ function AutomationShowcase({ project }: { project: Project }) {
                 key={d.href}
                 href={d.href}
                 download={d.filename}
-                className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest border border-white/20 text-paper px-6 py-3 hover:border-paper/40 hover:bg-white/[0.03] transition duration-300"
+                className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest border border-ghost/20 text-paper px-6 py-3 hover:border-paper/40 hover:bg-ghost/[0.03] transition duration-300"
               >
                 ↓ {d.label}
               </a>
             ))}
           </div>
 
-          <div className="mt-16 pt-8 border-t border-white/[0.06] flex items-center justify-between flex-wrap gap-4">
+          <div className="mt-16 pt-8 border-t border-ghost/[0.06] flex items-center justify-between flex-wrap gap-4">
             <Link
               href="/projetos"
               className="font-mono text-xs text-paper-soft hover:text-paper transition-colors uppercase tracking-widest"

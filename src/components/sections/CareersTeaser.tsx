@@ -8,7 +8,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function CareersTeaser() {
   return (
-    <section className="section border-b border-white/[0.06]" aria-labelledby="careers-teaser">
+    <section className="section border-b border-ghost/[0.06]" aria-labelledby="careers-teaser">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

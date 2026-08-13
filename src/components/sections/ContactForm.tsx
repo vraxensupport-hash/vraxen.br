@@ -104,7 +104,7 @@ const TextInput = forwardRef<
         className={cn(
           'w-full bg-transparent border-b py-3 font-sans text-base text-paper placeholder:text-paper-soft/30',
           'focus:outline-none transition-colors duration-300',
-          error ? 'border-red/60' : 'border-white/15 focus:border-red'
+          error ? 'border-red/60' : 'border-ghost/15 focus:border-red'
         )}
         {...props}
       />
@@ -131,7 +131,7 @@ function RadioCard({
         'w-full text-left p-4 border transition duration-200',
         selected
           ? 'border-red/60 bg-red/[0.06]'
-          : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20'
+          : 'border-ghost/[0.08] bg-ghost/[0.02] hover:border-ghost/20'
       )}
     >
       {children}
@@ -297,7 +297,7 @@ ${pdfNote}`;
               : `Entramos em contato em até 24 horas pelo email ${vals.email} ou pelo WhatsApp.`}
           </p>
         </div>
-        <div className="border-t border-white/[0.06] pt-6">
+        <div className="border-t border-ghost/[0.06] pt-6">
           <p className="font-mono text-[10px] uppercase tracking-widest text-paper-soft/40">
             Enquanto isso, veja nossos projetos →{' '}
             <a href="/projetos" className="text-paper-soft hover:text-paper transition-colors">
@@ -328,7 +328,7 @@ ${pdfNote}`;
                   'w-7 h-7 flex items-center justify-center font-mono text-[10px] border transition duration-400',
                   i < step  ? 'border-red bg-red text-paper'         :
                   i === step ? 'border-red text-red'                  :
-                               'border-white/15 text-paper-soft/35'
+                               'border-ghost/15 text-paper-soft/35'
                 )}
               >
                 {i < step ? '✓' : i + 1}
@@ -406,7 +406,7 @@ ${pdfNote}`;
                           <div className="flex flex-col gap-1">
                             <div className={cn(
                               'flex items-center border-b transition-colors duration-300',
-                              errors.whatsappNumber ? 'border-red/60' : 'border-white/15 focus-within:border-red'
+                              errors.whatsappNumber ? 'border-red/60' : 'border-ghost/15 focus-within:border-red'
                             )}>
                               <select
                                 {...codeField}
@@ -474,7 +474,7 @@ ${pdfNote}`;
                   className={cn(
                     'w-full bg-ink-2 border-b py-3 font-sans text-base text-paper',
                     'focus:outline-none transition-colors duration-300 cursor-pointer',
-                    errors.segment ? 'border-red/60' : 'border-white/15 focus:border-red'
+                    errors.segment ? 'border-red/60' : 'border-ghost/15 focus:border-red'
                   )}
                 >
                   <option value="" className="bg-ink-2">Selecione o segmento...</option>
@@ -498,7 +498,7 @@ ${pdfNote}`;
                             'flex-1 py-3 font-mono text-[11px] uppercase tracking-widest border transition duration-200',
                             field.value === v
                               ? 'border-red/60 bg-red/[0.08] text-paper'
-                              : 'border-white/10 text-paper-soft/50 hover:border-white/20'
+                              : 'border-ghost/10 text-paper-soft/50 hover:border-ghost/20'
                           )}
                         >
                           {v === 'sim' ? 'Sim, tenho' : 'Não tenho'}
@@ -558,7 +558,7 @@ ${pdfNote}`;
                             'text-left p-4 border transition duration-200 flex flex-col gap-2',
                             selected
                               ? 'border-red/60 bg-red/[0.06]'
-                              : 'border-white/[0.07] bg-white/[0.02] hover:border-white/15'
+                              : 'border-ghost/[0.07] bg-ghost/[0.02] hover:border-ghost/15'
                           )}
                         >
                           <div className="flex items-center justify-between">
@@ -634,7 +634,7 @@ ${pdfNote}`;
                                 'flex flex-col items-center py-3 px-2 border transition duration-200',
                                 selected
                                   ? 'border-red/60 bg-red/[0.06]'
-                                  : 'border-white/[0.07] hover:border-white/15'
+                                  : 'border-ghost/[0.07] hover:border-ghost/15'
                               )}
                             >
                               <span className={cn(
@@ -663,7 +663,7 @@ ${pdfNote}`;
                   className={cn(
                     'w-full bg-transparent border-b py-3 font-sans text-base text-paper placeholder:text-paper-soft/30 resize-none',
                     'focus:outline-none transition-colors duration-300',
-                    errors.message ? 'border-red/60' : 'border-white/15 focus:border-red'
+                    errors.message ? 'border-red/60' : 'border-ghost/15 focus:border-red'
                   )}
                 />
                 <FieldError message={errors.message?.message} />
@@ -686,7 +686,7 @@ ${pdfNote}`;
               </div>
 
               {/* Bloco opcional de videochamada */}
-              <div className="border border-white/[0.06] p-5 flex flex-col gap-5">
+              <div className="border border-ghost/[0.06] p-5 flex flex-col gap-5">
                 <div className="flex items-start gap-3">
                   <Calendar size={15} className="text-red/70 mt-0.5 shrink-0" />
                   <div className="flex flex-col gap-1">
@@ -709,7 +709,7 @@ ${pdfNote}`;
                           'flex-1 py-3 font-mono text-[11px] uppercase tracking-widest border transition duration-200',
                           field.value === 'meet'
                             ? 'border-red/60 bg-red/[0.08] text-paper'
-                            : 'border-white/10 text-paper-soft/50 hover:border-white/20'
+                            : 'border-ghost/10 text-paper-soft/50 hover:border-ghost/20'
                         )}
                       >
                         Sim, quero
@@ -721,7 +721,7 @@ ${pdfNote}`;
                           'flex-1 py-3 font-mono text-[11px] uppercase tracking-widest border transition duration-200',
                           field.value === 'mensagem'
                             ? 'border-red/60 bg-red/[0.08] text-paper'
-                            : 'border-white/10 text-paper-soft/50 hover:border-white/20'
+                            : 'border-ghost/10 text-paper-soft/50 hover:border-ghost/20'
                         )}
                       >
                         Não, só mensagem
@@ -736,7 +736,7 @@ ${pdfNote}`;
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.35 }}
-                    className="flex flex-col gap-5 border-t border-white/[0.06] pt-5"
+                    className="flex flex-col gap-5 border-t border-ghost/[0.06] pt-5"
                   >
                     <div className="flex flex-col gap-2">
                       <Label>Data da reunião *</Label>
@@ -751,7 +751,7 @@ ${pdfNote}`;
                               'w-full bg-transparent border-b py-3 font-sans text-base text-paper',
                               'focus:outline-none transition-colors duration-300',
                               '[color-scheme:dark]',
-                              errors.meetDate ? 'border-red/60' : 'border-white/15 focus:border-red'
+                              errors.meetDate ? 'border-red/60' : 'border-ghost/15 focus:border-red'
                             )}
                           />
                         )}
@@ -773,7 +773,7 @@ ${pdfNote}`;
                                   'px-4 py-2 font-mono text-[11px] uppercase tracking-widest border transition duration-200',
                                   field.value === t
                                     ? 'border-red/60 bg-red/[0.08] text-paper'
-                                    : 'border-white/10 text-paper-soft/50 hover:border-white/20'
+                                    : 'border-ghost/10 text-paper-soft/50 hover:border-ghost/20'
                                 )}
                               >
                                 {t}
@@ -810,7 +810,7 @@ ${pdfNote}`;
                     'mt-0.5 w-4 h-4 shrink-0 border transition duration-200 flex items-center justify-center',
                     field.value
                       ? 'border-red bg-red'
-                      : 'border-white/20 group-hover:border-white/40'
+                      : 'border-ghost/20 group-hover:border-ghost/40'
                   )}
                 >
                   {field.value && (

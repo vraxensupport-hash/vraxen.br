@@ -70,7 +70,7 @@ function PlanCard({ plan }: { plan: typeof plans[0] }) {
       className={`relative flex h-full flex-col overflow-hidden rounded-2xl ${
         plan.popular
           ? 'bg-ink-2 border border-red/35 shadow-[0_30px_90px_-40px_rgb(239_6_6_/_0.35)]'
-          : 'bg-ink-2 border border-white/[0.07] shadow-[0_30px_90px_-50px_rgb(0_0_0_/_0.9)]'
+          : 'bg-ink-2 border border-ghost/[0.07] shadow-[0_30px_90px_-50px_rgb(0_0_0_/_0.9)]'
       }`}
     >
       {/* Top accent line for popular */}
@@ -111,7 +111,7 @@ function PlanCard({ plan }: { plan: typeof plans[0] }) {
           {plan.name}
         </h3>
 
-        <p className="mt-3 inline-flex items-center gap-2 self-start border border-white/[0.10] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-paper-soft/60">
+        <p className="mt-3 inline-flex items-center gap-2 self-start border border-ghost/[0.10] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-paper-soft/60">
           <span className="h-1 w-1 rounded-full bg-red/70" />
           Orçamento sob medida
         </p>
@@ -129,7 +129,7 @@ function PlanCard({ plan }: { plan: typeof plans[0] }) {
           className={`w-full flex items-center justify-center font-mono text-[11px] uppercase tracking-widest py-4 mb-8 transition-colors duration-250 ${
             plan.popular
               ? 'bg-red text-paper hover:bg-red-deep'
-              : 'border border-white/[0.10] text-paper-soft hover:text-paper hover:border-white/[0.20] bg-white/[0.03]'
+              : 'border border-ghost/[0.10] text-paper-soft hover:text-paper hover:border-ghost/[0.20] bg-ghost/[0.03]'
           }`}
           style={
             plan.popular
@@ -141,7 +141,7 @@ function PlanCard({ plan }: { plan: typeof plans[0] }) {
         </a>
 
         {/* Feature list */}
-        <div className="border-t border-white/[0.06] pt-7">
+        <div className="border-t border-ghost/[0.06] pt-7">
           <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-paper-soft/35 mb-5">
             O que está incluso
           </p>
@@ -171,7 +171,7 @@ export function PricingSection() {
   const inView = useInView(headRef, { once: true, margin: '-10% 0px' });
 
   return (
-    <section className="section border-b border-white/[0.06]" aria-label="Orçamento">
+    <section className="section border-b border-ghost/[0.06]" aria-label="Orçamento">
       <div className="container">
 
         {/* Header */}
@@ -227,7 +227,7 @@ export function PricingSection() {
           initial={{ opacity: 0, y: 12 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.65, duration: 0.6 }}
-          className="mt-10 border border-white/[0.07] bg-white/[0.02] p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5"
+          className="mt-10 border border-ghost/[0.07] bg-ghost/[0.02] p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5"
         >
           <div className="w-10 h-10 border border-red/30 flex items-center justify-center shrink-0">
             <CheckCheck size={18} className="text-red" />

@@ -14,7 +14,7 @@ interface AccordionItemProps {
 
 function AccordionItem({ question, answer, isOpen, onToggle, index }: AccordionItemProps) {
   return (
-    <div className="border-b border-white/[0.08]">
+    <div className="border-b border-ghost/[0.08]">
       <button
         onClick={onToggle}
         className="w-full flex items-start justify-between gap-8 py-6 text-left group"

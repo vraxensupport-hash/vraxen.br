@@ -52,7 +52,7 @@ export default function SobrePage() {
   return (
     <>
       {/* Hero */}
-      <section className="min-h-[55vh] flex items-end border-b border-white/[0.06]">
+      <section className="min-h-[55vh] flex items-end border-b border-ghost/[0.06]">
         <div className="container pb-16 pt-[120px]">
           <Reveal>
             <p className="section-label mb-6">SOBRE</p>
@@ -71,7 +71,7 @@ export default function SobrePage() {
       <RebrandNote />
 
       {/* Manifesto longo */}
-      <section className="section border-b border-white/[0.06]">
+      <section className="section border-b border-ghost/[0.06]">
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
             <div className="lg:col-span-5">
@@ -101,12 +101,12 @@ export default function SobrePage() {
       </section>
 
       {/* Princípios */}
-      <section className="section border-b border-white/[0.06]">
+      <section className="section border-b border-ghost/[0.06]">
         <div className="container">
           <Reveal>
             <p className="section-label mb-12">NOSSOS PRINCÍPIOS</p>
           </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.04]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-ghost/[0.04]">
             {principles.map((p, i) => (
               <Reveal key={p.number} delay={i * 0.08}>
                 <div className="bg-ink p-8">
@@ -121,7 +121,7 @@ export default function SobrePage() {
       </section>
 
       {/* Linha do tempo, com trilho que se preenche no scroll */}
-      <section className="section border-b border-white/[0.06]">
+      <section className="section border-b border-ghost/[0.06]">
         <div className="container">
           <Reveal>
             <p className="section-label mb-12">TRAJETÓRIA</p>

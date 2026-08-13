@@ -70,7 +70,7 @@ export function HeroPaineis() {
   }, [automatico]);
 
   return (
-    <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-[2fr_1fr_2fr]">
+    <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-ghost/[0.08] bg-ghost/[0.08] md:grid-cols-[2fr_1fr_2fr]">
       {/* ── Painel 1: a chamada ── */}
       <div className="relative flex min-h-[9.5rem] flex-col justify-between overflow-hidden bg-paper p-6 sm:p-7">
         <p

@@ -253,7 +253,7 @@ function FileTreeFolder({ node }: { node: FileTreeElement }) {
           </div>
         </button>
         <div
-          className="relative ml-6 before:absolute before:inset-y-0 before:-left-2 before:h-full before:w-px before:bg-white/[0.10]"
+          className="relative ml-6 before:absolute before:inset-y-0 before:-left-2 before:h-full before:w-px before:bg-ghost/[0.10]"
           style={indentSize !== 24 ? { marginLeft: indentSize } : undefined}
         >
           <FolderContent>
@@ -307,13 +307,13 @@ export function FileTree({
         setHighlightBounds,
       }}
     >
-      <div className={cn('overflow-hidden rounded-xl border border-white/[0.08]', className)}>
+      <div className={cn('overflow-hidden rounded-xl border border-ghost/[0.08]', className)}>
         <div
           ref={containerRef}
           className="relative isolate w-full p-2"
           onMouseLeave={() => setHighlightBounds(null)}
         >
-          <FileTreeHoverHighlight className="z-0 rounded-lg border border-white/[0.10] bg-white/[0.06]" />
+          <FileTreeHoverHighlight className="z-0 rounded-lg border border-ghost/[0.10] bg-ghost/[0.06]" />
           {elements.map((node) => (
             <FileTreeNode key={node.id} node={node} />
           ))}

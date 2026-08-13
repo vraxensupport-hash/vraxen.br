@@ -19,7 +19,7 @@ export function SobreTimeline({ items }: { items: Item[] }) {
   return (
     <div ref={ref} className="relative pl-8 md:pl-12">
       {/* Trilho base */}
-      <div className="absolute left-2 md:left-3 top-2 bottom-2 w-px bg-white/[0.08]" aria-hidden="true" />
+      <div className="absolute left-2 md:left-3 top-2 bottom-2 w-px bg-ghost/[0.08]" aria-hidden="true" />
       {/* Trilho vermelho que se preenche */}
       <motion.div
         className="absolute left-2 md:left-3 top-2 bottom-2 w-px origin-top"
@@ -37,7 +37,7 @@ export function SobreTimeline({ items }: { items: Item[] }) {
         {items.map((item, i) => (
           <motion.div
             key={item.year}
-            className="relative grid grid-cols-12 gap-6 py-6 border-t border-white/[0.06] first:border-t-0"
+            className="relative grid grid-cols-12 gap-6 py-6 border-t border-ghost/[0.06] first:border-t-0"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-20% 0px' }}

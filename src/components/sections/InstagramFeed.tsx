@@ -23,7 +23,7 @@ export function InstagramFeed() {
 
   return (
     <section
-      className="section border-b border-white/[0.06]"
+      className="section border-b border-ghost/[0.06]"
       aria-labelledby="instagram-title"
     >
       <div className="container">
@@ -63,7 +63,7 @@ export function InstagramFeed() {
                 href={post.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block aspect-square overflow-hidden rounded-xl border border-white/[0.08]"
+                className="group relative block aspect-square overflow-hidden rounded-xl border border-ghost/[0.08]"
               >
                 <Image
                   src={post.imagem}

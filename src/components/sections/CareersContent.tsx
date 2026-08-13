@@ -50,7 +50,7 @@ export function CareersContent() {
   return (
     <>
       {/* ── Hero da vaga ── */}
-      <section className="relative overflow-hidden border-b border-white/[0.06]">
+      <section className="relative overflow-hidden border-b border-ghost/[0.06]">
         {/* Atmosfera vinotinto/vermelho */}
         <div
           aria-hidden="true"
@@ -153,7 +153,7 @@ export function CareersContent() {
       </section>
 
       {/* ── Como funciona ── */}
-      <section className="section border-b border-white/[0.06]">
+      <section className="section border-b border-ghost/[0.06]">
         <div className="container">
           <div className="text-center mb-14">
             <p className="section-label mb-4">COMO FUNCIONA</p>
@@ -161,7 +161,7 @@ export function CareersContent() {
               Três passos até a sua comissão.
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.05]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-ghost/[0.05]">
             {STEPS.map((s, i) => (
               <motion.div
                 key={s.n}
@@ -183,7 +183,7 @@ export function CareersContent() {
       </section>
 
       {/* ── O que você vende + Perfil ── */}
-      <section className="section border-b border-white/[0.06]">
+      <section className="section border-b border-ghost/[0.06]">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-14">
           {/* O que vende */}
           <div className="lg:col-span-5">
@@ -196,7 +196,7 @@ export function CareersContent() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: '-8% 0px' }}
                   transition={{ duration: 0.5, delay: i * 0.1, ease: EASE }}
-                  className="flex items-center gap-4 border border-white/[0.07] bg-white/[0.02] px-5 py-4 hover:border-red/25 transition-colors duration-300"
+                  className="flex items-center gap-4 border border-ghost/[0.07] bg-ghost/[0.02] px-5 py-4 hover:border-red/25 transition-colors duration-300"
                 >
                   <span className="w-10 h-10 rounded-full border border-red/25 bg-red/[0.06] flex items-center justify-center shrink-0">
                     <item.icon size={17} className="text-red" />
@@ -216,7 +216,7 @@ export function CareersContent() {
           {/* Perfil */}
           <div className="lg:col-span-7">
             <p className="section-label mb-6">O PERFIL QUE BUSCAMOS</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-white/[0.05]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-ghost/[0.05]">
               {PROFILE.map((p, i) => (
                 <motion.div
                   key={p.title}
@@ -226,7 +226,7 @@ export function CareersContent() {
                   transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
                   className="bg-ink p-6"
                 >
-                  <span className="w-11 h-11 rounded-full border border-white/[0.08] flex items-center justify-center mb-4">
+                  <span className="w-11 h-11 rounded-full border border-ghost/[0.08] flex items-center justify-center mb-4">
                     <p.icon size={18} className="text-paper-soft" />
                   </span>
                   <h3 className="font-display text-lg font-light text-paper mb-2">{p.title}</h3>

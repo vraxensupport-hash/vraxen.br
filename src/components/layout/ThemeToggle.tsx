@@ -39,7 +39,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
       title={theme === 'dark' ? 'Tema claro' : 'Tema escuro'}
       className={cn(
-        'relative flex items-center justify-center w-9 h-9 rounded text-paper-soft hover:text-paper hover:bg-white/[0.06] transition-colors duration-200',
+        'relative flex items-center justify-center w-9 h-9 rounded text-paper-soft hover:text-paper hover:bg-ghost/[0.06] transition-colors duration-200',
         className
       )}
     >

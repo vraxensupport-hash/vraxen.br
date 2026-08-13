@@ -100,7 +100,7 @@ export default function NotFound() {
             </Link>
             <Link
               href="/projetos"
-              className="inline-flex items-center justify-center border border-white/[0.14] px-7 py-4 font-mono text-[11px] uppercase tracking-widest text-paper-soft transition-colors duration-300 hover:border-white/30 hover:text-paper"
+              className="inline-flex items-center justify-center border border-ghost/[0.14] px-7 py-4 font-mono text-[11px] uppercase tracking-widest text-paper-soft transition-colors duration-300 hover:border-ghost/30 hover:text-paper"
             >
               Ver projetos
             </Link>
@@ -128,7 +128,7 @@ export default function NotFound() {
       </section>
 
       {/* Rodapé: atalhos, em grade */}
-      <footer className="container relative z-10 border-t border-white/[0.08] pb-10 pt-6">
+      <footer className="container relative z-10 border-t border-ghost/[0.08] pb-10 pt-6">
         <nav aria-label="Atalhos" className="flex flex-wrap items-center gap-x-8 gap-y-3">
           {[
             { href: '/servicos', label: 'Serviços' },

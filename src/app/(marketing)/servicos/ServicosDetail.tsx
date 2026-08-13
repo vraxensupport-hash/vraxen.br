@@ -24,7 +24,7 @@ function ServiceRow({ service }: { service: Service }) {
   return (
     <section
       ref={ref}
-      className="section border-b border-white/[0.06] relative overflow-hidden"
+      className="section border-b border-ghost/[0.06] relative overflow-hidden"
       aria-labelledby={`service-${service.slug}`}
     >
       {/* Número gigante de fundo com parallax */}
@@ -107,7 +107,7 @@ function ServiceRow({ service }: { service: Service }) {
               {service.deliverables.map((d, i) => (
                 <motion.li
                   key={d}
-                  className="flex items-center gap-4 py-3.5 border-b border-white/[0.05] font-sans text-paper-dim group"
+                  className="flex items-center gap-4 py-3.5 border-b border-ghost/[0.05] font-sans text-paper-dim group"
                   initial={{ opacity: 0, x: 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: '-10% 0px' }}
@@ -129,7 +129,7 @@ function ServiceRow({ service }: { service: Service }) {
 
 export function ServicosDetail({ services }: { services: Service[] }) {
   return (
-    <div className="border-t border-white/[0.06]">
+    <div className="border-t border-ghost/[0.06]">
       {services.map((service) => (
         <ServiceRow key={service.slug} service={service} />
       ))}

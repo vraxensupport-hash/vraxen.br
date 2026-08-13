@@ -49,12 +49,12 @@ function Ticker({
 
 export function ServicesRibbon() {
   return (
-    <div className="border-y border-white/[0.06]" aria-hidden="true">
+    <div className="border-y border-ghost/[0.06]" aria-hidden="true">
       {/* Faixa 1 */}
       <div className="bg-ink py-3 border-none flex items-center justify-between px-6 md:px-12 gap-4">
         <div className="flex items-center gap-3 shrink-0">
           {[0, 1, 2].map((i) => (
-            <span key={i} className="w-px h-3 bg-white/[0.08]" />
+            <span key={i} className="w-px h-3 bg-ghost/[0.08]" />
           ))}
         </div>
 
@@ -66,13 +66,13 @@ export function ServicesRibbon() {
 
         <div className="flex items-center gap-3 shrink-0">
           {[0, 1, 2].map((i) => (
-            <span key={i} className="w-px h-3 bg-white/[0.08]" />
+            <span key={i} className="w-px h-3 bg-ghost/[0.08]" />
           ))}
         </div>
       </div>
 
       {/* Faixa 2 */}
-      <div className="bg-ink-2 py-3 border-t border-white/[0.04] flex items-center justify-between px-6 md:px-12 gap-4">
+      <div className="bg-ink-2 py-3 border-t border-ghost/[0.04] flex items-center justify-between px-6 md:px-12 gap-4">
         <div className="flex items-center gap-2 shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-red/30" />
         </div>

@@ -26,7 +26,7 @@ const steps = [
 
 export function Process() {
   return (
-    <section className="section border-b border-white/[0.06]" aria-labelledby="process-title">
+    <section className="section border-b border-ghost/[0.06]" aria-labelledby="process-title">
       <div className="container">
         <div className="mb-16">
           <Reveal>
@@ -47,7 +47,7 @@ export function Process() {
           {steps.map((step, i) => (
             <Reveal key={step.number} delay={i * 0.1}>
               <div
-                className={`grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-white/[0.06] py-12 md:py-16 ${
+                className={`grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-ghost/[0.06] py-12 md:py-16 ${
                   step.align === 'right' ? 'md:text-right' : ''
                 }`}
               >

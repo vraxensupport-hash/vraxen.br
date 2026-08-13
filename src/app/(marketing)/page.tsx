@@ -77,7 +77,7 @@ export default function HomePage() {
       <Manifesto />
 
       {/* CircularRevealHeading, hover para ver projetos (hidden on mobile) */}
-      <section className="cv-section hidden md:block section border-b border-white/[0.06]" aria-label="Serviços em destaque">
+      <section className="cv-section hidden md:block section border-b border-ghost/[0.06]" aria-label="Serviços em destaque">
         <div className="container">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
             <div className="flex-1">

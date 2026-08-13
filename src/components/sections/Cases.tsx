@@ -16,7 +16,7 @@ function CaseCard({ item, index }: { item: typeof cases[0]; index: number }) {
       initial={{ opacity: 0, y: 32 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.75, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-12 border-b border-white/[0.06]"
+      className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-12 border-b border-ghost/[0.06]"
     >
       {/* Left: label + number */}
       <div className="md:col-span-3">
@@ -36,7 +36,7 @@ function CaseCard({ item, index }: { item: typeof cases[0]; index: number }) {
           {item.tags.map((tag) => (
             <span
               key={tag}
-              className="font-mono text-[9px] uppercase tracking-widest border border-white/[0.08] px-2 py-1 text-paper-soft/40"
+              className="font-mono text-[9px] uppercase tracking-widest border border-ghost/[0.08] px-2 py-1 text-paper-soft/40"
             >
               {tag}
             </span>
@@ -79,7 +79,7 @@ export function Cases() {
   const inView = useInView(headRef, { once: true, margin: '-10% 0px' });
 
   return (
-    <section className="section border-b border-white/[0.06]" aria-labelledby="cases-title">
+    <section className="section border-b border-ghost/[0.06]" aria-labelledby="cases-title">
       <div className="container">
         {/* Header */}
         <div
@@ -112,7 +112,7 @@ export function Cases() {
         </div>
 
         {/* Cases */}
-        <div className="border-t border-white/[0.06] mt-10">
+        <div className="border-t border-ghost/[0.06] mt-10">
           {cases.map((item, i) => (
             <CaseCard key={item.id} item={item} index={i} />
           ))}

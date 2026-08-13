@@ -7,7 +7,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function RebrandNote() {
   return (
-    <section className="section border-b border-white/[0.06] relative overflow-hidden" aria-labelledby="rebrand-note">
+    <section className="section border-b border-ghost/[0.06] relative overflow-hidden" aria-labelledby="rebrand-note">
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"

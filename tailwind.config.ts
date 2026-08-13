@@ -25,6 +25,9 @@ const config: Config = {
           deep: 'rgb(var(--red-deep) / <alpha-value>)',
           glow: 'rgb(var(--red-glow) / <alpha-value>)',
         },
+        /* Véu que inverte com o tema: branco no escuro, preto no claro.
+           Use em vez de white/ para borda, superfície elevada e hover. */
+        ghost: 'rgb(var(--ghost) / <alpha-value>)',
         success: 'rgb(var(--success) / <alpha-value>)',
         warn: 'rgb(var(--warn) / <alpha-value>)',
       },

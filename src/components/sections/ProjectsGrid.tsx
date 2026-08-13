@@ -26,7 +26,7 @@ export function ProjectsGrid() {
   const nearViewport = useInView(carouselRef, { once: true, margin: '400px 0px' });
 
   return (
-    <section className="section border-b border-white/[0.06]" aria-labelledby="projects-title">
+    <section className="section border-b border-ghost/[0.06]" aria-labelledby="projects-title">
       <div className="container">
         {/* Header */}
         <div className="flex items-end justify-between mb-16 gap-8">
@@ -71,7 +71,7 @@ export function ProjectsGrid() {
         </Reveal>
 
         {/* CTA após os cases */}
-        <Reveal className="mt-14 border-t border-white/[0.06] pt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <Reveal className="mt-14 border-t border-ghost/[0.06] pt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
           <p className="font-display font-light text-paper leading-tight text-center sm:text-left" style={{ fontSize: 'var(--fs-h3)' }}>
             Quer um projeto assim<span className="text-red">?</span>
           </p>

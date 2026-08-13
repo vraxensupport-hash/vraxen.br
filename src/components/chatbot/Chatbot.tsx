@@ -233,7 +233,7 @@ export function Chatbot() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.9 }}
               onClick={handleOpen}
-              className="hidden sm:block max-w-[240px] text-left bg-ink-2 border border-white/[0.10] text-paper-dim text-sm font-sans px-4 py-3 rounded-xl rounded-br-sm shadow-[0_10px_40px_rgb(0_0_0_/_0.5)]"
+              className="hidden sm:block max-w-[240px] text-left bg-ink-2 border border-ghost/[0.10] text-paper-dim text-sm font-sans px-4 py-3 rounded-xl rounded-br-sm shadow-[0_10px_40px_rgb(0_0_0_/_0.5)]"
             >
               {kb.proactiveMessage}
             </motion.button>
@@ -266,16 +266,16 @@ export function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed z-[60] bg-ink border border-white/[0.10] shadow-[0_20px_70px_rgb(0_0_0_/_0.65)] flex flex-col
+            className="fixed z-[60] bg-ink border border-ghost/[0.10] shadow-[0_20px_70px_rgb(0_0_0_/_0.65)] flex flex-col
                        bottom-0 right-0 left-0 h-[85vh] rounded-t-2xl
                        sm:bottom-6 sm:right-6 sm:left-auto sm:h-[560px] sm:w-[380px] sm:rounded-2xl"
             role="dialog"
             aria-label="Chat da Vraxen"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] shrink-0">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-ghost/[0.08] shrink-0">
               <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded-full overflow-hidden border border-white/15 bg-white flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-full overflow-hidden border border-ghost/15 bg-white flex items-center justify-center shrink-0">
                   <Image src="/logo.png?v=2" alt="Vraxen" width={36} height={36} className="w-full h-full object-cover" />
                 </span>
                 <div>
@@ -301,7 +301,7 @@ export function Chatbot() {
                   key={m.id}
                   className={`max-w-[85%] px-4 py-2.5 text-sm font-sans leading-relaxed whitespace-pre-line ${
                     m.from === 'bot'
-                      ? 'self-start bg-ink-2 border border-white/[0.07] text-paper-dim rounded-2xl rounded-bl-sm'
+                      ? 'self-start bg-ink-2 border border-ghost/[0.07] text-paper-dim rounded-2xl rounded-bl-sm'
                       : 'self-end bg-red text-paper rounded-2xl rounded-br-sm'
                   }`}
                 >
@@ -310,7 +310,7 @@ export function Chatbot() {
               ))}
 
               {typing && (
-                <div className="self-start bg-ink-2 border border-white/[0.07] rounded-2xl rounded-bl-sm px-4 py-3 flex gap-1">
+                <div className="self-start bg-ink-2 border border-ghost/[0.07] rounded-2xl rounded-bl-sm px-4 py-3 flex gap-1">
                   {[0, 1, 2].map((i) => (
                     <span
                       key={i}
@@ -341,7 +341,7 @@ export function Chatbot() {
                   <button
                     key={qr.id}
                     onClick={() => handleQuick(qr)}
-                    className="font-mono text-[10px] uppercase tracking-widest border border-white/[0.12] text-paper-soft hover:text-paper hover:border-red/50 px-3 py-2 rounded-full transition-colors"
+                    className="font-mono text-[10px] uppercase tracking-widest border border-ghost/[0.12] text-paper-soft hover:text-paper hover:border-red/50 px-3 py-2 rounded-full transition-colors"
                   >
                     {qr.label}
                   </button>
@@ -352,14 +352,14 @@ export function Chatbot() {
             {/* Input */}
             <form
               onSubmit={(e) => { e.preventDefault(); handleSend(); }}
-              className="flex items-center gap-2 px-4 py-3 border-t border-white/[0.08] shrink-0"
+              className="flex items-center gap-2 px-4 py-3 border-t border-ghost/[0.08] shrink-0"
             >
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Escreva sua mensagem…"
                 aria-label="Mensagem"
-                className="flex-1 bg-ink-2 border border-white/[0.08] rounded-full px-4 py-2.5 text-sm text-paper placeholder:text-paper-soft/40 outline-none focus:border-red/50 transition-colors"
+                className="flex-1 bg-ink-2 border border-ghost/[0.08] rounded-full px-4 py-2.5 text-sm text-paper placeholder:text-paper-soft/40 outline-none focus:border-red/50 transition-colors"
               />
               <button
                 type="submit"

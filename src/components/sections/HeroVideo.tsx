@@ -104,11 +104,11 @@ export function HeroVideo() {
           <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-red">
             Vraxen Labs
           </span>
-          <span aria-hidden className="h-3 w-px bg-white/20" />
+          <span aria-hidden className="h-3 w-px bg-ghost/20" />
           <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper-soft/60">
             Engenharia de software
           </span>
-          <span aria-hidden className="h-3 w-px bg-white/20" />
+          <span aria-hidden className="h-3 w-px bg-ghost/20" />
           <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper-soft/60">
             8 projetos entregues
           </span>
@@ -162,7 +162,7 @@ export function HeroVideo() {
           <Link
             href="/projetos"
             aria-label="Ver projetos da Vraxen"
-            className="inline-flex items-center justify-center rounded-full border border-white/[0.16] px-8 py-4 font-sans text-[14px] text-paper-soft transition-colors duration-300 hover:border-white/35 hover:text-paper"
+            className="inline-flex items-center justify-center rounded-full border border-ghost/[0.16] px-8 py-4 font-sans text-[14px] text-paper-soft transition-colors duration-300 hover:border-ghost/35 hover:text-paper"
           >
             Ver o que já entregamos
           </Link>

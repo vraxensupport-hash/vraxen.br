@@ -44,7 +44,7 @@ export function TestimonialsColumn({
               <figure
                 key={i}
                 className={cn(
-                  'w-full max-w-xs rounded-2xl border border-white/[0.07] bg-ink-2/50 p-7',
+                  'w-full max-w-xs rounded-2xl border border-ghost/[0.07] bg-ink-2/50 p-7',
                   'shadow-[0_20px_60px_-30px_rgb(0_0_0_/_0.9)] backdrop-blur-sm'
                 )}
               >
@@ -69,7 +69,7 @@ export function TestimonialsColumn({
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
 
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-white/[0.07] pt-5">
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-ghost/[0.07] pt-5">
                   <span
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold"
                     style={{

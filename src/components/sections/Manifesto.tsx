@@ -60,7 +60,7 @@ export function Manifesto() {
   });
 
   return (
-    <section className="section border-b border-white/[0.06] relative overflow-hidden" aria-label="Manifesto">
+    <section className="section border-b border-ghost/[0.06] relative overflow-hidden" aria-label="Manifesto">
       {/* brilho vinotinto ambiente */}
       <div
         aria-hidden="true"

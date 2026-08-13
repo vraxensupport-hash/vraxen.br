@@ -16,7 +16,7 @@ const CITY = 'Boa Vista, Roraima, Brasil';
 export default function PoliticaPrivacidadePage() {
   return (
     <>
-      <section className="min-h-[35vh] flex items-end border-b border-white/[0.06]">
+      <section className="min-h-[35vh] flex items-end border-b border-ghost/[0.06]">
         <div className="container pb-16 pt-[120px]">
           <p className="section-label mb-6">LGPD / PRIVACIDADE</p>
           <h1 className="font-display font-light leading-tight" style={{ fontSize: 'var(--fs-h1)' }}>
@@ -119,7 +119,7 @@ export default function PoliticaPrivacidadePage() {
                 O formulário usa o <strong className="text-paper">WhatsApp</strong> (Meta Platforms) como canal de comunicação. Ao enviar o formulário, uma mensagem é aberta no WhatsApp com os dados do seu projeto. A política de privacidade do WhatsApp se aplica a esse canal.
               </p>
               <p className="mt-4">
-                O site utiliza fontes do <strong className="text-paper">Google Fonts</strong>, carregadas com a diretiva <code className="text-paper bg-white/5 px-1 py-0.5 rounded text-xs">display=swap</code> via Next.js, o que minimiza o envio de dados ao Google.
+                O site utiliza fontes do <strong className="text-paper">Google Fonts</strong>, carregadas com a diretiva <code className="text-paper bg-ghost/5 px-1 py-0.5 rounded text-xs">display=swap</code> via Next.js, o que minimiza o envio de dados ao Google.
               </p>
             </Block>
 
@@ -141,7 +141,7 @@ export default function PoliticaPrivacidadePage() {
               </p>
             </Block>
 
-            <div className="border-t border-white/[0.06] pt-8">
+            <div className="border-t border-ghost/[0.06] pt-8">
               <Link
                 href="/"
                 className="font-mono text-xs text-paper-soft hover:text-paper transition-colors uppercase tracking-widest"

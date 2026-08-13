@@ -33,7 +33,7 @@ export function WhatsAppButton() {
           className="fixed bottom-24 right-6 z-50 flex items-center gap-3 group"
         >
           {/* Label hover */}
-          <span className="hidden md:block font-mono text-[10px] uppercase tracking-widest text-paper bg-ink-2 border border-white/[0.08] px-3 py-2 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition duration-300 pointer-events-none whitespace-nowrap">
+          <span className="hidden md:block font-mono text-[10px] uppercase tracking-widest text-paper bg-ink-2 border border-ghost/[0.08] px-3 py-2 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition duration-300 pointer-events-none whitespace-nowrap">
             Falar agora
           </span>
 

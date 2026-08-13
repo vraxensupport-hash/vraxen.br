@@ -29,13 +29,24 @@ const CSS = `
   width: min(440px, 82vw);
   height: auto;
 }
+/* Setas de 44px coladas no fundo: o centro delas fica a 22px da base, e os
+   bullets vinham a 10px, desalinhados. */
+.vx-coverflow .swiper-pagination {
+  bottom: 20px !important;
+}
+/* Quadrados, para casar com as setas. O ativo e mais largo, entao da para
+   achar a posicao no carrossel sem depender so da cor. */
 .vx-coverflow .swiper-pagination-bullet {
   background-color: rgb(var(--paper));
+  border-radius: 0;
+  width: 10px;
+  height: 3px;
   opacity: 0.25;
-  transition: opacity .3s, background-color .3s;
+  transition: opacity .3s, background-color .3s, width .3s;
 }
 .vx-coverflow .swiper-pagination-bullet-active {
   background-color: rgb(var(--red));
+  width: 26px;
   opacity: 1;
 }
 `;
@@ -77,7 +88,7 @@ export function ProjectsCoverflow({
       >
         {projects.map((project, i) => (
           <SwiperSlide key={project.slug}>
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-ghost/[0.08]">
               <Image
                 src={project.cover}
                 alt={project.title}
@@ -93,24 +104,33 @@ export function ProjectsCoverflow({
         ))}
       </Swiper>
 
-      {/* Setas. Escondidas no mobile, onde o gesto de arrastar ja resolve. */}
-      <div className="pointer-events-none absolute inset-x-0 top-[38%] z-20 hidden -translate-y-1/2 justify-between px-2 md:flex">
+      {/* Setas quadradas ladeando os bullets, na faixa de baixo. Antes ficavam
+          a 38% da altura, uma de cada lado, e cobriam a capa dos projetos das
+          pontas. O vão de 7rem no meio é o lugar dos bullets: o Swiper
+          centraliza a paginação na largura toda, e sem ele as setas cairiam
+          em cima. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-5 sm:gap-7">
         {[
           { cls: 'vx-prev', Icon: ChevronLeft, label: 'Projeto anterior' },
+          null,
           { cls: 'vx-next', Icon: ChevronRight, label: 'Próximo projeto' },
-        ].map(({ cls, Icon, label }) => (
-          <button
-            key={cls}
-            type="button"
-            aria-label={label}
-            className={cn(
-              cls,
-              'pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-ink/70 text-paper-soft backdrop-blur-sm transition hover:border-red/40 hover:text-paper'
-            )}
-          >
-            <Icon size={18} />
-          </button>
-        ))}
+        ].map((botao) =>
+          botao === null ? (
+            <span key="vao" aria-hidden="true" className="w-28 shrink-0" />
+          ) : (
+            <button
+              key={botao.cls}
+              type="button"
+              aria-label={botao.label}
+              className={cn(
+                botao.cls,
+                'pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center border border-ghost/[0.12] bg-ink/70 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper'
+              )}
+            >
+              <botao.Icon size={18} />
+            </button>
+          )
+        )}
       </div>
 
       {/* Texto do projeto ativo */}
@@ -128,7 +148,7 @@ export function ProjectsCoverflow({
               {current.tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="border border-white/[0.12] px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-paper-soft/70"
+                  className="border border-ghost/[0.12] px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-paper-soft/70"
                 >
                   {tag}
                 </span>

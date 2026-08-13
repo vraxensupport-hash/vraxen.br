@@ -126,7 +126,7 @@ function RotatingRing({
                 stiffness: 220,
                 damping: 18,
               }}
-              className="group relative flex items-center justify-center rounded-xl md:rounded-2xl border border-white/[0.08] bg-white/[0.03] cursor-pointer transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.08]"
+              className="group relative flex items-center justify-center rounded-xl md:rounded-2xl border border-ghost/[0.08] bg-ghost/[0.03] cursor-pointer transition-colors duration-300 hover:border-ghost/20 hover:bg-ghost/[0.08]"
               style={{
                 width: cardSize,
                 height: cardSize,
@@ -139,7 +139,7 @@ function RotatingRing({
               >
                 {item.icon}
               </span>
-              <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 font-mono text-[9px] uppercase tracking-widest text-white/0 group-hover:text-white/80 transition duration-300 whitespace-nowrap hidden sm:block">
+              <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 font-mono text-[9px] uppercase tracking-widest text-ghost/0 group-hover:text-ghost/80 transition duration-300 whitespace-nowrap hidden sm:block">
                 {item.name}
               </span>
               <div
@@ -162,7 +162,7 @@ function OrbitRing({ radius, delay }: { radius: number; delay: number }) {
   return (
     <motion.div
       ref={ref}
-      className="absolute rounded-full border border-white/[0.05]"
+      className="absolute rounded-full border border-ghost/[0.05]"
       style={{
         width: radius * 2,
         height: radius * 2,
@@ -225,7 +225,7 @@ function CenterCore({ size }: { size: number }) {
       />
       <div
         ref={coreRef}
-        className="relative rounded-full border border-white/15 flex items-center justify-center"
+        className="relative rounded-full border border-ghost/15 flex items-center justify-center"
         style={{
           width: size,
           height: size,
@@ -264,7 +264,7 @@ function Particles() {
       {PARTICLES.map((p, i) => (
         <div
           key={i}
-          className="absolute rounded-full bg-white/20"
+          className="absolute rounded-full bg-ghost/20"
           style={{
             width: p.s,
             height: p.s,
@@ -308,7 +308,7 @@ function TechCounter() {
   return (
     <motion.div
       ref={ref}
-      className="grid grid-cols-3 gap-4 sm:gap-8 mt-14 md:mt-20 pt-8 md:pt-10 border-t border-white/[0.06]"
+      className="grid grid-cols-3 gap-4 sm:gap-8 mt-14 md:mt-20 pt-8 md:pt-10 border-t border-ghost/[0.06]"
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -337,7 +337,7 @@ function CategoryLabels() {
       {categories.map((cat, i) => (
         <motion.span
           key={cat.name}
-          className={`absolute ${cat.position} font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] text-white/25`}
+          className={`absolute ${cat.position} font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.2em] text-ghost/25`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 + i * 0.15, duration: 0.8 }}
@@ -379,7 +379,7 @@ export function StackSection() {
   return (
     <section
       ref={sectionRef}
-      className="section border-b border-white/[0.06] overflow-hidden relative"
+      className="section border-b border-ghost/[0.06] overflow-hidden relative"
       aria-labelledby="stack-title"
     >
       {/* Fundo vinotinto sutil da seção */}

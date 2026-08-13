@@ -21,7 +21,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       ghost:
         'bg-transparent text-red border border-red/40 hover:bg-red hover:text-paper hover:border-red',
       outline:
-        'bg-transparent text-paper border border-white/20 hover:border-paper/60 hover:text-paper',
+        'bg-transparent text-paper border border-ghost/20 hover:border-paper/60 hover:text-paper',
     };
 
     const sizes: Record<ButtonSize, string> = {

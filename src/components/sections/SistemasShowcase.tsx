@@ -280,7 +280,7 @@ export function SistemasShowcase() {
   return (
     <section
       ref={sectionRef}
-      className="relative border-b border-white/[0.06] overflow-hidden"
+      className="relative border-b border-ghost/[0.06] overflow-hidden"
       aria-labelledby="sistemas-title"
     >
       {/* Fundo: brilho vinotinto */}
@@ -300,7 +300,7 @@ export function SistemasShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-10% 0px' }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.03] px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper-soft mb-6"
+          className="inline-flex items-center gap-1.5 rounded-full border border-ghost/[0.12] bg-ghost/[0.03] px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper-soft mb-6"
         >
           <span className="text-red">✦</span> Sistemas sob demanda
         </motion.span>
@@ -357,7 +357,7 @@ export function SistemasShowcase() {
           <a
             href="#cases-title"
             aria-label="Ver cases de sistemas entregues"
-            className="inline-flex items-center rounded-full border border-white/[0.15] text-paper-soft hover:text-paper hover:border-white/[0.3] font-sans text-sm px-7 py-3.5 transition-colors duration-300"
+            className="inline-flex items-center rounded-full border border-ghost/[0.15] text-paper-soft hover:text-paper hover:border-ghost/[0.3] font-sans text-sm px-7 py-3.5 transition-colors duration-300"
           >
             Ver cases
           </a>

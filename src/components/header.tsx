@@ -164,7 +164,7 @@ function MegaMenu({
   return (
     <div
       onMouseLeave={aoFechar}
-      className="absolute inset-x-0 top-full z-10 hidden overflow-hidden rounded-b-md border-x border-b border-white/[0.10] bg-ink/[0.98] backdrop-blur-xl lg:block"
+      className="absolute inset-x-0 top-full z-10 hidden overflow-hidden rounded-b-md border-x border-b border-ghost/[0.10] bg-ink/[0.98] backdrop-blur-xl lg:block"
     >
       <div className="px-7 py-8">
         <div className="flex items-start justify-between gap-10">
@@ -220,7 +220,7 @@ function MegaMenu({
               href={painel.foto.href}
               externo={painel.foto.externo}
               onClick={aoFechar}
-              className="group/foto relative block w-[240px] shrink-0 overflow-hidden rounded border border-white/[0.08]"
+              className="group/foto relative block w-[240px] shrink-0 overflow-hidden rounded border border-ghost/[0.08]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink-2">
                 <Image
@@ -311,7 +311,7 @@ function MenuMobile({
       aria-label="Menu"
       className="fixed inset-0 z-[60] flex flex-col bg-ink md:hidden"
     >
-      <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] px-4">
+      <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-ghost/[0.08] px-4">
         <Link href="/" onClick={aoFechar}>
           <Wordmark tamanho="sm" />
         </Link>
@@ -321,7 +321,7 @@ function MenuMobile({
             type="button"
             onClick={aoFechar}
             aria-label="Fechar menu"
-            className="-mr-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-paper transition-colors duration-150 hover:bg-white/[0.06]"
+            className="-mr-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-paper transition-colors duration-150 hover:bg-ghost/[0.06]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -338,7 +338,7 @@ function MenuMobile({
                   href={secao.href}
                   onClick={aoFechar}
                   className={cn(
-                    'flex h-14 items-center justify-between gap-3 border-b border-white/[0.06] transition-colors duration-300',
+                    'flex h-14 items-center justify-between gap-3 border-b border-ghost/[0.06] transition-colors duration-300',
                     ativo ? 'text-red' : 'text-paper hover:text-red'
                   )}
                 >
@@ -438,7 +438,7 @@ export function Header() {
              nada de pílula, só os links sobre o vídeo. Ao rolar é que
              descola, desce 0.5rem, estreita e ganha fundo, borda e sombra. */
           rolou || menuAberto || megaAberto
-            ? 'border-white/[0.10] bg-ink/95 backdrop-blur-sm'
+            ? 'border-ghost/[0.10] bg-ink/95 backdrop-blur-sm'
             : 'border-transparent bg-transparent',
           rolou && 'md:top-2 md:shadow-[0_8px_30px_rgb(0_0_0_/_0.5)]',
           megaAberto && 'md:rounded-b-none md:border-b-transparent'
@@ -457,7 +457,7 @@ export function Header() {
           <Link
             href="/"
             aria-label="Vraxen, início"
-            className="flex items-center rounded-md p-2 transition-colors hover:bg-white/[0.06]"
+            className="flex items-center rounded-md p-2 transition-colors hover:bg-ghost/[0.06]"
           >
             <Wordmark tamanho={rolou ? 'sm' : 'md'} />
           </Link>
@@ -473,7 +473,7 @@ export function Header() {
                     onMouseEnter={() => (secao.painel ? abrirMega(secao) : setMegaAberto(null))}
                     onFocus={() => (secao.painel ? abrirMega(secao) : setMegaAberto(null))}
                     className={cn(
-                      'flex h-9 items-center rounded-md px-4 font-sans text-[15px] font-medium leading-none transition-colors duration-200 hover:bg-white/[0.06]',
+                      'flex h-9 items-center rounded-md px-4 font-sans text-[15px] font-medium leading-none transition-colors duration-200 hover:bg-ghost/[0.06]',
                       ativo || megaAberto?.slug === secao.slug
                         ? 'text-paper'
                         : 'text-paper-soft hover:text-paper'
@@ -518,7 +518,7 @@ export function Header() {
             aria-controls="menu-mobile"
             aria-expanded={menuAberto}
             aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
-            className="flex h-9 w-9 items-center justify-center rounded-md border border-white/[0.10] text-paper transition-colors duration-150 hover:bg-white/[0.06] md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-md border border-ghost/[0.10] text-paper transition-colors duration-150 hover:bg-ghost/[0.06] md:hidden"
           >
             {menuAberto ? <X className="h-[1.125rem] w-[1.125rem]" /> : <Menu className="h-[1.125rem] w-[1.125rem]" />}
           </button>

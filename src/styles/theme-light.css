@@ -10,6 +10,9 @@ html.light {
   --paper-dim:  60 60 64;       /* texto secundario */
   --paper-soft: 108 108 112;    /* texto terciario / labels */
 
+  /* Veus viram pretos: e o que faz borda e superficie aparecerem no claro. */
+  --ghost:      18 18 20;
+
   --line:        8 8 9 / 0.1;
   --line-strong: 8 8 9 / 0.2;
 

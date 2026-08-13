@@ -11,7 +11,7 @@ const col3 = testimonials.slice(5, 8);
 
 export function Testimonials() {
   return (
-    <section className="section border-b border-white/[0.06] overflow-hidden" aria-labelledby="testimonials-title">
+    <section className="section border-b border-ghost/[0.06] overflow-hidden" aria-labelledby="testimonials-title">
       <div className="container mb-12">
         <Reveal>
           <p className="section-label mb-4">06 / O QUE DIZEM</p>

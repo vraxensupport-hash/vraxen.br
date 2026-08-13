@@ -51,7 +51,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
       {/* Hero */}
-      <section className="min-h-[55vh] flex items-end border-b border-white/[0.06]">
+      <section className="min-h-[55vh] flex items-end border-b border-ghost/[0.06]">
         <div className="container pb-16 pt-[120px]">
           <Reveal>
             <p className="section-label mb-6">{service.number} / SERVIÇOS</p>
@@ -68,7 +68,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       </section>
 
       {/* Descrição + entregáveis */}
-      <section className="section border-b border-white/[0.06]">
+      <section className="section border-b border-ghost/[0.06]">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7">
             <Reveal>
@@ -84,7 +84,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                 {service.highlights.map((h) => {
                   const IconComp = ((Icons as unknown) as Record<string, Icons.LucideIcon>)[h.icon] ?? Icons.Circle;
                   return (
-                    <div key={h.label} className="flex items-center gap-3 border border-white/[0.06] p-4">
+                    <div key={h.label} className="flex items-center gap-3 border border-ghost/[0.06] p-4">
                       <IconComp size={16} className="text-red shrink-0" />
                       <span className="font-mono text-xs uppercase tracking-wider text-paper-dim">{h.label}</span>
                     </div>
@@ -99,7 +99,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
               <p className="section-label mb-6">ENTREGÁVEIS</p>
               <ul className="flex flex-col gap-3">
                 {service.deliverables.map((d, i) => (
-                  <li key={i} className="flex items-start gap-4 border-b border-white/[0.06] pb-3">
+                  <li key={i} className="flex items-start gap-4 border-b border-ghost/[0.06] pb-3">
                     <span className="font-mono text-xs text-paper-soft/30 pt-1 shrink-0">
                       {String(i + 1).padStart(2, '0')}
                     </span>
@@ -113,7 +113,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       </section>
 
       {/* Stack */}
-      <section className="section border-b border-white/[0.06]">
+      <section className="section border-b border-ghost/[0.06]">
         <div className="container">
           <Reveal>
             <p className="section-label mb-8">STACK & FERRAMENTAS</p>
@@ -121,7 +121,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
           <Reveal delay={0.1}>
             <div className="flex flex-wrap gap-3">
               {service.stack.map((s) => (
-                <span key={s} className="font-mono text-xs uppercase tracking-widest border border-white/[0.1] px-4 py-2 text-paper-dim hover:border-red/40 hover:text-paper transition-colors duration-300">
+                <span key={s} className="font-mono text-xs uppercase tracking-widest border border-ghost/[0.1] px-4 py-2 text-paper-dim hover:border-red/40 hover:text-paper transition-colors duration-300">
                   {s}
                 </span>
               ))}
@@ -131,7 +131,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       </section>
 
       {/* Pacotes */}
-      <section className="section border-b border-white/[0.06]">
+      <section className="section border-b border-ghost/[0.06]">
         <div className="container">
           <Reveal>
             <p className="section-label mb-4">PACOTES</p>
@@ -142,7 +142,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.04]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-ghost/[0.04]">
             {service.packages.map((pkg, i) => (
               <Reveal key={pkg.name} delay={i * 0.08}>
                 <div
@@ -175,7 +175,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                     className={`font-mono text-xs uppercase tracking-widest px-6 py-3 text-center transition duration-300 ${
                       pkg.highlighted
                         ? 'bg-red text-paper hover:bg-red-deep'
-                        : 'border border-white/20 text-paper-soft hover:border-paper/40 hover:text-paper'
+                        : 'border border-ghost/20 text-paper-soft hover:border-paper/40 hover:text-paper'
                     }`}
                   >
                     Solicitar →
@@ -189,7 +189,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
 
       {/* Cases relacionados, apenas em Sites */}
       {service.slug === 'sites' && related.length > 0 && (
-        <section className="section border-b border-white/[0.06]">
+        <section className="section border-b border-ghost/[0.06]">
           <div className="container">
             <Reveal>
               <p className="section-label mb-4">PROJETOS RELACIONADOS</p>
@@ -206,7 +206,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       )}
 
       {/* FAQ específico */}
-      <section className="section border-b border-white/[0.06]">
+      <section className="section border-b border-ghost/[0.06]">
         <div className="container">
           <Reveal>
             <p className="section-label mb-4">DÚVIDAS FREQUENTES</p>

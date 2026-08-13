@@ -32,11 +32,11 @@ export function NotFoundMeta() {
   ];
 
   return (
-    <dl className="w-full border-t border-white/[0.08]">
+    <dl className="w-full border-t border-ghost/[0.08]">
       {linhas.map(([rotulo, valor]) => (
         <div
           key={rotulo}
-          className="flex items-baseline justify-between gap-6 border-b border-white/[0.08] py-3"
+          className="flex items-baseline justify-between gap-6 border-b border-ghost/[0.08] py-3"
         >
           <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper-soft/40">
             {rotulo}

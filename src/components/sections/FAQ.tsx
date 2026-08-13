@@ -4,7 +4,7 @@ import { faq } from '@/content/faq';
 
 export function FAQ() {
   return (
-    <section className="section border-b border-white/[0.06]" aria-labelledby="faq-title">
+    <section className="section border-b border-ghost/[0.06]" aria-labelledby="faq-title">
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Esquerda */}

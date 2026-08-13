@@ -19,7 +19,7 @@ export function ServicesExpandingGrid() {
   const [active, setActive] = useState<number | null>(null);
 
   return (
-    <section className="section border-b border-white/[0.06] relative overflow-hidden pt-[120px] md:pt-[140px]" aria-labelledby="services-grid-title">
+    <section className="section border-b border-ghost/[0.06] relative overflow-hidden pt-[120px] md:pt-[140px]" aria-labelledby="services-grid-title">
       {/* brilho vinotinto */}
       <div
         aria-hidden="true"
@@ -77,7 +77,7 @@ export function ServicesExpandingGrid() {
                   className={`group relative flex flex-col justify-between h-full w-full overflow-hidden border p-6 md:p-8 transition-colors duration-500 ${
                     isActive
                       ? 'border-red/40 bg-ink-2'
-                      : 'border-white/[0.08] bg-ink-2/40 hover:border-white/[0.15]'
+                      : 'border-ghost/[0.08] bg-ink-2/40 hover:border-ghost/[0.15]'
                   }`}
                 >
                   {/* Fundo em gradiente quando ativo */}

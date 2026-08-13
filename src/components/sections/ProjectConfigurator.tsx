@@ -79,7 +79,7 @@ export function ProjectConfigurator() {
   const goBack = () => setStep((s) => Math.max(s - 1, 0));
 
   return (
-    <section id="configurador" className="section border-b border-white/[0.06] overflow-hidden">
+    <section id="configurador" className="section border-b border-ghost/[0.06] overflow-hidden">
       <div className="container">
         {/* Cabeçalho */}
         <div className="max-w-[46ch] mb-12 lg:mb-16">
@@ -96,7 +96,7 @@ export function ProjectConfigurator() {
 
         <div className="grid lg:grid-cols-[1fr_360px] gap-8 lg:gap-14 items-start">
           {/* ── Painel do wizard ── */}
-          <div className="relative border border-white/[0.08] bg-ink-2 p-6 sm:p-10 min-h-[420px] flex flex-col">
+          <div className="relative border border-ghost/[0.08] bg-ink-2 p-6 sm:p-10 min-h-[420px] flex flex-col">
             {/* Progresso */}
             <div className="flex items-center gap-2 mb-8">
               {STEPS.map((label, i) => (
@@ -104,7 +104,7 @@ export function ProjectConfigurator() {
                   <div
                     className={cn(
                       'h-[3px] rounded-full transition-colors duration-500',
-                      i <= step ? 'bg-red' : 'bg-white/10'
+                      i <= step ? 'bg-red' : 'bg-ghost/10'
                     )}
                   />
                   <span
@@ -147,7 +147,7 @@ export function ProjectConfigurator() {
                               'group text-left p-5 border transition duration-300 active:scale-[0.98]',
                               active
                                 ? 'border-red bg-red/[0.06] shadow-[0_20px_60px_-24px_rgb(239_6_6_/_0.5)]'
-                                : 'border-white/[0.08] hover:border-white/25'
+                                : 'border-ghost/[0.08] hover:border-ghost/25'
                             )}
                           >
                             <Icon
@@ -187,7 +187,7 @@ export function ProjectConfigurator() {
                               'inline-flex items-center gap-2 px-4 py-2.5 border font-sans text-sm transition duration-200 active:scale-[0.97]',
                               active
                                 ? 'border-red bg-red text-paper'
-                                : 'border-white/[0.1] text-paper-dim hover:border-white/30'
+                                : 'border-ghost/[0.1] text-paper-dim hover:border-ghost/30'
                             )}
                           >
                             {active && <Check className="w-3.5 h-3.5" strokeWidth={3} />}
@@ -219,7 +219,7 @@ export function ProjectConfigurator() {
                             onClick={() => setTimeline(t)}
                             className={cn(
                               'text-left px-5 py-4 border font-sans transition duration-200 active:scale-[0.98]',
-                              active ? 'border-red bg-red/[0.06] text-paper' : 'border-white/[0.08] text-paper-dim hover:border-white/25'
+                              active ? 'border-red bg-red/[0.06] text-paper' : 'border-ghost/[0.08] text-paper-dim hover:border-ghost/25'
                             )}
                           >
                             {t}
@@ -235,7 +235,7 @@ export function ProjectConfigurator() {
                       onChange={(e) => setNote(e.target.value)}
                       rows={3}
                       placeholder="Ex.: já tenho a marca pronta, quero algo parecido com..."
-                      className="w-full bg-ink border border-white/[0.1] p-4 font-sans text-sm text-paper placeholder:text-paper-soft/50 focus:border-red focus:outline-none transition-colors resize-none"
+                      className="w-full bg-ink border border-ghost/[0.1] p-4 font-sans text-sm text-paper placeholder:text-paper-soft/50 focus:border-red focus:outline-none transition-colors resize-none"
                     />
                   </motion.div>
                 )}
@@ -269,7 +269,7 @@ export function ProjectConfigurator() {
             </div>
 
             {/* Navegação */}
-            <div className="flex items-center justify-between mt-10 pt-6 border-t border-white/[0.06]">
+            <div className="flex items-center justify-between mt-10 pt-6 border-t border-ghost/[0.06]">
               <button
                 type="button"
                 onClick={goBack}
@@ -289,7 +289,7 @@ export function ProjectConfigurator() {
                   disabled={!canNext}
                   className={cn(
                     'inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-7 py-3.5 transition duration-300 active:scale-[0.98]',
-                    canNext ? 'bg-red text-paper hover:bg-red-deep' : 'bg-white/[0.06] text-paper-soft/50 cursor-not-allowed'
+                    canNext ? 'bg-red text-paper hover:bg-red-deep' : 'bg-ghost/[0.06] text-paper-soft/50 cursor-not-allowed'
                   )}
                 >
                   Continuar <ArrowRight className="w-4 h-4" />
@@ -309,10 +309,10 @@ export function ProjectConfigurator() {
           </div>
 
           {/* ── Coluna lateral, resumo vivo ── */}
-          <aside className="hidden lg:block sticky top-24 border border-white/[0.08] bg-gradient-to-b from-[rgb(var(--wine)/0.18)] to-ink-2 p-8">
+          <aside className="hidden lg:block sticky top-24 border border-ghost/[0.08] bg-gradient-to-b from-[rgb(var(--wine)/0.18)] to-ink-2 p-8">
             <p className="section-label mb-6">SEU PROJETO</p>
             <LivePreview typeLabel={typeLabel} features={features} timeline={timeline} />
-            <div className="mt-8 pt-6 border-t border-white/[0.08]">
+            <div className="mt-8 pt-6 border-t border-ghost/[0.08]">
               <p className="font-mono text-[10px] uppercase tracking-widest text-paper-soft mb-2">Como funciona o valor</p>
               <p className="font-sans text-sm text-paper-dim leading-relaxed">
                 Cada projeto é único, então o orçamento é sob medida. Nada de pacote pronto: você paga pelo que precisa.
@@ -327,7 +327,7 @@ export function ProjectConfigurator() {
 
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
-    <li className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 border-b border-white/[0.06] pb-4">
+    <li className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 border-b border-ghost/[0.06] pb-4">
       <span className="font-mono text-[10px] uppercase tracking-widest text-paper-soft w-28 shrink-0">{label}</span>
       <span className="font-sans text-paper">{value}</span>
     </li>
@@ -364,7 +364,7 @@ function LivePreview({
           <p className="font-mono text-[10px] uppercase tracking-widest text-paper-soft mb-2">Recursos</p>
           <div className="flex flex-wrap gap-1.5">
             {features.map((f) => (
-              <span key={f} className="inline-block px-2.5 py-1 text-[11px] font-sans text-paper-dim border border-white/[0.1]">
+              <span key={f} className="inline-block px-2.5 py-1 text-[11px] font-sans text-paper-dim border border-ghost/[0.1]">
                 {f}
               </span>
             ))}

@@ -16,7 +16,7 @@ export default function ContatoPage() {
   return (
     <>
       {/* Hero */}
-      <section className="min-h-[40vh] flex items-end border-b border-white/[0.06]">
+      <section className="min-h-[40vh] flex items-end border-b border-ghost/[0.06]">
         <div className="container pb-16 pt-[120px]">
           <Reveal>
             <p className="section-label mb-6">CONTATO</p>
@@ -53,7 +53,7 @@ export default function ContatoPage() {
               <Reveal delay={0.15}>
                 <div className="flex flex-col gap-10 sticky top-24">
                   {/* Clock */}
-                  <div className="border border-white/[0.06] p-6">
+                  <div className="border border-ghost/[0.06] p-6">
                     <p className="section-label mb-2">HORÁRIO LOCAL</p>
                     <LocalClock className="text-paper text-base" showCity={false} />
                     <p className="font-sans text-xs text-paper-soft/60 mt-2">
@@ -70,7 +70,7 @@ export default function ContatoPage() {
                       href="mailto:vraxen.support@gmail.com"
                       className="flex items-center gap-4 group"
                     >
-                      <div className="w-10 h-10 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-red/40 transition-colors">
+                      <div className="w-10 h-10 border border-ghost/10 flex items-center justify-center shrink-0 group-hover:border-red/40 transition-colors">
                         <Mail size={16} className="text-paper-soft group-hover:text-red transition-colors" />
                       </div>
                       <div>
@@ -87,7 +87,7 @@ export default function ContatoPage() {
                       rel="noopener noreferrer"
                       className="flex items-center gap-4 group"
                     >
-                      <div className="w-10 h-10 border border-white/10 flex items-center justify-center shrink-0 group-hover:border-red/40 transition-colors">
+                      <div className="w-10 h-10 border border-ghost/10 flex items-center justify-center shrink-0 group-hover:border-red/40 transition-colors">
                         <MessageSquare size={16} className="text-paper-soft group-hover:text-red transition-colors" />
                       </div>
                       <div>
@@ -99,7 +99,7 @@ export default function ContatoPage() {
                     </a>
 
                     <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 border border-white/10 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 border border-ghost/10 flex items-center justify-center shrink-0">
                         <MapPin size={16} className="text-paper-soft" />
                       </div>
                       <div>
@@ -114,7 +114,7 @@ export default function ContatoPage() {
                   </div>
 
                   {/* Aviso resposta */}
-                  <div className="border-t border-white/[0.06] pt-6">
+                  <div className="border-t border-ghost/[0.06] pt-6">
                     <p className="font-mono text-xs text-paper-soft/50 uppercase tracking-wider">
                       Resposta em até 24h · Conversa gratuita · Sem compromisso
                     </p>

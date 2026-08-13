@@ -7,6 +7,13 @@
   --paper-dim:  210 208 200;
   --paper-soft: 162 160 152;
 
+  /* Cor dos véus: fios de borda, superfícies levemente elevadas, hover.
+     Sempre usada com opacidade baixa (border-ghost/[0.08], bg-ghost/[0.06]).
+     No escuro é branco; no claro vira preto — é a inversão que faltava.
+     Antes isso era `border-white/[0.08]` cravado, e no tema claro sumia:
+     branco a 8% sobre fundo off-white não existe. */
+  --ghost:      255 255 255;
+
   /* ── Acento único, vermelho sinal (#EF0606) ──── */
   --red:        239 6 6;
   --red-deep:   197 5 5;

@@ -158,7 +158,7 @@ export function ServicesCarousel({
       >
         {slides.map(({ service, capa }, i) => (
           <SwiperSlide key={service.slug}>
-            <article className="relative min-h-[30rem] w-full overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-2 sm:min-h-[32rem]">
+            <article className="relative min-h-[30rem] w-full overflow-hidden rounded-3xl border border-ghost/[0.08] bg-ink-2 sm:min-h-[32rem]">
               {/* A capa volta, mas como TEXTURA: blur pesado, saturação zerada
                   e duotone preto->vermelho por cima. Assim ela dá cor e
                   profundidade sem que dê para ler o site que está atrás, que
@@ -241,7 +241,7 @@ export function ServicesCarousel({
 
                 <Link
                   href={`/servicos/${service.slug}`}
-                  className="group mt-8 inline-flex w-fit items-center gap-3 rounded-full border border-white/[0.22] px-7 py-3.5 font-mono text-[11px] uppercase tracking-widest text-paper transition-colors duration-300 hover:border-red/50 hover:bg-white/[0.05]"
+                  className="group mt-8 inline-flex w-fit items-center gap-3 rounded-full border border-ghost/[0.22] px-7 py-3.5 font-mono text-[11px] uppercase tracking-widest text-paper transition-colors duration-300 hover:border-red/50 hover:bg-ghost/[0.05]"
                 >
                   Ver detalhes
                   <ArrowRight
@@ -280,7 +280,7 @@ export function ServicesCarousel({
               aria-label={botao.label}
               className={cn(
                 botao.cls,
-                'pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center border border-white/[0.14] bg-ink/80 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper'
+                'pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center border border-ghost/[0.14] bg-ink/80 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper'
               )}
             >
               <botao.Icon size={18} />

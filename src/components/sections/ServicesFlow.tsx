@@ -41,7 +41,7 @@ export function ServicesFlow() {
   const perto = useInView(ref, { once: true, margin: '400px 0px' });
 
   return (
-    <section className="section border-b border-white/[0.06]" aria-label="Serviços Vraxen">
+    <section className="section border-b border-ghost/[0.06]" aria-label="Serviços Vraxen">
       <div className="container">
         <div className="mb-12 flex flex-col gap-8 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
           <div>

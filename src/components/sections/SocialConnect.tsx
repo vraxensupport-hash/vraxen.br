@@ -6,7 +6,7 @@ const WA_URL = 'https://wa.me/5595981075842';
 
 export function SocialConnect() {
   return (
-    <section className="section border-b border-white/[0.06] overflow-hidden" aria-label="Redes sociais">
+    <section className="section border-b border-ghost/[0.06] overflow-hidden" aria-label="Redes sociais">
       {/* Faint red glow background */}
       <div
         aria-hidden="true"
@@ -45,14 +45,14 @@ export function SocialConnect() {
         </Reveal>
 
         <Reveal delay={0.2}>
-          <div className="inline-flex items-center gap-2 bg-ink-2 border border-white/[0.08] rounded-full p-3">
+          <div className="inline-flex items-center gap-2 bg-ink-2 border border-ghost/[0.08] rounded-full p-3">
             {/* Instagram */}
             <a
               href="https://www.instagram.com/vraxenagency/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram da Vraxen"
-              className="w-16 h-16 rounded-full flex items-center justify-center hover:bg-white/[0.06] transition-colors duration-200 group"
+              className="w-16 h-16 rounded-full flex items-center justify-center hover:bg-ghost/[0.06] transition-colors duration-200 group"
             >
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-paper-soft group-hover:text-paper transition-colors" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
@@ -67,7 +67,7 @@ export function SocialConnect() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook da Vraxen"
-              className="w-16 h-16 rounded-full flex items-center justify-center hover:bg-white/[0.06] transition-colors duration-200 group"
+              className="w-16 h-16 rounded-full flex items-center justify-center hover:bg-ghost/[0.06] transition-colors duration-200 group"
             >
               <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" className="text-paper-soft group-hover:text-paper transition-colors" aria-hidden="true">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>

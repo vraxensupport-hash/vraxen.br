@@ -16,13 +16,13 @@ function ServiceRow({ service, index }: { service: typeof services[0]; index: nu
   return (
     <div
       ref={ref}
-      className="border-b border-white/[0.06] py-16 md:py-24"
+      className="border-b border-ghost/[0.06] py-16 md:py-24"
       style={{ backgroundColor: sectionBg[index] }}
     >
       <div className="container grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-start">
         {/* Número */}
         <div className="md:col-span-1 pt-2">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-white/20">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-ghost/20">
             {service.number}
           </span>
         </div>
@@ -61,7 +61,7 @@ function ServiceRow({ service, index }: { service: typeof services[0]; index: nu
             transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
           >
             {service.deliverables.slice(0, 4).map((d) => (
-              <p key={d} className="font-sans text-xs text-paper-soft/45 flex items-start gap-2 py-1 border-b border-white/[0.04]">
+              <p key={d} className="font-sans text-xs text-paper-soft/45 flex items-start gap-2 py-1 border-b border-ghost/[0.04]">
                 <span className="text-red/40 shrink-0 mt-px">-</span>
                 {d}
               </p>
@@ -91,7 +91,7 @@ export function ServicesGrid() {
   return (
     <section aria-labelledby="services-title">
       {/* Heading */}
-      <div className="section border-b border-white/[0.06]">
+      <div className="section border-b border-ghost/[0.06]">
         <div className="container">
           <Reveal>
             <p className="section-label mb-4">O QUE FAZEMOS</p>

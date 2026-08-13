@@ -30,7 +30,7 @@ const COLS: { key: keyof Omit<(typeof rows)[0], 'label'>; long: string; short: s
 
 export function ComparisonSection() {
   return (
-    <section className="section border-b border-white/[0.06]" aria-labelledby="comparison-title">
+    <section className="section border-b border-ghost/[0.06]" aria-labelledby="comparison-title">
       <div className="container">
         <div className="mb-16" id="comparison-title">
           <Reveal>
@@ -64,7 +64,7 @@ export function ComparisonSection() {
               acessibilidade, então leitor de tela vê só uma das versões. */}
           <ul className="flex flex-col gap-3 md:hidden">
             {rows.map((row) => (
-              <li key={row.label} className="border border-white/[0.07] bg-white/[0.015] p-4">
+              <li key={row.label} className="border border-ghost/[0.07] bg-ghost/[0.015] p-4">
                 <p className="mb-3 font-sans text-sm text-paper">{row.label}</p>
                 <div className="grid grid-cols-4 gap-1">
                   {COLS.map((col) => (
@@ -91,7 +91,7 @@ export function ComparisonSection() {
             <table className="w-full" aria-label="Comparação entre Vraxen e alternativas">
               {/* Header */}
               <thead>
-                <tr className="border-b border-white/[0.06]">
+                <tr className="border-b border-ghost/[0.06]">
                   <th className="text-left pb-4 pr-8 font-mono text-[10px] uppercase tracking-widest text-paper-soft/40 w-[40%]">
                     Critério
                   </th>
@@ -114,7 +114,7 @@ export function ComparisonSection() {
                 {rows.map((row, i) => (
                   <tr
                     key={row.label}
-                    className="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors"
+                    className="border-b border-ghost/[0.04] hover:bg-ghost/[0.02] transition-colors"
                   >
                     <td className="py-4 pr-8 font-sans text-sm text-paper-dim">{row.label}</td>
                     <td className="py-4 px-4 text-center">
