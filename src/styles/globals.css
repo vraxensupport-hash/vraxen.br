@@ -264,3 +264,26 @@
 /* O fundo do hero nao usa mais keyframe de entrada: o poster precisa pintar
    no primeiro frame (e o provavel LCP no celular) e o video faz o proprio
    fade por cima dele quando consegue tocar. Ver HeroMedia.tsx. */
+
+/* ────────────────────────────────────────────────────────────
+   content-visibility nas secoes abaixo da dobra.
+
+   A home renderiza 21 secoes em SSR, todas no HTML inicial. O Lighthouse
+   mobile mediu "Style & Layout = 2266ms" de main thread, e era isso que
+   segurava o LCP em 4.9s -- nao os bytes de rede (tirar 2.65MB de video
+   nao mexeu no numero). Com content-visibility o browser pula estilo,
+   layout e paint do que esta fora da tela ate chegar perto.
+
+   contain-intrinsic-size usa a palavra `auto`: o browser guarda o tamanho
+   real da ultima vez que renderizou, o que evita salto de scroll (CLS).
+
+   NAO aplicar em:
+   - secoes com position:sticky dentro (FAQ, ProjectConfigurator): o
+     containment de paint clipa o elemento grudado;
+   - secoes scroll-linked (Manifesto, ServicesFlow, SistemasShowcase): elas
+     medem a propria altura para animar, e o tamanho estimado atrapalha.
+   ──────────────────────────────────────────────────────────── */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

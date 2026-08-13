@@ -6,12 +6,19 @@ import { SITE } from '@/config/site';
 import { alternates } from '@/config/i18n';
 import '@/styles/globals.css';
 
+/* Fraunces e a fonte de display (titulos, wordmark).
+   - eixo WONK removido: nao ha uma unica ocorrencia dele no codigo, so
+     engordava o arquivo variavel. opsz e SOFT continuam, esses sao usados.
+   - preload: false de proposito. O texto do topo da home (h1 e badge, que
+     e onde o Lighthouse aponta o LCP) usa font-sans/Manrope, nao esta aqui.
+     Preloadar 118kB de display fazia a fonte que NAO define o LCP competir
+     com a que define. Fraunces carrega normalmente, com swap. */
 const fraunces = Fraunces({
   subsets: ['latin'],
   variable: '--font-display',
-  axes: ['opsz', 'SOFT', 'WONK'],
+  axes: ['opsz', 'SOFT'],
   display: 'swap',
-  preload: true,
+  preload: false,
 });
 
 const manrope = Manrope({
@@ -48,10 +55,13 @@ export const metadata: Metadata = {
     "desenvolvimento web Boa Vista Roraima Brasil",
   ],
   alternates: alternates(''),
+  /* Antes as tres apontavam para /logo.png, que e 512x512 e 41kB, baixado
+     inteiro so para virar um icone de 16px na aba. Agora cada uma tem o
+     tamanho certo: 1.5kB no favicon e 15kB no apple-touch. */
   icons: {
-    icon: '/logo.png?v=2',
-    shortcut: '/logo.png?v=2',
-    apple: '/logo.png?v=2',
+    icon: '/favicon-32.png?v=3',
+    shortcut: '/favicon-32.png?v=3',
+    apple: '/apple-icon-180.png?v=3',
   },
   openGraph: {
     title: "Vraxen | Sites, Sistemas e Automação",

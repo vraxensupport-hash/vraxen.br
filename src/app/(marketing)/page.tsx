@@ -68,13 +68,17 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      {/* .cv-section = content-visibility: auto. Ver globals.css.
+          Fica de fora quem esta na dobra (HeroVideo), quem tem sticky dentro
+          (ProjectConfigurator, FAQ) e quem e scroll-linked e precisa medir a
+          propria altura (SistemasShowcase, Manifesto, ServicesFlow). */}
       <HeroVideo />
       <SistemasShowcase />
-      <LogoStrip />
-      <ServicesRibbon />
+      <div className="cv-section"><LogoStrip /></div>
+      <div className="cv-section"><ServicesRibbon /></div>
 
       {/* DisplayCards, serviços em destaque */}
-      <section className="section border-b border-white/[0.06] overflow-hidden">
+      <section className="cv-section section border-b border-white/[0.06] overflow-hidden">
         <div className="container">
           <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
 
@@ -126,7 +130,7 @@ export default function HomePage() {
       <Manifesto />
 
       {/* CircularRevealHeading, hover para ver projetos (hidden on mobile) */}
-      <section className="hidden md:block section border-b border-white/[0.06]" aria-label="Serviços em destaque">
+      <section className="cv-section hidden md:block section border-b border-white/[0.06]" aria-label="Serviços em destaque">
         <div className="container">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
             <div className="flex-1">
@@ -164,20 +168,19 @@ export default function HomePage() {
 
       <ServicesFlow />
       <ProjectConfigurator />
-      <ProjectsGrid />
 
-
-      <BenefitsSection />
-      <StackSection />
-      <ComparisonSection />
-      <PricingSection />
-      <Process />
-      <Cases />
-      <Testimonials />
-      <CareersTeaser />
-      <SocialConnect />
+      <div className="cv-section"><ProjectsGrid /></div>
+      <div className="cv-section"><BenefitsSection /></div>
+      <div className="cv-section"><StackSection /></div>
+      <div className="cv-section"><ComparisonSection /></div>
+      <div className="cv-section"><PricingSection /></div>
+      <div className="cv-section"><Process /></div>
+      <div className="cv-section"><Cases /></div>
+      <div className="cv-section"><Testimonials /></div>
+      <div className="cv-section"><CareersTeaser /></div>
+      <div className="cv-section"><SocialConnect /></div>
       <FAQ />
-      <CTAFinal />
+      <div className="cv-section"><CTAFinal /></div>
     </>
   );
 }
