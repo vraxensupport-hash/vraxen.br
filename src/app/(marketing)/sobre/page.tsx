@@ -42,6 +42,10 @@ const timeline = [
   { year: '2022', event: 'Primeiros clientes de outras regiões do Brasil e América Latina' },
   { year: '2023', event: 'Adição do serviço de edição de vídeo e design para social' },
   { year: '2024', event: 'A marca Arvex se torna Vraxen e ganha um novo site' },
+  // 2025 e 2026 vinham faltando: a timeline parava em 2024 enquanto o
+  // portfólio inteiro (src/content/projects.ts) é 2025–2026.
+  { year: '2025', event: 'Primeiros sistemas web completos com painel administrativo: Somos Green Life e Crevally Black' },
+  { year: '2026', event: 'ERP sob medida para concessionária Toyota e site em três idiomas, português, espanhol e inglês' },
 ];
 
 export default function SobrePage() {

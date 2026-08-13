@@ -8,8 +8,11 @@ export const faq: FaqItem[] = [
   {
     id: '1',
     question: 'Qual é o prazo médio de entrega?',
+    // Prazos alinhados com src/content/services.ts, que é a fonte usada nas
+    // páginas de serviço. Antes esta resposta dizia "sites simples: 7-12 dias"
+    // enquanto a fita da home, os pacotes e o /servicos diziam "1-5 dias úteis".
     answer:
-      'Depende do escopo. Sites simples: 7–12 dias. Sites complexos com CMS: 18–28 dias. Automações: 5–15 dias. E-commerce completo: 25–40 dias. Identidade visual: 10–18 dias. Passamos um prazo preciso após o briefing.',
+      'Depende do escopo. Sites e landing pages: 1–5 dias úteis. Automação de WhatsApp: 1–3 dias no básico, até 8 dias no completo. Sistemas web: 1–15 dias no simples, até 30 dias no completo. Projetos sob medida têm prazo definido no briefing.',
   },
   {
     id: '2',

@@ -212,7 +212,7 @@ export function Hero() {
             className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-paper-soft hover:text-paper transition-colors duration-300"
           >
             Falar pelo formulário
-            <span className="block w-0 h-px bg-paper group-hover:w-8 transition-all duration-500" />
+            <span className="block w-0 h-px bg-paper group-hover:w-8 transition-[width] duration-500" />
           </Link>
         </motion.div>
 

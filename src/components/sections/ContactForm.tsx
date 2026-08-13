@@ -128,7 +128,7 @@ function RadioCard({
       type="button"
       onClick={onClick}
       className={cn(
-        'w-full text-left p-4 border transition-all duration-200',
+        'w-full text-left p-4 border transition duration-200',
         selected
           ? 'border-red/60 bg-red/[0.06]'
           : 'border-white/[0.08] bg-white/[0.02] hover:border-white/20'
@@ -325,7 +325,7 @@ ${pdfNote}`;
             <div className="flex flex-col items-center gap-1.5">
               <div
                 className={cn(
-                  'w-7 h-7 flex items-center justify-center font-mono text-[10px] border transition-all duration-400',
+                  'w-7 h-7 flex items-center justify-center font-mono text-[10px] border transition duration-400',
                   i < step  ? 'border-red bg-red text-paper'         :
                   i === step ? 'border-red text-red'                  :
                                'border-white/15 text-paper-soft/35'
@@ -341,7 +341,7 @@ ${pdfNote}`;
               </span>
             </div>
             {i < STEPS.length - 1 && (
-              <div className="flex-1 h-px mx-2 transition-all duration-400"
+              <div className="flex-1 h-px mx-2 transition duration-400"
                 style={{ background: i < step ? 'rgb(var(--red))' : 'rgb(255 255 255 / 0.08)' }}
               />
             )}
@@ -495,7 +495,7 @@ ${pdfNote}`;
                           type="button"
                           onClick={() => field.onChange(v)}
                           className={cn(
-                            'flex-1 py-3 font-mono text-[11px] uppercase tracking-widest border transition-all duration-200',
+                            'flex-1 py-3 font-mono text-[11px] uppercase tracking-widest border transition duration-200',
                             field.value === v
                               ? 'border-red/60 bg-red/[0.08] text-paper'
                               : 'border-white/10 text-paper-soft/50 hover:border-white/20'
@@ -555,7 +555,7 @@ ${pdfNote}`;
                           type="button"
                           onClick={() => field.onChange(id)}
                           className={cn(
-                            'text-left p-4 border transition-all duration-200 flex flex-col gap-2',
+                            'text-left p-4 border transition duration-200 flex flex-col gap-2',
                             selected
                               ? 'border-red/60 bg-red/[0.06]'
                               : 'border-white/[0.07] bg-white/[0.02] hover:border-white/15'
@@ -631,7 +631,7 @@ ${pdfNote}`;
                               type="button"
                               onClick={() => field.onChange(id)}
                               className={cn(
-                                'flex flex-col items-center py-3 px-2 border transition-all duration-200',
+                                'flex flex-col items-center py-3 px-2 border transition duration-200',
                                 selected
                                   ? 'border-red/60 bg-red/[0.06]'
                                   : 'border-white/[0.07] hover:border-white/15'
@@ -706,7 +706,7 @@ ${pdfNote}`;
                         type="button"
                         onClick={() => field.onChange('meet')}
                         className={cn(
-                          'flex-1 py-3 font-mono text-[11px] uppercase tracking-widest border transition-all duration-200',
+                          'flex-1 py-3 font-mono text-[11px] uppercase tracking-widest border transition duration-200',
                           field.value === 'meet'
                             ? 'border-red/60 bg-red/[0.08] text-paper'
                             : 'border-white/10 text-paper-soft/50 hover:border-white/20'
@@ -718,7 +718,7 @@ ${pdfNote}`;
                         type="button"
                         onClick={() => field.onChange('mensagem')}
                         className={cn(
-                          'flex-1 py-3 font-mono text-[11px] uppercase tracking-widest border transition-all duration-200',
+                          'flex-1 py-3 font-mono text-[11px] uppercase tracking-widest border transition duration-200',
                           field.value === 'mensagem'
                             ? 'border-red/60 bg-red/[0.08] text-paper'
                             : 'border-white/10 text-paper-soft/50 hover:border-white/20'
@@ -770,7 +770,7 @@ ${pdfNote}`;
                                 type="button"
                                 onClick={() => field.onChange(t)}
                                 className={cn(
-                                  'px-4 py-2 font-mono text-[11px] uppercase tracking-widest border transition-all duration-200',
+                                  'px-4 py-2 font-mono text-[11px] uppercase tracking-widest border transition duration-200',
                                   field.value === t
                                     ? 'border-red/60 bg-red/[0.08] text-paper'
                                     : 'border-white/10 text-paper-soft/50 hover:border-white/20'
@@ -807,7 +807,7 @@ ${pdfNote}`;
                   aria-checked={!!field.value}
                   onClick={() => field.onChange(!field.value)}
                   className={cn(
-                    'mt-0.5 w-4 h-4 shrink-0 border transition-all duration-200 flex items-center justify-center',
+                    'mt-0.5 w-4 h-4 shrink-0 border transition duration-200 flex items-center justify-center',
                     field.value
                       ? 'border-red bg-red'
                       : 'border-white/20 group-hover:border-white/40'

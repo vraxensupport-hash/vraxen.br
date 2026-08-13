@@ -70,7 +70,7 @@ export function Nav() {
       <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 px-4">
         <div
           className={cn(
-            'w-full max-w-6xl flex items-center h-14 md:h-16 px-4 md:px-5 rounded transition-all duration-300 border',
+            'w-full max-w-6xl flex items-center h-14 md:h-16 px-4 md:px-5 rounded transition duration-300 border',
             scrolled
               ? 'bg-ink/97 backdrop-blur-xl border-white/[0.10] shadow-[0_8px_40px_rgb(0_0_0_/_0.55)]'
               : 'bg-ink/90 backdrop-blur-lg border-white/[0.08]'

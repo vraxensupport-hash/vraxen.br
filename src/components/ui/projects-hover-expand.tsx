@@ -66,15 +66,34 @@ export function ProjectsHoverExpand({
                 )}
               </AnimatePresence>
 
-              {/* Número, sempre visível */}
+              {/* Número. No desktop fica no topo; no mobile ele acompanha o
+                  título dentro da faixa fechada (ver abaixo). */}
               <span
                 className={cn(
-                  'pointer-events-none absolute left-0 right-0 top-4 z-10 text-center font-mono text-[10px] transition-colors duration-300 md:left-4 md:right-auto md:text-left',
+                  'pointer-events-none absolute left-4 top-4 z-10 hidden font-mono text-[10px] transition-colors duration-300 md:block',
                   isActive ? 'text-red' : 'text-paper-soft/40'
                 )}
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
+
+              {/* Faixa fechada no mobile: sem isto sao 8 tiras empilhadas sem
+                  dizer qual e qual. No desktop a tira e estreita demais para
+                  caber texto, por isso e md:hidden. */}
+              <div
+                className={cn(
+                  'pointer-events-none absolute inset-0 z-10 flex items-center gap-3 bg-gradient-to-r from-black/80 via-black/40 to-transparent px-4 transition-opacity duration-300 md:hidden',
+                  isActive ? 'opacity-0' : 'opacity-100'
+                )}
+              >
+                <span className="font-mono text-[10px] text-red">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="truncate font-display text-lg font-light text-paper">
+                  {project.title}
+                </span>
+                <ArrowUpRight size={14} className="ml-auto shrink-0 text-paper-soft/50" />
+              </div>
 
               {/* Texto do projeto, aparece ao abrir */}
               <AnimatePresence>

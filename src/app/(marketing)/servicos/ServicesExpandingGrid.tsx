@@ -110,7 +110,7 @@ export function ServicesExpandingGrid() {
                     </span>
                     <ArrowRight
                       size={18}
-                      className={`transition-all duration-500 ${
+                      className={`transition duration-500 ${
                         isActive ? 'text-red translate-x-0 opacity-100' : 'text-paper-soft/40 -translate-x-2 opacity-0 md:opacity-100'
                       }`}
                     />
@@ -127,7 +127,7 @@ export function ServicesExpandingGrid() {
 
                     {/* Descrição: sempre visível no mobile, revela no hover no desktop */}
                     <div
-                      className="overflow-hidden transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-40 md:group-hover:opacity-100"
+                      className="overflow-hidden transition-[max-height,opacity] duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-40 md:group-hover:opacity-100"
                     >
                       <p className="font-sans text-sm text-paper-dim leading-relaxed mt-3 max-w-[42ch]">
                         {s.tagline}

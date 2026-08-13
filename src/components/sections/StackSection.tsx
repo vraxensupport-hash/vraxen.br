@@ -139,7 +139,7 @@ function RotatingRing({
               >
                 {item.icon}
               </span>
-              <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 font-mono text-[9px] uppercase tracking-widest text-white/0 group-hover:text-white/80 transition-all duration-300 whitespace-nowrap hidden sm:block">
+              <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 font-mono text-[9px] uppercase tracking-widest text-white/0 group-hover:text-white/80 transition duration-300 whitespace-nowrap hidden sm:block">
                 {item.name}
               </span>
               <div

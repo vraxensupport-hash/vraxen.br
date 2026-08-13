@@ -120,7 +120,7 @@ export function ServicesFlow() {
         <div className="mt-auto">
           <Link
             href={`/servicos/${sitesService.slug}`}
-            className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest group px-8 py-4 border border-white/30 rounded-full hover:bg-white/10 transition-all duration-300"
+            className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest group px-8 py-4 border border-white/30 rounded-full hover:bg-white/10 transition duration-300"
             style={{ color: WHITE }}
           >
             Ver detalhes
@@ -188,7 +188,7 @@ export function ServicesFlow() {
         <div className="mt-auto">
           <Link
             href={`/servicos/${sistemasService.slug}`}
-            className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest group px-8 py-4 border border-white/30 rounded-full hover:bg-white/10 transition-all duration-300"
+            className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest group px-8 py-4 border border-white/30 rounded-full hover:bg-white/10 transition duration-300"
             style={{ color: `rgb(239, 6, 6)` }}
           >
             Ver detalhes
@@ -256,7 +256,7 @@ export function ServicesFlow() {
         <div className="mt-auto">
           <Link
             href={`/servicos/${automacaoService.slug}`}
-            className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest group px-8 py-4 border border-white/30 rounded-full hover:bg-white/10 transition-all duration-300"
+            className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest group px-8 py-4 border border-white/30 rounded-full hover:bg-white/10 transition duration-300"
             style={{ color: WHITE }}
           >
             Ver detalhes

@@ -113,7 +113,7 @@ function AutomationShowcase({ project }: { project: Project }) {
                 key={d.href}
                 href={d.href}
                 download={d.filename}
-                className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest border border-white/20 text-paper px-6 py-3 hover:border-paper/40 hover:bg-white/[0.03] transition-all duration-300"
+                className="inline-flex items-center gap-3 font-mono text-sm uppercase tracking-widest border border-white/20 text-paper px-6 py-3 hover:border-paper/40 hover:bg-white/[0.03] transition duration-300"
               >
                 ↓ {d.label}
               </a>

@@ -146,7 +146,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
             {service.packages.map((pkg, i) => (
               <Reveal key={pkg.name} delay={i * 0.08}>
                 <div
-                  className={`relative flex flex-col p-8 h-full transition-all duration-300 ${
+                  className={`relative flex flex-col p-8 h-full transition duration-300 ${
                     pkg.highlighted
                       ? 'bg-ink-2 border-t-2 border-t-red'
                       : 'bg-ink hover:bg-ink-2'
@@ -172,7 +172,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Solicitar orçamento de ${service.title}, ${pkg.name}`}
-                    className={`font-mono text-xs uppercase tracking-widest px-6 py-3 text-center transition-all duration-300 ${
+                    className={`font-mono text-xs uppercase tracking-widest px-6 py-3 text-center transition duration-300 ${
                       pkg.highlighted
                         ? 'bg-red text-paper hover:bg-red-deep'
                         : 'border border-white/20 text-paper-soft hover:border-paper/40 hover:text-paper'

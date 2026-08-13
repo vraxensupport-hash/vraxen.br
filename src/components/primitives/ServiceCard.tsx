@@ -16,7 +16,7 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
     <Link
       href={`/servicos/${service.slug}`}
       className={cn(
-        'group relative flex flex-col border border-white/[0.06] p-8 transition-all duration-500 hover:border-red-deep/50',
+        'group relative flex flex-col border border-white/[0.06] p-8 transition duration-500 hover:border-red-deep/50',
         className
       )}
       data-cursor-label="ver serviço"
@@ -47,7 +47,7 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
       </ul>
 
       {/* Link */}
-      <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-red group-hover:gap-3 transition-all duration-300">
+      <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-red group-hover:gap-3 transition duration-300">
         Saber mais
         <ArrowRight size={12} />
       </div>

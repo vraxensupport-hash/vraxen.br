@@ -144,7 +144,7 @@ export function ProjectConfigurator() {
                               setFeatures([]);
                             }}
                             className={cn(
-                              'group text-left p-5 border transition-all duration-300 active:scale-[0.98]',
+                              'group text-left p-5 border transition duration-300 active:scale-[0.98]',
                               active
                                 ? 'border-red bg-red/[0.06] shadow-[0_20px_60px_-24px_rgb(239_6_6_/_0.5)]'
                                 : 'border-white/[0.08] hover:border-white/25'
@@ -184,7 +184,7 @@ export function ProjectConfigurator() {
                             type="button"
                             onClick={() => toggleFeature(f)}
                             className={cn(
-                              'inline-flex items-center gap-2 px-4 py-2.5 border font-sans text-sm transition-all duration-200 active:scale-[0.97]',
+                              'inline-flex items-center gap-2 px-4 py-2.5 border font-sans text-sm transition duration-200 active:scale-[0.97]',
                               active
                                 ? 'border-red bg-red text-paper'
                                 : 'border-white/[0.1] text-paper-dim hover:border-white/30'
@@ -218,7 +218,7 @@ export function ProjectConfigurator() {
                             type="button"
                             onClick={() => setTimeline(t)}
                             className={cn(
-                              'text-left px-5 py-4 border font-sans transition-all duration-200 active:scale-[0.98]',
+                              'text-left px-5 py-4 border font-sans transition duration-200 active:scale-[0.98]',
                               active ? 'border-red bg-red/[0.06] text-paper' : 'border-white/[0.08] text-paper-dim hover:border-white/25'
                             )}
                           >
@@ -288,7 +288,7 @@ export function ProjectConfigurator() {
                   onClick={goNext}
                   disabled={!canNext}
                   className={cn(
-                    'inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-7 py-3.5 transition-all duration-300 active:scale-[0.98]',
+                    'inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-7 py-3.5 transition duration-300 active:scale-[0.98]',
                     canNext ? 'bg-red text-paper hover:bg-red-deep' : 'bg-white/[0.06] text-paper-soft/50 cursor-not-allowed'
                   )}
                 >
@@ -300,7 +300,7 @@ export function ProjectConfigurator() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Enviar meu projeto pelo WhatsApp"
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest bg-red text-paper px-7 py-3.5 hover:bg-red-deep transition-all duration-300 active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest bg-red text-paper px-7 py-3.5 hover:bg-red-deep transition duration-300 active:scale-[0.98]"
                 >
                   Enviar no WhatsApp <ArrowRight className="w-4 h-4" />
                 </a>

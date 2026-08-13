@@ -56,7 +56,7 @@ export default function ProjetosPage() {
                 key={cat}
                 onClick={() => setActive(cat)}
                 className={cn(
-                  'font-mono text-xs uppercase tracking-widest px-4 py-2 border transition-all duration-300',
+                  'font-mono text-xs uppercase tracking-widest px-4 py-2 border transition duration-300',
                   active === cat
                     ? 'bg-red border-red text-paper'
                     : 'border-white/20 text-paper-soft hover:border-paper/40 hover:text-paper'

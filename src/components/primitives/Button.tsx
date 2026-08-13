@@ -13,7 +13,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', children, ...props }, ref) => {
     const base =
-      'inline-flex items-center justify-center font-mono uppercase tracking-widest transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red disabled:opacity-40 disabled:pointer-events-none';
+      'inline-flex items-center justify-center font-mono uppercase tracking-widest transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red disabled:opacity-40 disabled:pointer-events-none';
 
     const variants: Record<ButtonVariant, string> = {
       primary:
