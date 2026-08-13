@@ -83,12 +83,17 @@ export function HeroMedia() {
       />
 
       {/* Scrim: sem isto o texto branco morre na chuva de binário, que é a
-          parte mais clara do vídeo. */}
+          parte mais clara do vídeo.
+
+          O meio (38%) é de propósito o ponto mais claro dos quatro: é ali que
+          o movimento do vídeo aparece. Se essa parada subir junto com as
+          outras, o fundo fica preto bonito e volta a parecer imagem estática,
+          que é justamente o que acabamos de consertar. */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(to bottom, rgb(var(--ink) / 0.86) 0%, rgb(var(--ink) / 0.52) 38%, rgb(var(--ink) / 0.72) 72%, rgb(var(--ink) / 0.94) 100%)',
+            'linear-gradient(to bottom, rgb(var(--ink) / 0.96) 0%, rgb(var(--ink) / 0.78) 38%, rgb(var(--ink) / 0.92) 72%, rgb(var(--ink) / 0.99) 100%)',
         }}
       />
     </div>
