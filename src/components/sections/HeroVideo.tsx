@@ -134,7 +134,9 @@ export function HeroVideo() {
           className="hero-fade-up relative lg:pb-2"
           style={{ animationDelay: '0.42s' }}
         >
-          <HeroMedia className="aspect-[4/3] w-full lg:aspect-[5/6]" />
+          {/* 4:5 nos dois tamanhos: é o recorte em que a figura foi encodada,
+              então o object-cover não corta nada dela. */}
+          <HeroMedia className="aspect-[4/5] w-full" />
 
           {/* Rodapé da janela: o que fazemos, sem virar mais um card */}
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">

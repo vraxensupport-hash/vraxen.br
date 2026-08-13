@@ -7,9 +7,22 @@ import { cn } from '@/lib/utils';
 /* ────────────────────────────────────────────────────────────
    Janela de mídia do hero.
 
-   Deixou de ser fundo de tela cheia: agora é um bloco contido. O vídeo é
-   uma mão preta sobre fundo branco, então dentro de um hero preto ele vira
-   uma janela clara recortada — que é o elemento-assinatura da página.
+   Deixou de ser fundo de tela cheia: agora é um bloco contido. A figura é
+   preta e brilhante sobre fundo off-white, então dentro de um hero preto ela
+   vira uma janela clara recortada — o elemento-assinatura da página.
+
+   TRATAMENTO DE COR: o vídeo original tinha uma luz irisada azul e magenta
+   no rosto, fora da paleta. Foi dessaturado para preto e branco puro no
+   próprio encode (ffmpeg hue=s=0), não por filtro CSS: assim não custa nada
+   em runtime e o arquivo já sai na cor certa.
+   Testei antes rotacionar o matiz para o vermelho da marca e tingir só as
+   altas luzes; as duas versões contaminaram o fundo (uma deixou verde no
+   rosto, a outra deixou o fundo laranja). Em preto e branco a figura fica
+   exatamente na marca, e o vermelho continua sendo acento só da interface.
+
+   Enquadramento: o original é 16:9 com a figura à direita e muito vazio à
+   esquerda. Foi recortado no encode para 4:5 centrado nela (crop 1728x2160),
+   senão o object-cover da janela retrato cortaria a figura fora.
 
    O <video> só é MONTADO no desktop. "Existir" tem que ser literal: antes
    ele ficava num `hidden md:flex` e o Lighthouse mobile baixava os 339kB do
@@ -42,7 +55,7 @@ export function HeroMedia({ className }: { className?: string }) {
       aria-hidden="true"
     >
       <Image
-        src="/hero/hero-poster.jpg"
+        src="/hero/vraxen-figura.jpg"
         alt=""
         fill
         sizes="(max-width: 1024px) 92vw, 40vw"
@@ -51,8 +64,8 @@ export function HeroMedia({ className }: { className?: string }) {
 
       {showVideo && (
         <video
-          src="/hero/hero-1920.mp4"
-          poster="/hero/hero-poster.jpg"
+          src="/hero/vraxen-figura.mp4"
+          poster="/hero/vraxen-figura.jpg"
           autoPlay
           muted
           loop
