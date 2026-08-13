@@ -26,6 +26,7 @@
     "react-hook-form": "^7.56.4",
     "react-icons": "^5.6.0",
     "resend": "^6.19.0",
+    "sharp": "^0.35.3",
     "swiper": "^14.1.0",
     "tailwind-merge": "^3.5.0",
     "zod": "^3.25.28"

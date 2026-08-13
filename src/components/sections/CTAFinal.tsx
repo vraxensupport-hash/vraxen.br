@@ -49,7 +49,10 @@ export function CTAFinal() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Vamos começar seu projeto pelo WhatsApp"
-              className="relative inline-flex items-center gap-4 font-mono text-base uppercase tracking-widest bg-red text-paper px-12 py-6 hover:bg-red-deep transition-colors duration-300 active:scale-[0.98]"
+              /* Era px-12 py-6 com text-base fixo: no celular o rótulo
+                 ("Vamos começar seu projeto →") mais 96px de padding não
+                 cabia em 390px de tela. Agora cresce a partir do mobile. */
+              className="relative inline-flex items-center justify-center gap-4 font-mono text-sm sm:text-base uppercase tracking-widest bg-red text-paper px-6 py-4 sm:px-12 sm:py-6 hover:bg-red-deep transition-colors duration-300 active:scale-[0.98]"
               data-cursor-label="começar"
             >
               <span>Vamos começar seu projeto →</span>

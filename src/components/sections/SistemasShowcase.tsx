@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import {
   Search, Bell, ChevronDown, ChevronRight, Home, ListTodo, ArrowLeftRight,
@@ -258,6 +258,25 @@ export function SistemasShowcase() {
   const rotateX = useSpring(useTransform(scrollYProgress, [0, 1], [26, 0]), { stiffness: 90, damping: 26 });
   const scale = useSpring(useTransform(scrollYProgress, [0, 1], [0.86, 1]), { stiffness: 90, damping: 26 });
 
+  /* O tilt 3D fica so no desktop. No celular ele custava dois springs por
+     frame de scroll numa secao que ja e a mais pesada da home (ficou de fora
+     do content-visibility justamente por ser scroll-linked), e ainda inclinava
+     em perspectiva um mock cujo texto ja e de 8 a 11px. Sem o tilt o dashboard
+     aparece reto e legivel, e o scroll no celular para de pagar por isso. */
+  const [tilt3d, setTilt3d] = useState(false);
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setTilt3d(desktop.matches && !reduced.matches);
+    update();
+    desktop.addEventListener('change', update);
+    reduced.addEventListener('change', update);
+    return () => {
+      desktop.removeEventListener('change', update);
+      reduced.removeEventListener('change', update);
+    };
+  }, []);
+
   return (
     <section
       ref={sectionRef}
@@ -353,7 +372,7 @@ export function SistemasShowcase() {
           className="mt-10 md:mt-14 w-full max-w-5xl -mb-10 md:-mb-16"
           style={{ perspective: '1400px' }}
         >
-          <motion.div style={{ rotateX, scale, transformOrigin: 'center top' }}>
+          <motion.div style={tilt3d ? { rotateX, scale, transformOrigin: 'center top' } : undefined}>
             <DashboardPreview />
           </motion.div>
         </motion.div>

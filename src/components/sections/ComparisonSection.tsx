@@ -20,6 +20,14 @@ function Icon({ val }: { val: Val }) {
   return <Minus size={16} className="text-paper-soft/40 mx-auto" />;
 }
 
+/* Colunas na ordem em que aparecem, para o mobile nao repetir a lista. */
+const COLS: { key: keyof Omit<(typeof rows)[0], 'label'>; long: string; short: string }[] = [
+  { key: 'vraxen',     long: 'Vraxen',         short: 'Vraxen'  },
+  { key: 'freelancer', long: 'Freelancer',     short: 'Freela'  },
+  { key: 'agencia',    long: 'Agência trad.',  short: 'Agência' },
+  { key: 'template',   long: 'Wix / Template', short: 'Wix'     },
+];
+
 export function ComparisonSection() {
   return (
     <section className="section border-b border-white/[0.06]" aria-labelledby="comparison-title">
@@ -47,11 +55,40 @@ export function ComparisonSection() {
         </div>
 
         <Reveal delay={0.1}>
-          <p className="font-mono text-[9px] uppercase tracking-widest text-paper-soft/30 mb-4 md:hidden flex items-center gap-2">
-            <span>←</span> deslize para ver tudo <span>→</span>
-          </p>
-          <div className="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
-            <table className="w-full min-w-[600px]" aria-label="Comparação entre Vraxen e alternativas">
+          {/* ── Mobile: um bloco por critério ──────────────────────────────
+              A tabela tinha min-width de 600px, então no celular a pessoa
+              precisava arrastar de lado para descobrir se a Vraxen ganhava,
+              que é exatamente o argumento da seção. Aqui cada critério vira
+              um bloco com as 4 colunas lado a lado, sem scroll horizontal.
+              display:none tira o que não está em uso da árvore de
+              acessibilidade, então leitor de tela vê só uma das versões. */}
+          <ul className="flex flex-col gap-3 md:hidden">
+            {rows.map((row) => (
+              <li key={row.label} className="border border-white/[0.07] bg-white/[0.015] p-4">
+                <p className="mb-3 font-sans text-sm text-paper">{row.label}</p>
+                <div className="grid grid-cols-4 gap-1">
+                  {COLS.map((col) => (
+                    <div key={col.key} className="flex flex-col items-center gap-1.5">
+                      <span
+                        className={
+                          col.key === 'vraxen'
+                            ? 'font-mono text-[8px] uppercase tracking-widest text-red'
+                            : 'font-mono text-[8px] uppercase tracking-widest text-paper-soft/35'
+                        }
+                      >
+                        {col.short}
+                      </span>
+                      <Icon val={row[col.key]} />
+                    </div>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {/* ── Desktop: a tabela, onde ela cabe ── */}
+          <div className="hidden md:block">
+            <table className="w-full" aria-label="Comparação entre Vraxen e alternativas">
               {/* Header */}
               <thead>
                 <tr className="border-b border-white/[0.06]">
