@@ -4,6 +4,7 @@ import { motion, useInView, useMotionValue, useTransform, animate } from 'motion
 import { useRef, useEffect, useState } from 'react';
 import { SplitReveal, Reveal } from '@/components/primitives/RevealText';
 import { gsap } from 'gsap';
+import { prefersReducedMotion } from '@/lib/motion';
 import {
   SiHtml5, SiCss, SiJavascript, SiTypescript, SiReact, SiNextdotjs,
   SiTailwindcss, SiNodedotjs, SiSupabase, SiPostgresql, SiVercel, SiNetlify,
@@ -59,6 +60,8 @@ function RotatingRing({
 
   useEffect(() => {
     if (!ringRef.current) return;
+    // Movimento reduzido: anel e cards ficam parados.
+    if (prefersReducedMotion()) return;
 
     const ringTween = gsap.to(ringRef.current, {
       rotation: reverse ? -360 : 360,
@@ -196,6 +199,8 @@ function CenterCore({ size }: { size: number }) {
 
   useEffect(() => {
     if (!coreRef.current) return;
+    // Movimento reduzido: nucleo nao pulsa.
+    if (prefersReducedMotion()) return;
     const t = gsap.to(coreRef.current, {
       scale: 1.06,
       duration: 2.2,
@@ -283,6 +288,11 @@ function TechCounter() {
 
   useEffect(() => {
     if (isInView) {
+      // animate() imperativo nao le o MotionConfig, entao o guard vem na mao.
+      if (prefersReducedMotion()) {
+        setDisplayCount(18);
+        return;
+      }
       const controls = animate(count, 18, { duration: 2, ease: [0.16, 1, 0.3, 1] });
       const unsub = rounded.on('change', (v: number) => setDisplayCount(v));
       return () => { controls.stop(); unsub(); };

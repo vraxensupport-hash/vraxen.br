@@ -3,6 +3,7 @@
 import { useRef, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { cn } from '@/lib/utils';
+import { prefersReducedMotion } from '@/lib/motion';
 
 interface MarqueeProps {
   children: React.ReactNode;
@@ -16,6 +17,8 @@ export function Marquee({ children, className, reverse = false, speed = 40 }: Ma
 
   useEffect(() => {
     if (!trackRef.current) return;
+    // Movimento reduzido: marquee fica parado (o CSS ja faz isso com .marquee-track).
+    if (prefersReducedMotion()) return;
 
     const track = trackRef.current;
     // Wait for layout to measure

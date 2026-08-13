@@ -226,3 +226,47 @@
 
 @keyframes marquee         { from { transform: translateX(0);     } to { transform: translateX(-50%); } }
 @keyframes marquee-reverse { from { transform: translateX(-50%);  } to { transform: translateX(0);    } }
+/* ────────────────────────────────────────────────────────────
+   Entrada do hero, em CSS e nao em JS.
+
+   Antes o hero entrava com motion/react (initial opacity:0 + delay).
+   Isso significava que o texto so podia pintar DEPOIS da hidratacao,
+   e o Lighthouse mobile marcava o LCP em 4.9s por causa disso.
+
+   Em CSS a animacao comeca no primeiro paint, sem esperar JS. E o
+   bloco @media (prefers-reduced-motion: reduce) la em cima ja neutraliza
+   tudo isto de graca.
+
+   Regra da casa: o elemento que costuma ser o LCP (o texto do hero) NAO
+   anima opacidade. So transform, para nascer pintado.
+   ──────────────────────────────────────────────────────────── */
+
+/* Palavra que sobe de dentro da mascara. Transform puro: ja conta como pintado. */
+@keyframes hero-rise {
+  from { transform: translateY(115%); }
+  to   { transform: translateY(0); }
+}
+
+/* Elementos secundarios (botoes, chips) podem usar opacidade: nao sao o LCP. */
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-rise {
+  animation: hero-rise 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-fade-up {
+  animation: hero-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Video/imagem de fundo do hero. */
+@keyframes hero-media-in {
+  from { opacity: 0; transform: scale(1.05); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.hero-media-in {
+  animation: hero-media-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

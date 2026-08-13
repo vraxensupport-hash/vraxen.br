@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Fraunces, Manrope, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
+import { MotionProvider } from '@/components/layout/MotionProvider';
 import { SITE } from '@/config/site';
 import { alternates } from '@/config/i18n';
 import '@/styles/globals.css';
@@ -171,7 +172,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Pular para conteúdo
         </a>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <Analytics />
       </body>
     </html>

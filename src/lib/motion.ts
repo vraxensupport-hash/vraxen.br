@@ -1,3 +1,12 @@
+/** True quando o sistema pede movimento reduzido. Seguro de chamar no servidor.
+ *  O bloco @media do globals.css so alcanca transicoes/animacoes CSS; animacao
+ *  em JS (GSAP) escreve transform inline e passa direto por ele, entao os loops
+ *  decorativos precisam consultar isto na mao. */
+export function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export const ease = [0.22, 1, 0.36, 1] as const;
 export const easeIn = [0.64, 0, 0.78, 0] as const;
 export const easeOut = [0.16, 1, 0.3, 1] as const;

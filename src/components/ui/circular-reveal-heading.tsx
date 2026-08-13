@@ -5,6 +5,7 @@ import NextImage from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { gsap } from 'gsap';
 import { cn } from '@/lib/utils';
+import { prefersReducedMotion } from '@/lib/motion';
 
 interface TextItem {
   text: string;
@@ -53,6 +54,8 @@ export function CircularRevealHeading({ items, centerText, className, size = 'md
 
   useEffect(() => {
     if (!rotatingRef.current) return;
+    // Movimento reduzido: o anel de texto nao gira.
+    if (prefersReducedMotion()) return;
     const tween = gsap.to(rotatingRef.current, {
       rotation: 360,
       duration: 28,

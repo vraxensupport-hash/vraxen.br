@@ -7,20 +7,25 @@ const LETTERS = ['v', 'r', 'a', 'x', 'e', 'n'];
 const EASE = [0.16, 1, 0.3, 1] as const;
 const KEY = 'vraxen-intro-seen';
 
+/* Duracao da intro. Era 2600ms e custava esse tempo inteiro de LCP, porque o
+   overlay cobre a tela e o body fica travado ate ele sair. Em 1200ms a
+   coreografia ainda respira e o conteudo aparece logo. */
+const INTRO_MS = 1200;
+
 export function IntroCinematic() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    // Uma vez por sessao, e nunca com movimento reduzido.
+    // Uma vez por sessao, nunca com movimento reduzido e NUNCA no celular:
+    // no mobile o visitante vai direto pro conteudo (era o maior custo de LCP).
     let seen = false;
     try {
       seen = sessionStorage.getItem(KEY) === '1';
     } catch {}
-    const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
 
-    if (seen || reduced) return;
+    if (seen || reduced || !isDesktop) return;
 
     setShow(true);
     document.body.style.overflow = 'hidden';
@@ -32,7 +37,7 @@ export function IntroCinematic() {
         sessionStorage.setItem(KEY, '1');
       } catch {}
     };
-    const t = setTimeout(done, 2600);
+    const t = setTimeout(done, INTRO_MS);
     return () => {
       clearTimeout(t);
       document.body.style.overflow = '';
@@ -55,14 +60,14 @@ export function IntroCinematic() {
           onClick={skip}
           className="fixed inset-0 z-[120] flex items-center justify-center bg-[rgb(8_8_9)] cursor-pointer overflow-hidden"
           exit={{ y: '-100%' }}
-          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           aria-hidden="true"
         >
           {/* Brilho vinho ao fundo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.6, ease: EASE }}
+            transition={{ duration: 0.8, ease: EASE }}
             className="absolute w-[60vmin] h-[60vmin] rounded-full blur-[100px]"
             style={{ background: 'radial-gradient(circle, rgb(122 18 34 / 0.55), transparent 70%)' }}
           />
@@ -72,7 +77,7 @@ export function IntroCinematic() {
             <motion.span
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.6, ease: EASE }}
+              transition={{ duration: 0.4, ease: EASE }}
               className="block h-px w-[42vmin] max-w-[420px] origin-center bg-[rgb(239_6_6)] mb-8"
             />
 
@@ -83,7 +88,7 @@ export function IntroCinematic() {
                   key={ch + i}
                   initial={{ y: '110%', opacity: 0 }}
                   animate={{ y: '0%', opacity: 1 }}
-                  transition={{ duration: 0.7, ease: EASE, delay: 0.35 + i * 0.075 }}
+                  transition={{ duration: 0.5, ease: EASE, delay: 0.1 + i * 0.05 }}
                   className="font-display font-light lowercase text-[rgb(239_238_232)] leading-none"
                   style={{ fontSize: 'clamp(3.5rem, 14vw, 9rem)', fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
                 >
@@ -94,7 +99,7 @@ export function IntroCinematic() {
               <motion.span
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 14, delay: 0.35 + LETTERS.length * 0.075 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 14, delay: 0.1 + LETTERS.length * 0.05 }}
                 className="font-display font-light leading-none text-[rgb(239_6_6)]"
                 style={{ fontSize: 'clamp(3.5rem, 14vw, 9rem)' }}
               >
@@ -106,22 +111,16 @@ export function IntroCinematic() {
             <motion.p
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: EASE, delay: 1.25 }}
+              transition={{ duration: 0.4, ease: EASE, delay: 0.55 }}
               className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.35em] text-[rgb(162_160_152)] mt-6"
             >
               creative studio
             </motion.p>
           </div>
 
-          {/* Dica de pular */}
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.5 }}
-            transition={{ delay: 1.6, duration: 0.6 }}
-            className="absolute bottom-8 font-mono text-[10px] uppercase tracking-widest text-[rgb(162_160_152)]"
-          >
-            toque para pular
-          </motion.span>
+          {/* A dica "toque para pular" saiu: aparecia em 1.6s, depois da intro
+              inteira acabar, e a intro agora e so desktop (nao ha toque).
+              O clique para pular continua ativo no overlay. */}
         </motion.div>
       )}
     </AnimatePresence>
