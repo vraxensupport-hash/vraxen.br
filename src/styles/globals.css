@@ -114,6 +114,29 @@
     letter-spacing: -0.03em;
   }
 
+  /* Xadrez da grade da stack.
+
+     A célula é tingida quando (linha + coluna) é par. Com 2 colunas isso cai
+     no índice 0 e 3 de cada quatro; com 4 colunas, no 0, 2, 5 e 7 de cada
+     oito. Por isso são dois conjuntos de nth-child e não uma classe por
+     célula: a paridade muda junto com o número de colunas, e escrever à mão
+     obrigaria a refazer tudo sempre que a lista crescesse. */
+  .vx-stack > *:nth-child(4n + 1),
+  .vx-stack > *:nth-child(4n + 4) {
+    background-color: rgb(var(--ghost) / 0.03);
+  }
+  @media (min-width: 768px) {
+    .vx-stack > * {
+      background-color: transparent;
+    }
+    .vx-stack > *:nth-child(8n + 1),
+    .vx-stack > *:nth-child(8n + 3),
+    .vx-stack > *:nth-child(8n + 6),
+    .vx-stack > *:nth-child(8n + 8) {
+      background-color: rgb(var(--ghost) / 0.03);
+    }
+  }
+
   /* Mural de depoimentos: as colunas sobem em loop, e a máscara faz o topo e
      a base sumirem em vez de cortarem reto. */
   .vx-depo {
