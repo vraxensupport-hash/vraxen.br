@@ -20,7 +20,6 @@ const Cases             = dynamic(() => import('@/components/sections/Cases').th
 const ProjectConfigurator = dynamic(() => import('@/components/sections/ProjectConfigurator').then(m => ({ default: m.ProjectConfigurator })));
 const Testimonials      = dynamic(() => import('@/components/sections/Testimonials').then(m => ({ default: m.Testimonials })));
 const CareersTeaser     = dynamic(() => import('@/components/sections/CareersTeaser').then(m => ({ default: m.CareersTeaser })));
-const SocialConnect     = dynamic(() => import('@/components/sections/SocialConnect').then(m => ({ default: m.SocialConnect })));
 const FAQ               = dynamic(() => import('@/components/sections/FAQ').then(m => ({ default: m.FAQ })));
 const CTAFinal          = dynamic(() => import('@/components/sections/CTAFinal').then(m => ({ default: m.CTAFinal })));
 const InstagramFeed     = dynamic(() => import('@/components/sections/InstagramFeed').then(m => ({ default: m.InstagramFeed })));
@@ -132,7 +131,10 @@ export default function HomePage() {
       {/* Some sozinha enquanto content/instagram.ts estiver vazio */}
       <div className="cv-section"><InstagramFeed /></div>
       <div className="cv-section"><CareersTeaser /></div>
-      <div className="cv-section"><SocialConnect /></div>
+      {/* Aqui ficava a SocialConnect ("Nos siga / Conecte-se com a Vraxen").
+          Saiu: virou duplicata dos botoes de canal que agora vivem no fim da
+          secao de Instagram, e as duas ficavam a poucos scrolls uma da outra
+          dizendo a mesma coisa. */}
       <FAQ />
       <div className="cv-section"><CTAFinal /></div>
     </>
