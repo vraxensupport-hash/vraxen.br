@@ -170,13 +170,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`dark ${syne.variable} ${manrope.variable} ${jetbrains.variable}`}
     >
       <head>
-        {/* Aplica o tema salvo antes da pintura, evita flash */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var t=localStorage.getItem('theme');var d=document.documentElement;if(t==='light'){d.classList.remove('dark');d.classList.add('light');}else{d.classList.add('dark');d.classList.remove('light');}}catch(e){}})();",
-          }}
-        />
+        {/* Aqui rodava um script que lia localStorage.theme e punha a classe
+            `light` no html antes da pintura. O tema claro saiu do site, e o
+            script tinha de sair JUNTO: sozinho, ele continuaria devolvendo ao
+            claro quem já tivesse trocado alguma vez, e sem o botão não
+            haveria como voltar. O `dark` do html acima agora é o único tema.
+
+            A chave 'theme' que ficou no localStorage de quem testou é inerte:
+            ninguém mais a lê. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}

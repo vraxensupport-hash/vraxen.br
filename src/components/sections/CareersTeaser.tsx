@@ -37,20 +37,41 @@ export function CareersTeaser() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-10% 0px' }}
           transition={{ duration: 0.8, ease: EASE }}
-          className="relative overflow-hidden border border-red/25"
-          style={{
-            background:
-              'linear-gradient(120deg, rgb(var(--ink-2)) 0%, rgb(var(--wine) / 0.35) 100%)',
-          }}
-        >
-          <div className="noise-heavy" aria-hidden="true" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full"
-            style={{ background: 'radial-gradient(circle, rgb(var(--red) / 0.18) 0%, transparent 70%)' }}
-          />
+          /* O fundo era um gradiente de 120° do ink-2 até o vinho a 35%. Na
+             tela o vinho misturado com o preto não lia como vinho: saía um
+             marrom sujo cobrindo a faixa inteira, e ainda por cima puxava o
+             vermelho do CTA e dos numerais para perto do fundo, tirando
+             contraste justo dos elementos que precisam saltar.
 
-          <div className="relative z-10 grid gap-10 p-6 sm:p-9 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-12">
+             Agora a base é preta e limpa, com a mesma grade de engenharia dos
+             cards de serviço e um único brilho vermelho vindo da direita. O
+             vermelho fica só onde significa alguma coisa. */
+          className="relative overflow-hidden border border-red/25 bg-ink-2"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                'repeating-linear-gradient(0deg, transparent 0 47px, rgb(var(--paper) / 0.045) 47px 48px), repeating-linear-gradient(90deg, transparent 0 47px, rgb(var(--paper) / 0.045) 47px 48px)',
+              WebkitMaskImage:
+                'radial-gradient(120% 100% at 100% 0%, #000 20%, transparent 75%)',
+              maskImage: 'radial-gradient(120% 100% at 100% 0%, #000 20%, transparent 75%)',
+            }}
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(62% 88% at 88% 34%, rgb(var(--red) / 0.16) 0%, transparent 68%)',
+            }}
+          />
+          <div className="noise-heavy" aria-hidden="true" />
+
+          {/* items-center: a coluna dos passos é mais baixa que a do
+              argumento, e alinhada no topo deixava um buraco embaixo dela. */}
+          <div className="relative z-10 grid gap-9 p-6 sm:p-8 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12 lg:p-10">
             {/* Coluna do argumento */}
             <div>
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-red/30 bg-red/[0.08] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-red">
@@ -84,7 +105,7 @@ export function CareersTeaser() {
                 </span>
               </p>
 
-              <p className="mt-6 max-w-[46ch] font-sans leading-relaxed text-paper-dim">
+              <p className="mt-5 max-w-[46ch] font-sans leading-relaxed text-paper-dim">
                 Buscamos um(a) vendedor(a) de sistemas e sistemas web para crescer com a
                 Vraxen. Remoto, sem teto de ganho, e a parte técnica é com a gente.
               </p>
@@ -92,7 +113,7 @@ export function CareersTeaser() {
               <Link
                 href="/vagas"
                 aria-label="Ver a vaga de vendedor de sistemas"
-                className="group mt-8 inline-flex items-center gap-3 rounded-full bg-red px-7 py-4 font-sans text-sm font-medium text-paper transition-colors duration-300 hover:bg-red-deep"
+                className="group mt-7 inline-flex items-center gap-3 rounded-full bg-red px-7 py-4 font-sans text-sm font-medium text-paper transition-colors duration-300 hover:bg-red-deep"
                 style={{ boxShadow: '0 0 40px rgb(var(--red) / 0.3)' }}
               >
                 Ver a vaga

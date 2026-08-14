@@ -10,7 +10,6 @@ import { cn } from '@/lib/utils';
 import { useScroll } from '@/hooks/use-scroll';
 import { SITE } from '@/config/site';
 import { projects } from '@/content/projects';
-import { ThemeToggle } from '@/components/layout/ThemeToggle';
 
 /* ────────────────────────────────────────────────────────────
    Header, no formato do bloco @efferd/header-2.
@@ -33,7 +32,13 @@ import { ThemeToggle } from '@/components/layout/ThemeToggle';
    - `size-4.5` aparecia no mobile-nav e não existe na escala do Tailwind 3.
 
    O conteúdo é o da Vraxen: as quatro seções, o mega menu de Serviços e
-   Projetos, WhatsApp, tema e o CTA de agendar.
+   Projetos, WhatsApp e o CTA de agendar.
+
+   Os links ficam numa grade de três faixas (1fr auto 1fr) e não em
+   justify-between: assim eles caem no centro exato da barra, e não no ponto
+   em que a wordmark e os botões da direita se encontram.
+
+   O botão de tema saiu junto com o tema claro do site.
    ──────────────────────────────────────────────────────────── */
 
 type PainelItem = { nome: string; href: string; chamada?: string; externo?: boolean };
@@ -315,17 +320,14 @@ function MenuMobile({
         <Link href="/" onClick={aoFechar}>
           <Wordmark tamanho="sm" />
         </Link>
-        <div className="flex items-center gap-1">
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={aoFechar}
-            aria-label="Fechar menu"
-            className="-mr-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-paper transition-colors duration-150 hover:bg-ghost/[0.06]"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={aoFechar}
+          aria-label="Fechar menu"
+          className="-mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-paper transition-colors duration-150 hover:bg-ghost/[0.06]"
+        >
+          <X className="h-5 w-5" />
+        </button>
       </div>
 
       <nav aria-label="Todas as seções" className="min-h-0 flex-1 overflow-y-auto px-4 py-6">
@@ -446,23 +448,29 @@ export function Header() {
       >
         <nav
           aria-label="Navegação principal"
-          /* Em repouso a barra é alta (h-20) para os links não ficarem colados
-             na borda da tela, que era o que apertava. Ao rolar ela encolhe
-             para h-14 e vira a pílula compacta. */
+          /* Grade de três faixas em vez de justify-between: as laterais são
+             1fr cada e o miolo é auto, então os links ficam no centro exato
+             da barra, e não no ponto em que a wordmark e os botões da direita
+             se encontram. Com justify-between o meio pende para o lado de
+             quem for mais estreito, que era o caso — a wordmark é curta e a
+             direita tem WhatsApp mais CTA.
+
+             Em repouso a barra é alta (h-20) para os links não ficarem
+             colados na borda da tela. Ao rolar encolhe para h-14. */
           className={cn(
-            'flex w-full items-center justify-between px-4 md:transition-all md:duration-300 md:ease-out',
+            'grid w-full grid-cols-[1fr_auto_1fr] items-center px-4 md:transition-all md:duration-300 md:ease-out',
             rolou ? 'h-16 md:h-14 md:px-3' : 'h-20 md:px-6'
           )}
         >
           <Link
             href="/"
             aria-label="Vraxen, início"
-            className="flex items-center rounded-md p-2 transition-colors hover:bg-ghost/[0.06]"
+            className="flex w-fit items-center rounded-md p-2 transition-colors hover:bg-ghost/[0.06]"
           >
             <Wordmark tamanho={rolou ? 'sm' : 'md'} />
           </Link>
 
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center md:flex">
             <div className="flex items-center">
               {SECOES.map((secao) => {
                 const ativo = pathname.startsWith(secao.href);
@@ -484,11 +492,11 @@ export function Header() {
                 );
               })}
             </div>
+          </div>
 
-            <span className="ml-1">
-              <ThemeToggle />
-            </span>
-
+          {/* Terceira faixa da grade: as ações. `justify-self-end` cola no
+              canto direito sem empurrar o miolo, que continua centrado. */}
+          <div className="hidden items-center justify-self-end md:flex">
             <a
               href={SITE.contact.waBase}
               target="_blank"
@@ -506,7 +514,7 @@ export function Header() {
 
             <Link
               href="/contato"
-              className="ml-2 inline-flex h-10 items-center rounded-md bg-paper px-5 font-sans text-[15px] font-medium text-ink transition-colors duration-200 hover:bg-paper-dim"
+              className="ml-3 inline-flex h-10 items-center rounded-md bg-paper px-5 font-sans text-[15px] font-medium text-ink transition-colors duration-200 hover:bg-paper-dim"
             >
               Agendar
             </Link>
@@ -518,7 +526,7 @@ export function Header() {
             aria-controls="menu-mobile"
             aria-expanded={menuAberto}
             aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
-            className="flex h-9 w-9 items-center justify-center rounded-md border border-ghost/[0.10] text-paper transition-colors duration-150 hover:bg-ghost/[0.06] md:hidden"
+            className="flex h-11 w-11 items-center justify-center justify-self-end rounded-md border border-ghost/[0.10] text-paper transition-colors duration-150 hover:bg-ghost/[0.06] md:hidden"
           >
             {menuAberto ? <X className="h-[1.125rem] w-[1.125rem]" /> : <Menu className="h-[1.125rem] w-[1.125rem]" />}
           </button>
