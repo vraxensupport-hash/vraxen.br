@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectCreative, Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
@@ -122,6 +123,10 @@ const CSS = `
 }
 `;
 
+/* Seta: alvo de 44px, que é o mínimo de área de toque do WCAG 2.5.8. */
+const SETA =
+  'flex h-11 w-11 shrink-0 items-center justify-center border border-ghost/[0.14] bg-ink/80 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper';
+
 export function ServicesCarousel({
   slides,
   className,
@@ -132,6 +137,13 @@ export function ServicesCarousel({
   const semMovimento =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Elemento em estado, não seletor CSS: com `nextEl: '.vx-serv-next'` o
+     Swiper roda querySelector ao se montar, e os botões só aparecem depois
+     dele no JSX. O seletor voltava null e a seta ficava clicável sem fazer
+     nada. Com ref de callback o Swiper recebe o nó de verdade. */
+  const [botaoAnterior, setBotaoAnterior] = useState<HTMLElement | null>(null);
+  const [botaoProximo, setBotaoProximo] = useState<HTMLElement | null>(null);
 
   return (
     <div className={cn('relative w-full', className)}>
@@ -152,7 +164,7 @@ export function ServicesCarousel({
           semMovimento ? false : { delay: 5000, disableOnInteraction: true }
         }
         pagination={{ clickable: true }}
-        navigation={{ nextEl: '.vx-serv-next', prevEl: '.vx-serv-prev' }}
+        navigation={{ prevEl: botaoAnterior, nextEl: botaoProximo }}
         modules={[EffectCreative, Autoplay, Pagination, Navigation]}
         className="vx-servicos"
       >
@@ -262,31 +274,18 @@ export function ServicesCarousel({
 
           Os dois botões dividem a mesma borda (o segundo perde a da esquerda),
           então leem como um controle só em vez de dois botões soltos. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-5 sm:gap-7">
-        {[
-          { cls: 'vx-serv-prev', Icon: ChevronLeft, label: 'Serviço anterior' },
-          /* Vão nos dois lados dos bullets, então este vão no meio é o lugar
-             deles: o Swiper centraliza a paginação na largura toda, e sem o
-             espaço reservado as setas cairiam em cima. */
-          null,
-          { cls: 'vx-serv-next', Icon: ChevronRight, label: 'Próximo serviço' },
-        ].map((botao, i) =>
-          botao === null ? (
-            <span key="vao" aria-hidden="true" className="w-28 shrink-0" />
-          ) : (
-            <button
-              key={botao.cls}
-              type="button"
-              aria-label={botao.label}
-              className={cn(
-                botao.cls,
-                'pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center border border-ghost/[0.14] bg-ink/80 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper'
-              )}
-            >
-              <botao.Icon size={18} />
-            </button>
-          )
-        )}
+      <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-6 sm:gap-10">
+        <button ref={setBotaoAnterior} type="button" aria-label="Serviço anterior" className={SETA}>
+          <ChevronLeft size={18} />
+        </button>
+
+        {/* Os bullets ficam aqui no meio: o Swiper centraliza a paginação na
+            largura toda, e sem espaço reservado as setas cairiam em cima. */}
+        <span aria-hidden="true" className="w-24 shrink-0 sm:w-32" />
+
+        <button ref={setBotaoProximo} type="button" aria-label="Próximo serviço" className={SETA}>
+          <ChevronRight size={18} />
+        </button>
       </div>
     </div>
   );

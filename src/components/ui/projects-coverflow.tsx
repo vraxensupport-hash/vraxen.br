@@ -51,6 +51,10 @@ const CSS = `
 }
 `;
 
+/* Seta: alvo de 44px, que é o mínimo de área de toque do WCAG 2.5.8. */
+const SETA =
+  'flex h-11 w-11 shrink-0 items-center justify-center border border-ghost/[0.14] bg-ink/70 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper';
+
 export function ProjectsCoverflow({
   projects,
   className,
@@ -61,6 +65,14 @@ export function ProjectsCoverflow({
   const [active, setActive] = useState(0);
   const current = projects[active] ?? projects[0];
   const isExternal = current.url.startsWith('http');
+
+  /* Elemento em estado, não seletor CSS: com `nextEl: '.vx-next'` o Swiper
+     roda querySelector ao se montar, e os botões só aparecem depois dele no
+     JSX. O seletor voltava null, a navegação nascia morta e nada avisava —
+     o botão ficava lá, clicável, sem fazer nada. Era o motivo de a maioria
+     das setas do site não responder. */
+  const [botaoAnterior, setBotaoAnterior] = useState<HTMLElement | null>(null);
+  const [botaoProximo, setBotaoProximo] = useState<HTMLElement | null>(null);
 
   return (
     <div className={cn('w-full', className)}>
@@ -86,7 +98,7 @@ export function ProjectsCoverflow({
           slideShadows: true,
         }}
         pagination={{ clickable: true }}
-        navigation={{ nextEl: '.vx-next', prevEl: '.vx-prev' }}
+        navigation={{ prevEl: botaoAnterior, nextEl: botaoProximo }}
         modules={[EffectCoverflow, Pagination, Navigation]}
         onSlideChange={(s) => setActive(s.realIndex)}
         className="vx-coverflow"
@@ -112,28 +124,16 @@ export function ProjectsCoverflow({
       {/* Setas quadradas ladeando os bullets, no rodapé do carrossel. O vão do
           meio é o lugar dos bullets: o Swiper centraliza a paginação na
           largura toda, e sem espaço reservado as setas cairiam em cima. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-8 sm:gap-12">
-        {[
-          { cls: 'vx-prev', Icon: ChevronLeft, label: 'Projeto anterior' },
-          null,
-          { cls: 'vx-next', Icon: ChevronRight, label: 'Próximo projeto' },
-        ].map((botao) =>
-          botao === null ? (
-            <span key="vao" aria-hidden="true" className="w-36 shrink-0 sm:w-44" />
-          ) : (
-            <button
-              key={botao.cls}
-              type="button"
-              aria-label={botao.label}
-              className={cn(
-                botao.cls,
-                'pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center border border-ghost/[0.14] bg-ink/70 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper'
-              )}
-            >
-              <botao.Icon size={18} />
-            </button>
-          )
-        )}
+      <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-6 sm:gap-12">
+        <button ref={setBotaoAnterior} type="button" aria-label="Projeto anterior" className={SETA}>
+          <ChevronLeft size={18} />
+        </button>
+
+        <span aria-hidden="true" className="w-28 shrink-0 sm:w-44" />
+
+        <button ref={setBotaoProximo} type="button" aria-label="Próximo projeto" className={SETA}>
+          <ChevronRight size={18} />
+        </button>
       </div>
       </div>
 

@@ -81,7 +81,10 @@ export function SocialButtons({ className }: { className?: string }) {
   const ativos = canais.filter((c) => c.href);
 
   return (
-    <div className={cn('flex items-center justify-center gap-5 sm:gap-6', className)}>
+    /* gap-3 no celular porque os cinco canais somam 5x44px de alvo: com
+       gap-5 dariam 300px e num aparelho de 360px encostariam nas bordas.
+       flex-wrap é a rede de segurança para telas ainda menores. */
+    <div className={cn('flex flex-wrap items-center justify-center gap-3 sm:gap-6', className)}>
       {ativos.map((canal) => {
         const externo = canal.href.startsWith('http');
         return (

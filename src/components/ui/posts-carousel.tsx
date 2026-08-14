@@ -41,6 +41,10 @@ import type { PostInstagram } from '@/content/instagram';
    sozinho dentro do visualizador.
    ──────────────────────────────────────────────────────────── */
 
+/* Seta: alvo de 44px, que é o mínimo de área de toque do WCAG 2.5.8. */
+const SETA =
+  'flex h-11 w-11 shrink-0 items-center justify-center border border-ghost/[0.14] bg-ink/70 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper disabled:opacity-35';
+
 function Visualizador({
   posts,
   indice,
@@ -176,6 +180,18 @@ export function PostsCarousel({ posts }: { posts: PostInstagram[] }) {
   const fechar = useCallback(() => setAberto(null), []);
   const trocar = useCallback((i: number) => setAberto(i), []);
 
+  /* As setas guardam o ELEMENTO em estado, não um seletor CSS.
+
+     Com `navigation={{ nextEl: '.vx-post-next' }}` o Swiper roda um
+     querySelector na hora em que se monta — e como os botões aparecem depois
+     dele no JSX, ainda não existem no DOM. O seletor volta null, a navegação
+     nasce morta e nada avisa: o botão fica lá, clicável, sem fazer nada.
+
+     Com ref de callback o estado muda quando o botão realmente monta, o
+     Swiper recebe o nó de verdade e religa a navegação. */
+  const [botaoAnterior, setBotaoAnterior] = useState<HTMLElement | null>(null);
+  const [botaoProximo, setBotaoProximo] = useState<HTMLElement | null>(null);
+
   return (
     <div className="relative w-full">
       <Swiper
@@ -191,7 +207,7 @@ export function PostsCarousel({ posts }: { posts: PostInstagram[] }) {
           1280: { slidesPerView: 4.8, spaceBetween: 24 },
         }}
         pagination={{ clickable: true }}
-        navigation={{ nextEl: '.vx-post-next', prevEl: '.vx-post-prev' }}
+        navigation={{ prevEl: botaoAnterior, nextEl: botaoProximo }}
         modules={[Navigation, Pagination]}
         className="vx-posts"
       >
@@ -222,29 +238,29 @@ export function PostsCarousel({ posts }: { posts: PostInstagram[] }) {
         ))}
       </Swiper>
 
-      {/* Setas quadradas ladeando os bullets, como nos outros carrosséis. */}
-      <div className="pointer-events-none mt-8 flex items-center justify-center gap-8 sm:gap-12">
-        {[
-          { cls: 'vx-post-prev', Icon: ChevronLeft, label: 'Post anterior' },
-          null,
-          { cls: 'vx-post-next', Icon: ChevronRight, label: 'Próximo post' },
-        ].map((botao) =>
-          botao === null ? (
-            <span key="vao" aria-hidden="true" className="w-36 shrink-0 sm:w-44" />
-          ) : (
-            <button
-              key={botao.cls}
-              type="button"
-              aria-label={botao.label}
-              className={cn(
-                botao.cls,
-                'pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center border border-ghost/[0.14] bg-ink/70 text-paper-soft backdrop-blur-sm transition-colors duration-200 hover:border-red/40 hover:bg-ink hover:text-paper'
-              )}
-            >
-              <botao.Icon size={18} />
-            </button>
-          )
-        )}
+      {/* Setas quadradas ladeando os bullets, como nos outros carrosséis. O
+          vão do meio é o lugar da paginação, que o Swiper centra na largura
+          toda. */}
+      <div className="mt-8 flex items-center justify-center gap-6 sm:gap-12">
+        <button
+          ref={setBotaoAnterior}
+          type="button"
+          aria-label="Post anterior"
+          className={SETA}
+        >
+          <ChevronLeft size={18} />
+        </button>
+
+        <span aria-hidden="true" className="w-28 shrink-0 sm:w-44" />
+
+        <button
+          ref={setBotaoProximo}
+          type="button"
+          aria-label="Próximo post"
+          className={SETA}
+        >
+          <ChevronRight size={18} />
+        </button>
       </div>
 
       {aberto !== null && (
