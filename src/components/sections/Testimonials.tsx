@@ -1,6 +1,7 @@
 import { Reveal } from '@/components/primitives/RevealText';
 import { testimonials } from '@/content/testimonials';
 import { TestimonialsColumn } from '@/components/ui/testimonials-columns-1';
+import { AvatarGroup } from '@/components/ui/avatar-group';
 
 /* São 8 depoimentos em 3 colunas, sem repetir nenhum: 3 / 3 / 2.
 
@@ -12,6 +13,16 @@ import { TestimonialsColumn } from '@/components/ui/testimonials-columns-1';
 const col1 = testimonials.slice(0, 3);
 const col2 = testimonials.slice(3, 6);
 const col3 = testimonials.slice(6, 8);
+
+/* Os avatares saem dos MESMOS depoimentos que estão logo abaixo, e não de
+   uma lista à parte: mostram cinco e a badge conta o resto sozinha. Se um
+   depoimento entrar ou sair do content, a fila e o número acompanham. */
+const AVATARES = testimonials.slice(0, 5).map((t) => ({
+  id: t.id,
+  iniciais: t.initials,
+  nome: `${t.author} — ${t.company}`,
+}));
+const AVATARES_EXTRAS = testimonials.length - AVATARES.length;
 
 export function Testimonials() {
   return (
@@ -42,6 +53,13 @@ export function Testimonials() {
             Resultados reais de clientes de Boa Vista e do Brasil.
           </p>
         </Reveal>
+
+        <AvatarGroup
+          className="mt-8"
+          itens={AVATARES}
+          extras={AVATARES_EXTRAS}
+          legenda={`${testimonials.length} depoimentos de quem já contratou`}
+        />
       </div>
 
       {/* Dentro do container: antes era um bloco centrado na largura da tela,
