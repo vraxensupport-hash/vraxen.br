@@ -1,3 +1,5 @@
+import { SITE } from '@/config/site';
+
 /* ────────────────────────────────────────────────────────────
    POSTS DO INSTAGRAM — É AQUI QUE VOCÊ ADICIONA OS SEUS.
 
@@ -32,12 +34,53 @@ export type PostInstagram = {
   url: string;
 };
 
+/* As artes vieram da pasta "vraxen designer PT-Br" e foram convertidas para
+   webp a 900px de largura: 2,3 MB de PNG e JPEG viraram 549 kB no total.
+
+   O `url` de cada uma está apontando para o PERFIL, e não para o post. Para
+   trocar: abra o post no Instagram pelo computador, copie o link da barra de
+   endereço (fica https://www.instagram.com/p/CÓDIGO/) e cole no lugar. */
 export const postsInstagram: PostInstagram[] = [
-  // ─── MODELO, é só copiar e preencher (e apagar esta linha de exemplo) ───
-  // {
-  //   id: 'automacao-n8n',
-  //   imagem: '/instagram/automacao-n8n.jpg',
-  //   legenda: 'Como a automação de WhatsApp gera lead sozinha',
-  //   url: 'https://www.instagram.com/p/SEU_CODIGO_AQUI/',
-  // },
+  {
+    id: 'sistemas-sob-medida',
+    imagem: '/instagram/sistemas-sob-medida.webp',
+    legenda: 'Sistemas que transformam negócios',
+    url: SITE.socials.instagram,
+  },
+  {
+    id: 'automacao-inteligente',
+    imagem: '/instagram/automacao-inteligente.webp',
+    legenda: 'Automação inteligente, mais tempo para o que importa',
+    url: SITE.socials.instagram,
+  },
+  {
+    id: 'sites-que-convertem',
+    imagem: '/instagram/sites-que-convertem.webp',
+    legenda: 'Sites que geram presença, conversão e resultados',
+    url: SITE.socials.instagram,
+  },
+  {
+    id: 'sistemas-inteligentes',
+    imagem: '/instagram/sistemas-inteligentes.webp',
+    legenda: 'O futuro dos sistemas inteligentes',
+    url: SITE.socials.instagram,
+  },
+  {
+    id: 'sistema-de-gestao',
+    imagem: '/instagram/sistema-de-gestao.webp',
+    legenda: 'Sistemas completos para gerenciar sua empresa',
+    url: SITE.socials.instagram,
+  },
+  {
+    id: 'sistemas-que-impulsionam',
+    imagem: '/instagram/sistemas-que-impulsionam.webp',
+    legenda: 'Sistemas que impulsionam seu negócio',
+    url: SITE.socials.instagram,
+  },
+  {
+    id: 'vaga-vendedor',
+    imagem: '/instagram/vaga-vendedor.webp',
+    legenda: 'Vaga aberta: vendedor de sistemas',
+    url: SITE.socials.instagram,
+  },
 ];
