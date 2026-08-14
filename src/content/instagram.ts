@@ -1,5 +1,3 @@
-import { SITE } from '@/config/site';
-
 /* ────────────────────────────────────────────────────────────
    POSTS DO INSTAGRAM — É AQUI QUE VOCÊ ADICIONA OS SEUS.
 
@@ -31,7 +29,10 @@ export type PostInstagram = {
   id: string;
   imagem: string;
   legenda: string;
-  url: string;
+  /* Opcional de proposito: enquanto o post nao existe no Instagram, o card
+     nao aponta para lugar nenhum. Assim que existir, cole o link aqui e o
+     botao "ver no Instagram" aparece sozinho dentro do visualizador. */
+  url?: string;
 };
 
 /* As artes vieram da pasta "vraxen designer PT-Br" e foram convertidas para
@@ -45,42 +46,45 @@ export const postsInstagram: PostInstagram[] = [
     id: 'sistemas-sob-medida',
     imagem: '/instagram/sistemas-sob-medida.webp',
     legenda: 'Sistemas que transformam negócios',
-    url: SITE.socials.instagram,
   },
   {
     id: 'automacao-inteligente',
     imagem: '/instagram/automacao-inteligente.webp',
     legenda: 'Automação inteligente, mais tempo para o que importa',
-    url: SITE.socials.instagram,
   },
   {
     id: 'sites-que-convertem',
     imagem: '/instagram/sites-que-convertem.webp',
     legenda: 'Sites que geram presença, conversão e resultados',
-    url: SITE.socials.instagram,
   },
   {
     id: 'sistemas-inteligentes',
     imagem: '/instagram/sistemas-inteligentes.webp',
     legenda: 'O futuro dos sistemas inteligentes',
-    url: SITE.socials.instagram,
   },
   {
     id: 'sistema-de-gestao',
     imagem: '/instagram/sistema-de-gestao.webp',
     legenda: 'Sistemas completos para gerenciar sua empresa',
-    url: SITE.socials.instagram,
   },
   {
     id: 'sistemas-que-impulsionam',
     imagem: '/instagram/sistemas-que-impulsionam.webp',
     legenda: 'Sistemas que impulsionam seu negócio',
-    url: SITE.socials.instagram,
   },
   {
     id: 'vaga-vendedor',
     imagem: '/instagram/vaga-vendedor.webp',
     legenda: 'Vaga aberta: vendedor de sistemas',
-    url: SITE.socials.instagram,
+  },
+  {
+    id: 'fim-das-planilhas',
+    imagem: '/instagram/fim-das-planilhas.webp',
+    legenda: 'Ainda controla sua empresa em planilhas?',
+  },
+  {
+    id: 'sistema-que-trava',
+    imagem: '/instagram/sistema-que-trava.webp',
+    legenda: 'Seu sistema trava quando voce mais precisa?',
   },
 ];
