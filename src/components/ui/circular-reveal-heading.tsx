@@ -5,7 +5,7 @@ import NextImage from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { gsap } from 'gsap';
 import { cn } from '@/lib/utils';
-import { prefersReducedMotion } from '@/lib/motion';
+import { loopDecorativoLigado } from '@/lib/motion';
 
 interface TextItem {
   text: string;
@@ -54,8 +54,10 @@ export function CircularRevealHeading({ items, centerText, className, size = 'md
 
   useEffect(() => {
     if (!rotatingRef.current) return;
-    // Movimento reduzido: o anel de texto nao gira.
-    if (prefersReducedMotion()) return;
+    /* O anel gira mesmo com movimento reduzido: é laço decorativo, e parado
+       ele não some com informação nenhuma — só fica um círculo de texto
+       imóvel. Ver a justificativa em lib/motion.ts. */
+    if (!loopDecorativoLigado()) return;
     const tween = gsap.to(rotatingRef.current, {
       rotation: 360,
       duration: 28,

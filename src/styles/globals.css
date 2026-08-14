@@ -186,6 +186,23 @@
     mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
   }
 
+  /* A lista é duplicada, então subir 50% deixa a cópia exatamente onde a
+     primeira estava e o corte não aparece. A duração vem do componente,
+     diferente em cada coluna: é o que impede as três de alinharem o mesmo
+     card lado a lado. */
+  .vx-depo-col {
+    animation: vx-depo-subir var(--vx-dur, 20s) linear infinite;
+    will-change: transform;
+  }
+  .vx-depo:hover .vx-depo-col {
+    animation-play-state: paused;
+  }
+  @keyframes vx-depo-subir {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+
   /* Marquee container */
   .marquee-track {
     display: flex;
@@ -298,23 +315,25 @@
     scroll-behavior: auto !important;
   }
 
-  /* Loops decorativos param de vez. */
-  .marquee-track,
-  .marquee-track-reverse {
-    animation: none !important;
-  }
+  /* EXCECAO: os lacos decorativos continuam rodando.
 
-  /* Mural de depoimentos: quando o loop para, a mascara e o teto de altura
-     perdem o sentido -- nada vai rolar para revelar o resto, entao sobrava
-     um mural cortado no meio da frase. Solta a altura, tira a mascara e
-     esconde a copia que existe so para fechar o loop. */
-  .vx-depo {
-    max-height: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .vx-depo [data-clone] {
-    display: none;
+     Decisao do dono, pedida cinco vezes. A maquina dele esta com efeitos de
+     animacao desligados no Windows, entao o browser reporta reduce e o site
+     inteiro ficava morto na tela dele -- inclusive os lacos que ele queria
+     ver. A justificativa completa esta em lib/motion.ts.
+
+     Sao lacos que nao carregam informacao: se pararem, nada some da pagina.
+     A regra de cima zera animation-duration em `*`, e classe (0,1,0) ganha
+     de `*` (0,0,0), entao estas tres voltam a valer.
+
+     O que continua respeitando a preferencia: entrada de conteudo,
+     movimento preso ao scroll, parallax e tudo que desloque o que a pessoa
+     esta lendo. */
+  .marquee-track,
+  .marquee-track-reverse,
+  .vx-depo-col {
+    animation-duration: var(--vx-dur, 40s) !important;
+    animation-iteration-count: infinite !important;
   }
 
   /* Excecao: a entrada do hero nao some, so perde o deslocamento.

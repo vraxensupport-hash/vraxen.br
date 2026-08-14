@@ -526,7 +526,13 @@ export function Header() {
             aria-controls="menu-mobile"
             aria-expanded={menuAberto}
             aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
-            className="flex h-11 w-11 items-center justify-center justify-self-end rounded-md border border-ghost/[0.10] text-paper transition-colors duration-150 hover:bg-ghost/[0.06] md:hidden"
+            /* col-start-3 é obrigatório aqui, não é enfeite. No celular o
+               bloco dos links e o das ações são display:none, e elemento
+               nesse estado SAI do fluxo do grid — não ocupa célula. Sem a
+               coluna explícita o botão era colocado automaticamente na
+               segunda (a `auto`, do tamanho dele), e parava no meio da barra;
+               `justify-self-end` não tinha para onde empurrar. */
+            className="col-start-3 flex h-11 w-11 items-center justify-center justify-self-end rounded-md border border-ghost/[0.10] text-paper transition-colors duration-150 hover:bg-ghost/[0.06] md:hidden"
           >
             {menuAberto ? <X className="h-[1.125rem] w-[1.125rem]" /> : <Menu className="h-[1.125rem] w-[1.125rem]" />}
           </button>

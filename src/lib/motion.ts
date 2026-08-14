@@ -7,6 +7,33 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/* ────────────────────────────────────────────────────────────
+   EXCEÇÃO: loops decorativos rodam sempre.
+
+   Decisão do dono, pedida cinco vezes ao longo da renovação. A máquina dele
+   está com "efeitos de animação" desligado no Windows, o que faz o browser
+   reportar prefers-reduced-motion: reduce. O site respeitava isso e desligava
+   tudo — inclusive os loops que ele queria ver — então na tela dele o site
+   inteiro parecia morto.
+
+   O que passa por aqui: laços puramente decorativos, que se repetem sozinhos
+   e não carregam informação nenhuma. O anel de texto que gira, os marquees de
+   logo e de serviços, e as colunas de depoimento. Se esses laços forem
+   removidos, nenhuma informação some da página: os depoimentos continuam
+   legíveis parados, os logos idem.
+
+   O que NÃO passa: entrada de conteúdo, movimento preso ao scroll, parallax e
+   qualquer coisa que desloque o que a pessoa está lendo. Essas continuam
+   respeitando a preferência, no globals.css e no MotionConfig.
+
+   É uma escolha consciente contra a recomendação de acessibilidade, do mesmo
+   tipo que já foi feita para o vídeo de fundo do hero. Está isolada aqui para
+   ser uma linha de reverter, não uma caçada por dez arquivos.
+   ──────────────────────────────────────────────────────────── */
+export function loopDecorativoLigado(): boolean {
+  return true;
+}
+
 export const ease = [0.22, 1, 0.36, 1] as const;
 export const easeIn = [0.64, 0, 0.78, 0] as const;
 export const easeOut = [0.16, 1, 0.3, 1] as const;

@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import type { Testimonial } from '@/content/testimonials';
 
@@ -97,30 +96,31 @@ export function TestimonialsColumn({
 }) {
   return (
     <div className={className}>
-      <motion.div
-        animate={{ translateY: '-50%' }}
-        transition={{
-          duration,
-          repeat: Infinity,
-          ease: 'linear',
-          repeatType: 'loop',
-        }}
-        className="flex flex-col gap-5 pb-5"
+      {/* O laço saiu do motion/react e virou animação de CSS.
+
+          Em JS ele passava pelo MotionConfig reducedMotion="user", que
+          desliga transform quando o sistema pede menos movimento — e era por
+          isso que o mural ficava congelado. Em CSS o laço é decorativo puro,
+          fica visível no globals.css junto dos outros marquees, e ainda sai
+          um loop de JS rodando o tempo todo na thread principal.
+
+          A duração vem por variável, porque cada coluna corre num ritmo
+          diferente: é o que impede as três de alinharem o mesmo card lado a
+          lado. */}
+      <div
+        className="vx-depo-col flex flex-col gap-5 pb-5"
+        style={{ ['--vx-dur' as string]: `${duration}s` }}
       >
         {[...new Array(2)].map((_, index) => (
-          /* A segunda passada é a cópia que fecha o loop. Marcada, para o CSS
-             conseguir escondê-la quando não há movimento. */
-          <div
-            key={index}
-            data-clone={index === 1 ? 'true' : undefined}
-            className="flex flex-col gap-5"
-          >
+          /* A segunda passada é a cópia que fecha o laço: quando a primeira
+             termina de subir, a de baixo já está exatamente no lugar dela. */
+          <div key={index} aria-hidden={index === 1} className="flex flex-col gap-5">
             {testimonials.map((t) => (
               <CardDepoimento key={t.id} t={t} />
             ))}
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }
