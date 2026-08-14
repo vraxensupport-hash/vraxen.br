@@ -1,9 +1,6 @@
 import { Reveal } from '@/components/primitives/RevealText';
 import { testimonials } from '@/content/testimonials';
-import {
-  TestimonialsColumn,
-  DEPOIMENTOS_CSS,
-} from '@/components/ui/testimonials-columns-1';
+import { TestimonialsColumn } from '@/components/ui/testimonials-columns-1';
 
 /* São 8 depoimentos em 3 colunas, sem repetir nenhum: 3 / 3 / 2.
 
@@ -22,8 +19,6 @@ export function Testimonials() {
       className="section border-b border-ghost/[0.06] overflow-hidden"
       aria-labelledby="testimonials-title"
     >
-      <style>{DEPOIMENTOS_CSS}</style>
-
       <div className="container mb-12">
         <Reveal>
           <p className="section-label mb-4">06 / O QUE DIZEM</p>

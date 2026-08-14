@@ -114,6 +114,14 @@
     letter-spacing: -0.03em;
   }
 
+  /* Mural de depoimentos: as colunas sobem em loop, e a máscara faz o topo e
+     a base sumirem em vez de cortarem reto. */
+  .vx-depo {
+    max-height: 740px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+  }
+
   /* Marquee container */
   .marquee-track {
     display: flex;
@@ -230,6 +238,19 @@
   .marquee-track,
   .marquee-track-reverse {
     animation: none !important;
+  }
+
+  /* Mural de depoimentos: quando o loop para, a mascara e o teto de altura
+     perdem o sentido -- nada vai rolar para revelar o resto, entao sobrava
+     um mural cortado no meio da frase. Solta a altura, tira a mascara e
+     esconde a copia que existe so para fechar o loop. */
+  .vx-depo {
+    max-height: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .vx-depo [data-clone] {
+    display: none;
   }
 
   /* Excecao: a entrada do hero nao some, so perde o deslocamento.

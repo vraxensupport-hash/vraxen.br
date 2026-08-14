@@ -37,26 +37,13 @@ import type { Testimonial } from '@/content/testimonials';
       estático legível, sem card repetido.
    ──────────────────────────────────────────────────────────── */
 
-export const DEPOIMENTOS_CSS = `
-.vx-depo {
-  max-height: 740px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
-}
-@media (prefers-reduced-motion: reduce) {
-  /* Sem movimento o corte não faz sentido: nada vai rolar para revelar o
-     resto. Solta a altura, tira a máscara e esconde a cópia do loop. */
-  .vx-depo {
-    max-height: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  /* Sem aspas de propósito: React escapa aspa dentro de <style> para &#x27;,
-     e CSS não decodifica entidade — o seletor falharia calado. Como o
-     atributo só existe na cópia, presença basta. */
-  .vx-depo [data-clone] { display: none; }
-}
-`;
+/* As regras de `.vx-depo` moram no globals.css, não num <style> daqui.
+
+   Esta seção é server component, então um <style> inline é renderizado no
+   servidor E no cliente — e o React escapa `<`, `>` e `&` do texto só de um
+   lado, o que derruba a hidratação inteira da página. Foi o que aconteceu:
+   um comentário meu que citava `<style>` virou `&lt;style&gt;` no servidor e
+   `<style>` no cliente. CSS de server component vai para a folha de estilo. */
 
 function CardDepoimento({ t }: { t: Testimonial }) {
   return (
