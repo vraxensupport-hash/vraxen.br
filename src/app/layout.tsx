@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Syne, Manrope, JetBrains_Mono } from 'next/font/google';
+import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
 import { MotionProvider } from '@/components/layout/MotionProvider';
 import { SITE } from '@/config/site';
@@ -192,6 +193,31 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <MotionProvider>{children}</MotionProvider>
         <Analytics />
+
+        {/* Google Analytics 4.
+
+            Vai por next/script e nao pela tag <script> crua do snippet do
+            Google: no JSX, <script> escrito a mao NAO executa. O React trata
+            o conteudo como texto, entao o codigo entraria no HTML e nunca
+            rodaria, e o Analytics ficaria sempre zerado sem dar erro nenhum.
+
+            strategy="afterInteractive" carrega depois da pagina ficar
+            utilizavel. Analytics nao pode disputar banda com o LCP, que aqui
+            ja e o gargalo (4,7s medido).
+
+            O ID fica cravado de proposito: measurement ID nao e segredo, ele
+            aparece no fonte de qualquer jeito. Por em variavel de ambiente so
+            criaria um jeito de esquecer de configurar. */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-W1CKK4SBW0"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-W1CKK4SBW0');`}
+        </Script>
       </body>
     </html>
   );
